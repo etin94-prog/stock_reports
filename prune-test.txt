@@ -1,0 +1,1 @@
+test write access for stock_reports cleanup

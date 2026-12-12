@@ -1,0 +1,69 @@
+name: Prune stock reports
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/prune-reports.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 1
+
+      - name: Prune dated reports, keep latest day per stock
+        run: |
+          python3 - << 'PY'
+          import os, re
+          from collections import defaultdict
+
+          REPORTS = "reports"
+          dated = []
+          groups = defaultdict(list)
+          for name in os.listdir(REPORTS):
+              path = os.path.join(REPORTS, name)
+              if not os.path.isfile(path):
+                  continue
+              m = re.search(r"_(20\d\d\d\d\d\d)", name)
+              if not m:
+                  continue
+              stock = re.match(r"(.+?)_20\d\d", name).group(1)
+              date = m.group(1)
+              groups[stock].append((date, path))
+              dated.append(path)
+
+          keep = set()
+          for stock, items in groups.items():
+              latest = max(d for d, _ in items)
+              for d, p in items:
+                  if d == latest:
+                      keep.add(p)
+
+          delete = [p for p in dated if p not in keep]
+          print(f"stocks: {len(groups)}")
+          print(f"dated files: {len(dated)}, keep latest-day: {len(keep)}, delete: {len(delete)}")
+          for p in delete:
+              os.remove(p)
+          print("prune done")
+          PY
+
+      - name: Commit and push to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A reports
+          if git diff --cached --quiet; then
+            echo "Nothing to prune"
+            exit 0
+          fi
+          git commit -m "Prune old stock reports (keep latest day per stock)"
+          git push origin HEAD:gh-pages

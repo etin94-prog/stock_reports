@@ -103,8 +103,23 @@ border-radius:16px;padding:16px;box-shadow:0 6px 24px #1a314425}.tools h2{font-s
   }
   window.addEventListener('hashchange', () => select(true));
   const compact = matchMedia('(max-width:760px)');
+  const localTools = [...document.querySelectorAll('a[href]')].filter(a =>
+    ['127.0.0.1','localhost'].includes(a.hostname) && a.origin !== location.origin);
+  const saved = new Map(localTools.map(a => [a,[a.href,a.innerHTML]]));
+  const remotePhone = matchMedia('(pointer:coarse)');
   function adaptLinks() {
     document.querySelectorAll('.stock-more').forEach(group => group.open = !compact.matches);
+    for (const [link,[href,content]] of saved) {
+      const small = compact.matches || remotePhone.matches;
+      const mobileNode = small && new URL(href).pathname === '/nodes' && location.protocol === 'https:';
+      link.href = mobileNode ? 'node_mobile.html' : small ? '#stocks' : href;
+      if (mobileNode) {
+        link.textContent = '모바일 노드 · A~D';
+        link.title = '처음에는 운영 PC의 휴대폰 연결 QR을 사용하세요';
+      }
+      else if (small) link.textContent = '저장 판정 보기 · 편집은 운영 PC';
+      else link.innerHTML = content;
+    }
   }
   adaptLinks();
   compact.addEventListener('change', adaptLinks);

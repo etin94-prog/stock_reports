@@ -14,117 +14,200 @@ input{width:100%;padding:10px;margin:10px 0;border:1px solid var(--line);border-
 .change{border-left:3px solid var(--blue);padding-left:9px}.evidence{border:1px solid var(--line);border-radius:10px;padding:9px}
 details{margin:12px 0}summary{cursor:pointer;color:var(--blue);font-weight:700;padding:10px 0}.links{display:flex;flex-wrap:wrap;gap:7px}.links a,.missing{padding:6px 8px;background:#f4f6f9;border-radius:8px;font-size:13px}
 @media(max-width:760px){.layout{display:block;padding:10px}aside{position:static;max-height:none;margin-bottom:10px}nav{display:flex;overflow:auto;white-space:nowrap}.cards{display:block}.stock{margin-bottom:10px;padding:14px}.evidence-grid{grid-template-columns:1fr}}
-</style><style>#watch-navigation{box-sizing:border-box;max-width:1480px;margin:16px auto;padding:0 16px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}#watch-navigation nav{display:flex;flex-wrap:wrap;gap:8px;white-space:normal;overflow:visible}#watch-navigation a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border:1px solid #dce3ed;border-radius:12px;background:#fff;color:#2459a8;text-decoration:none;font-weight:700}#watch-navigation a:focus-visible{outline:3px solid #3182f6;outline-offset:2px}#watch-navigation a[aria-current="page"]{background:#1d3c62;border-color:#1d3c62;color:#fff}#watch-navigation p{margin:8px 0 0;color:#4e5968;font-size:13px}#watch-navigation summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;box-sizing:border-box;cursor:pointer;border:1px solid #dce3ed;border-radius:12px;background:#fff;color:#2459a8;font-size:16px;font-weight:700;margin:0}#watch-navigation summary::-webkit-details-marker{display:none}#watch-navigation summary::before,#watch-navigation summary::after{content:none!important;display:none!important}#watch-navigation .nav-more[open] summary{background:#e8f3ff}#watch-navigation .nav-more{margin:0;padding:0;border:0;min-width:0;background:transparent}#watch-navigation .nav-more div{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}@media(max-width:600px){#watch-navigation{padding:0 10px;margin:8px auto}#watch-navigation nav{gap:4px}#watch-navigation a,#watch-navigation summary{font-size:13px;padding:9px 8px}}.pc-only-tools{margin:16px 0;padding:12px;border:1px solid #dce3ed;border-radius:12px}.pc-only-tools summary{min-height:44px;cursor:pointer}</style></head><body><div id="watch-navigation"><nav aria-label="StockAgent 이동"><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#market">전체 시황</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#stocks">종목 분석</a><a class="nav-nodes" href="http://127.0.0.1:8780/nodes" title="운영 PC에서 열기">종목 노드 분석</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#flows">수급 비교</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#reports">산출물</a><details class="nav-more"><summary>더보기 ▾</summary><div><a class="nav-market" href="https://etin94-prog.github.io/stock_reports/reports/market_context.html">하락장 전체 뷰</a><a class="nav-watch" href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html">하락장 관찰판</a><a class="nav-summary" href="https://etin94-prog.github.io/stock_reports/reports/dashboard_summary.html">모바일 요약</a><a class="nav-hub" href="https://etin94-prog.github.io/stock_reports/reports/stockeasy_hub.html">종목별 리서치</a><a class="nav-my" href="https://etin94-prog.github.io/stock_reports/reports/my_dashboard.html">My 대시보드</a><a class="nav-guide" href="https://etin94-prog.github.io/stock_reports/reports/onboarding.html">사용 안내</a><a class="nav-workbench" href="http://127.0.0.1:8780/workbench">PC 검증실</a><p>PC 검증실: 실사 기록 · 지지 이력 · 분기 대조 · 통합 검사 · 가상매매. 가정 입력과 저장은 StockAgent 서버가 실행 중인 이 PC에서 사용합니다.</p></div></details></nav></div><div class="layout"><aside><h1>Full 종목판</h1><p class="muted">12종목 · 생성 2026-12-15 20:06<br>저장된 회차입니다. 실시간 시세가 아닙니다.</p>
-<label for="find">종목 찾기</label><input id="find" type="search" placeholder="종목명 입력"><nav aria-label="종목 이동"><a href="#stock-267260">HD현대일렉트릭</a><a href="#stock-329180">HD현대중공업</a><a href="#stock-373220">LG에너지솔루션</a><a href="#stock-218410">RFHIC</a><a href="#stock-000660">SK하이닉스</a><a href="#stock-034020">두산에너빌리티</a><a href="#stock-058470">리노공업</a><a href="#stock-005930">삼성전자</a><a href="#stock-007660">이수페타시스</a><a href="#stock-039490">키움증권</a><a href="#stock-352820">하이브</a><a href="#stock-195870">해성디에스</a></nav></aside>
+.layout :is(a,button,summary,input,select){min-height:44px;min-width:44px}
+.layout a{display:inline-flex;align-items:center}.layout :is(button,select){font:inherit;border:1px solid var(--line);border-radius:10px;background:white;padding:8px 12px}
+.layout button[aria-pressed=true]{background:#17467d;color:white}.stock[hidden]{display:none}
+.stock .compare{float:right;margin:0 0 6px 6px}.stock .head{flex-wrap:wrap}.stock{overflow-wrap:anywhere}
+@media(min-width:761px){.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr))}}
+</style><style>#watch-navigation{box-sizing:border-box;max-width:1480px;margin:16px auto;padding:0 16px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}#watch-navigation nav{display:flex;flex-wrap:wrap;gap:8px;white-space:normal;overflow:visible}#watch-navigation a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border:1px solid #dce3ed;border-radius:12px;background:#fff;color:#2459a8;text-decoration:none;font-weight:700}#watch-navigation a:focus-visible{outline:3px solid #3182f6;outline-offset:2px}#watch-navigation a[aria-current="page"]{background:#1d3c62;border-color:#1d3c62;color:#fff}#watch-navigation p{margin:8px 0 0;color:#4e5968;font-size:13px}#watch-navigation summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;box-sizing:border-box;cursor:pointer;border:1px solid #dce3ed;border-radius:12px;background:#fff;color:#2459a8;font-size:16px;font-weight:700;margin:0}#watch-navigation summary::-webkit-details-marker{display:none}#watch-navigation summary::before,#watch-navigation summary::after{content:none!important;display:none!important}#watch-navigation .nav-more[open] summary{background:#e8f3ff}#watch-navigation .nav-more{margin:0;padding:0;border:0;min-width:0;background:transparent}#watch-navigation .nav-more div{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}@media(max-width:600px){#watch-navigation{padding:0 10px;margin:8px auto}#watch-navigation nav{gap:4px}#watch-navigation a,#watch-navigation summary{font-size:13px;padding:9px 8px}}.pc-only-tools{margin:16px 0;padding:12px;border:1px solid #dce3ed;border-radius:12px}.pc-only-tools summary{min-height:44px;cursor:pointer}</style></head><body><div id="watch-navigation"><nav aria-label="StockAgent 이동"><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#market">전체 시황</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#stocks">종목 분석</a><a class="nav-nodes" href="http://127.0.0.1:8780/nodes" title="운영 PC에서 열기">종목 노드 분석</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#flows">수급 비교</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#reports">산출물</a><details class="nav-more"><summary>더보기 ▾</summary><div><a class="nav-market" href="https://etin94-prog.github.io/stock_reports/reports/market_context.html">하락장 전체 뷰</a><a class="nav-watch" href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html">하락장 관찰판</a><a class="nav-summary" href="https://etin94-prog.github.io/stock_reports/reports/dashboard_summary.html">모바일 요약</a><a class="nav-hub" href="https://etin94-prog.github.io/stock_reports/reports/stockeasy_hub.html">종목별 리서치</a><a class="nav-my" href="https://etin94-prog.github.io/stock_reports/reports/my_dashboard.html">My 대시보드</a><a class="nav-guide" href="https://etin94-prog.github.io/stock_reports/reports/onboarding.html">사용 안내</a><a class="nav-workbench" href="http://127.0.0.1:8780/workbench">PC 검증실</a><p>PC 검증실: 실사 기록 · 지지 이력 · 분기 대조 · 통합 검사 · 가상매매. 가정 입력과 저장은 StockAgent 서버가 실행 중인 이 PC에서 사용합니다.</p></div></details></nav></div><div class="layout"><aside><h1>Full 종목판</h1><p class="muted">12종목 · 생성 2026-12-15 22:55<br>저장된 회차입니다. 실시간 시세가 아닙니다.</p>
+<label for="find">종목 찾기</label><input id="find" type="search" placeholder="종목명 입력"><nav aria-label="종목 이동"><a href="#stock-267260">HD현대일렉트릭</a><a href="#stock-329180">HD현대중공업</a><a href="#stock-373220">LG에너지솔루션</a><a href="#stock-218410">RFHIC</a><a href="#stock-000660">SK하이닉스</a><a href="#stock-034020">두산에너빌리티</a><a href="#stock-058470">리노공업</a><a href="#stock-005930">삼성전자</a><a href="#stock-007660">이수페타시스</a><a href="#stock-039490">키움증권</a><a href="#stock-195870">해성디에스</a><a href="#stock-352820">하이브</a></nav></aside>
 <main><section class="top"><b>변화 확인</b><p>직전 기록과 점수 또는 행동이 달라진 종목을 먼저 표시합니다. 투자 우선순위가 아닙니다.</p>
-<p>판정 적립과 원문 생성 시각은 다를 수 있습니다.</p></section><div class="cards"><article class="stock" id="stock-267260" data-name="HD현대일렉트릭">
+<p>판정 적립과 원문 생성 시각은 다를 수 있습니다.</p></section><div class="cards"><article class="stock" id="stock-267260" data-name="HD현대일렉트릭"
+ data-changed="1" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>HD현대일렉트릭</h2><span class="muted">267260</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 15:56 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>59.6</strong></div>
+<p class="muted">판정 적립 2026-12-15 20:26 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 혼재</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>59.1</strong></div>
 <div><small>원본 행동</small><strong class="action">상승 신호 충돌 — 추격 보류</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 52.7점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 59.6점 / 상승 신호 충돌 — 추격 보류</p>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 혼재</span><small>원본 점수 63.2</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 높음</span><small>원본 점수 65.1</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 거래량 관문 상승시세의 관문 통과</li><li>일봉 · B · 지표 시그널 가중 매수 7.9 / 매도 3.0 · 동조 13B/4S</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 급등주 요건 0/10 충족</li><li>일봉 · S · 그랜빌 국면 매도④</li></ul></details>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-267260">하락장 관찰</a></div>
-<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-329180" data-name="HD현대중공업">
+<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-329180" data-name="HD현대중공업"
+ data-changed="1" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>HD현대중공업</h2><span class="muted">329180</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 15:42 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>50.2</strong></div>
+<p class="muted">판정 적립 2026-12-15 20:18 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 혼재</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>50.3</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 53.7점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 50.2점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 혼재</span><small>원본 점수 51.0</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 57.2</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 급등주 요건 1/10 충족</li><li>일봉 · S · 추세 구조 고점 하락 (하락 우위)</li><li>당일 · B · 일목 3요소 3/3 매수</li></ul></details>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85_20261211_mobile_fundamental.html">/dr · 2026-12-11</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-329180">하락장 관찰</a></div>
-<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-373220" data-name="LG에너지솔루션">
+<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-373220" data-name="LG에너지솔루션"
+ data-changed="1" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>LG에너지솔루션</h2><span class="muted">373220</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 15:55 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>47.5</strong></div>
+<p class="muted">판정 적립 2026-12-15 20:25 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 충족도 낮음</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>47.0</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 62.7점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
-<div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 혼재</span><small>원본 점수 45.6</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 낮음</span><small>원본 점수 41.3</small></div></div>
-<details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 급등주 요건 2/10 충족</li><li>일봉 · S · 추세 구조 고점 하락 (하락 우위)</li><li>당일 · B · 그랜빌 국면 매수①</li></ul></details>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 47.5점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 낮음</span><small>원본 점수 43.6</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 낮음</span><small>원본 점수 41.3</small></div></div>
+<details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 급등주 요건 1/10 충족</li><li>일봉 · S · 추세 구조 고점 하락 (하락 우위)</li><li>당일 · B · 그랜빌 국면 매수①</li></ul></details>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/LG%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98_20261211_2010_stockalarm_mobile.html">/as · 2026-12-11 20:10</a><a href="https://etin94-prog.github.io/stock_reports/reports/LG%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/LG%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-373220">하락장 관찰</a></div>
-<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-218410" data-name="RFHIC">
+<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-218410" data-name="RFHIC"
+ data-changed="1" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>RFHIC</h2><span class="muted">218410</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 16:00 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>54.5</strong></div>
-<div><small>원본 행동</small><strong class="action">급등 후 경계 — 보유분 관리·추격 자제</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 55.5점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="muted">판정 적립 2026-12-15 20:29 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 충족도 높음</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>58.7</strong></div>
+<div><small>원본 행동</small><strong class="action">시간외 수급 확인 — 익일 관심 강화</strong></div></div>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 54.5점 / 급등 후 경계 — 보유분 관리·추격 자제</p>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 높음</span><small>원본 점수 78.2</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 47.0</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 일목 3요소 3/3 매수</li><li>일봉 · B · 추세 구조 상승추세 성립</li><li>일봉 · S · KOSDAQ 하락 국면 — 이 점수를 방향 근거로 쓰지 않음 (과거 측정에서 하락 국면의 65~79점은 오히려 평균보다 성과가</li><li>일봉 · S · 그랜빌 국면 매도④</li><li>당일 · B · 일목 3요소 3/3 매수</li></ul></details>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/RFHIC_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/RFHIC_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/RFHIC_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-218410">하락장 관찰</a></div>
-<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-000660" data-name="SK하이닉스">
+<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-000660" data-name="SK하이닉스"
+ data-changed="1" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>SK하이닉스</h2><span class="muted">000660</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 15:51 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>44.6</strong></div>
+<p class="muted">판정 적립 2026-12-15 20:23 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 혼재</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>43.3</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 49.9점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 44.6점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 혼재</span><small>원본 점수 48.1</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 63.5</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 거래량 관문 관문 미형성 · 건전한 눌림목</li><li>일봉 · B · 지표 시그널 가중 매수 7.7 / 매도 4.0 · 동조 13B/9S</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 그랜빌 국면 매도①</li><li>일봉 · S · 추세 지속 하락추세선 유지</li></ul></details>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-000660">하락장 관찰</a></div>
-<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-034020" data-name="두산에너빌리티">
+<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-034020" data-name="두산에너빌리티"
+ data-changed="1" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>두산에너빌리티</h2><span class="muted">034020</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 16:03 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>44.0</strong></div>
+<p class="muted">판정 적립 2026-12-15 20:31 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 충족도 낮음</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>43.4</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 46.0점 / 시간외 매도 확인 — 익일 위험 관리</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 44.0점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 낮음</span><small>원본 점수 39.8</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 56.6</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 거래량 관문 관문 미형성 · 건전한 눌림목</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 추세 지속 하락추세선 유지</li><li>일봉 · S · 급등주 요건 1/10 충족</li><li>당일 · B · 일목 3요소 3/3 매수</li></ul></details>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-034020">하락장 관찰</a></div>
-<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-058470" data-name="리노공업">
+<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-058470" data-name="리노공업"
+ data-changed="1" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>리노공업</h2><span class="muted">058470</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 15:35 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>52.4</strong></div>
+<p class="muted">판정 적립 2026-12-15 20:14 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 충족도 낮음</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>48.0</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 63.5점 / 시간외 매도 확인 — 익일 위험 관리</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 52.4점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 낮음</span><small>원본 점수 42.3</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 53.5</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 그랜빌 국면 매수①</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSDAQ 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 급등주 요건 0/10 충족</li><li>일봉 · S · 추세 구조 저점 하락 (지지 붕괴)</li><li>당일 · B · 일목 3요소 3/3 매수</li></ul></details>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%A6%AC%EB%85%B8%EA%B3%B5%EC%97%85_20261214_1251_stockalarm_mobile.html">/as · 2026-12-14 12:51</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%A6%AC%EB%85%B8%EA%B3%B5%EC%97%85_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%A6%AC%EB%85%B8%EA%B3%B5%EC%97%85_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-058470">하락장 관찰</a></div>
-<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-005930" data-name="삼성전자">
+<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-005930" data-name="삼성전자"
+ data-changed="1" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>삼성전자</h2><span class="muted">005930</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 15:39 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>44.1</strong></div>
+<p class="muted">판정 적립 2026-12-15 20:16 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 충족도 매우 낮음</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>44.6</strong></div>
 <div><small>원본 행동</small><strong class="action">상승 신호 충돌 — 추격 보류</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 37.4점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 44.1점 / 상승 신호 충돌 — 추격 보류</p>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 매우 낮음</span><small>원본 점수 17.9</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 높음</span><small>원본 점수 73.2</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 추세 구조 하락추세 성립</li><li>일봉 · S · 일목 3요소 0/3 매수</li><li>당일 · B · 추세 지속 상승추세선 유지</li><li>당일 · B · 일목 3요소 3/3 매수</li><li>당일 · B · 거래량 관문 상승시세의 관문 통과</li></ul></details>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-005930">하락장 관찰</a></div>
-<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-007660" data-name="이수페타시스">
+<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-007660" data-name="이수페타시스"
+ data-changed="1" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>이수페타시스</h2><span class="muted">007660</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 15:33 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>51.9</strong></div>
+<p class="muted">판정 적립 2026-12-15 20:12 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 충족도 낮음</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>54.3</strong></div>
 <div><small>원본 행동</small><strong class="action">상승 신호 충돌 — 추격 보류</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 44.8점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 51.9점 / 상승 신호 충돌 — 추격 보류</p>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 낮음</span><small>원본 점수 41.2</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 61.8</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 거래량 관문 관문 미형성 · 건전한 눌림목</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 그랜빌 국면 매도①</li><li>일봉 · S · 추세 지속 하락추세선 유지</li><li>당일 · B · 추세 지속 상승추세선 유지</li></ul></details>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%9D%B4%EC%88%98%ED%8E%98%ED%83%80%EC%8B%9C%EC%8A%A4_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%9D%B4%EC%88%98%ED%8E%98%ED%83%80%EC%8B%9C%EC%8A%A4_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%9D%B4%EC%88%98%ED%8E%98%ED%83%80%EC%8B%9C%EC%8A%A4_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-007660">하락장 관찰</a></div>
-<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-039490" data-name="키움증권">
+<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-039490" data-name="키움증권"
+ data-changed="1" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>키움증권</h2><span class="muted">039490</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 15:53 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>60.4</strong></div>
+<p class="muted">판정 적립 2026-12-15 20:24 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 혼재</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>59.1</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 45.3점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
-<div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 혼재</span><small>원본 점수 60.6</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 59.1</small></div></div>
-<details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 거래량 관문 상승시세의 관문 통과</li><li>일봉 · B · 지표 시그널 가중 매수 5.5 / 매도 1.8 · 동조 8B/8S</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 추세 지속 하락추세선 유지</li><li>일봉 · S · 급등주 요건 1/10 충족</li></ul></details>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 60.4점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 혼재</span><small>원본 점수 59.3</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 59.1</small></div></div>
+<details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 거래량 관문 상승시세의 관문 통과</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · B · 지표 시그널 가중 매수 4.9 / 매도 2.1 · 동조 7B/8S</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 추세 지속 하락추세선 유지</li><li>일봉 · S · 급등주 요건 1/10 충족</li></ul></details>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-039490">하락장 관찰</a></div>
-<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-352820" data-name="하이브">
-<div class="head"><div><h2>하이브</h2><span class="muted">352820</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 15:44 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>61.7</strong></div>
-<div><small>원본 행동</small><strong class="action">상승 신호 충돌 — 추격 보류</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 66.0점 / 급등 후 경계 — 보유분 관리·추격 자제</p>
-<div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 높음</span><small>원본 점수 73.7</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 높음</span><small>원본 점수 66.5</small></div></div>
-<details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 일목 3요소 3/3 매수</li><li>일봉 · B · 그랜빌 국면 매수①</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음 (과거 측정에서 하락 국면의 65~79점은 오히려 평균보다 성과가 </li><li>일봉 · S · 급등주 요건 2/10 충족</li><li>당일 · B · 추세 지속 상승추세선 유지</li></ul></details>
-<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-352820">하락장 관찰</a></div>
-<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-195870" data-name="해성디에스">
+<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-195870" data-name="해성디에스"
+ data-changed="1" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>해성디에스</h2><span class="muted">195870</span></div><span class="badge">기록 있음</span></div>
-<p class="muted">판정 적립 2026-12-15 15:37 · 시세 관측 시각이 아닙니다</p>
-<div class="metrics"><div><small>마지막 원본 점수</small><strong>46.2</strong></div>
+<p class="muted">판정 적립 2026-12-15 20:15 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 충족도 높음</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>47.5</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 63.9점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 46.2점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 높음</span><small>원본 점수 69.1</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 50.6</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 그랜빌 국면 매수①</li><li>일봉 · B · 거래량 관문 관문 미형성 · 건전한 눌림목</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음 (과거 측정에서 하락 국면의 65~79점은 오히려 평균보다 성과가 </li><li>일봉 · S · 급등주 요건 0/10 충족</li><li>당일 · B · 일목 3요소 3/3 매수</li></ul></details>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%B4%EC%84%B1%EB%94%94%EC%97%90%EC%8A%A4_20261214_1251_stockalarm_mobile.html">/as · 2026-12-14 12:51</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%B4%EC%84%B1%EB%94%94%EC%97%90%EC%8A%A4_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%B4%EC%84%B1%EB%94%94%EC%97%90%EC%8A%A4_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-195870">하락장 관찰</a></div>
+<p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-352820" data-name="하이브"
+ data-changed="0" data-gap="0">
+<button type="button" class="compare" aria-pressed="false">비교 선택</button>
+<div class="head"><div><h2>하이브</h2><span class="muted">352820</span></div><span class="badge">기록 있음</span></div>
+<p class="muted">판정 적립 2026-12-15 20:19 · 시세 관측 시각이 아닙니다</p>
+<p>다음 확인 · 기술 조건 충족도 높음</p>
+<div class="metrics"><div><small>마지막 원본 점수</small><strong>61.7</strong></div>
+<div><small>원본 행동</small><strong class="action">상승 신호 충돌 — 추격 보류</strong></div></div>
+<p class="change"><b>변경 기록 없음</b> · 직전 기록과 점수·행동 동일</p>
+<div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 높음</span><small>원본 점수 73.7</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 높음</span><small>원본 점수 66.5</small></div></div>
+<details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 일목 3요소 3/3 매수</li><li>일봉 · B · 그랜빌 국면 매수①</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음 (과거 측정에서 하락 국면의 65~79점은 오히려 평균보다 성과가 </li><li>일봉 · S · 급등주 요건 2/10 충족</li><li>당일 · B · 추세 지속 상승추세선 유지</li></ul></details>
+<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-352820">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article></div></main></div>
-<script>const q=document.getElementById('find');q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();document.querySelectorAll('.stock').forEach(c=>{c.hidden=!c.dataset.name.toLowerCase().includes(t)})});</script>
+
+<script>
+(()=>{
+  const q=document.getElementById('find'), cards=Array.from(document.querySelectorAll('.stock'));
+  const filter=document.createElement('select'), info=document.createElement('output');
+  filter.setAttribute('aria-label','종목 필터');info.setAttribute('aria-live','polite');
+  for(const [value,text] of [['all','전체'],['changed','판정 변경'],['gap','자료 없음·24시간 초과'],['pair','선택 종목 비교']])
+    filter.add(new Option(text,value));
+  document.querySelector('.top').append(filter,info);
+  const key='stockagent.compare.'+location.pathname;
+  let selected=[];
+  try{
+    const state=JSON.parse(sessionStorage.getItem(key)||'{}');
+    selected=cards.filter(c=>state.ids?.includes(c.id)).slice(0,2);
+    q.value=state.q||'';filter.value=state.filter||'all';
+  }catch{/* Storage may be unavailable in a standalone file. */}
+  function update(){
+    const mode=filter.value, text=q.value.trim().toLowerCase();
+    let count=0;
+    for(const card of cards){
+      const active=selected.includes(card), button=card.querySelector('.compare');
+      button.setAttribute('aria-pressed',String(active));
+      button.textContent=active?'비교 해제':'비교 선택';button.disabled=!active&&selected.length>=2;
+      card.hidden=mode==='pair'?!active:(!card.dataset.name.toLowerCase().includes(text)&&!card.id.endsWith(text))||
+        (mode!=='all'&&card.dataset[mode]!=='1');
+      if(!card.hidden)count++;
+    }
+    const times=selected.map(c=>c.querySelector('p.muted').textContent);
+    const mismatch=times.length===2&&(times[0]!==times[1]||times[0].includes('기록 없음'));
+    info.textContent=' 표시 '+count+'개 · 비교 '+selected.length+'/2'+
+      (mismatch?' · 판정 시각 불일치 또는 미확인':'')+(mode==='pair'&&!count?' · 전체에서 비교할 종목을 선택하세요.':'');
+    try{sessionStorage.setItem(key,JSON.stringify({ids:selected.map(c=>c.id),q:q.value,filter:mode}));}
+    catch{info.textContent+=' · 이 화면에서만 유지';}
+  }
+  for(const card of cards)card.querySelector('.compare').onclick=()=>{
+    selected=selected.includes(card)?selected.filter(c=>c!==card):[...selected,card];update();
+  };
+  document.querySelectorAll('aside nav a').forEach(a=>a.onclick=()=>{q.value='';filter.value='all';update();});
+  q.oninput=()=>{if(filter.value==='pair')filter.value='all';update();};
+  filter.onchange=update;update();
+})();
+</script>
+
 </body></html>

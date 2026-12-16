@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script></head><body><div id="watch-navigation"><nav aria-label="StockAgent 이동"><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#market">전체 시황</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#stocks">종목 분석</a><a class="nav-nodes" href="http://127.0.0.1:8780/nodes" title="운영 PC에서 열기">종목 노드 분석</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#flows">수급 비교</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#reports">산출물</a><details class="nav-more"><summary>더보기 ▾</summary><div><a class="nav-market" href="https://etin94-prog.github.io/stock_reports/reports/market_context.html">하락장 전체 뷰</a><a class="nav-watch" href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html">하락장 관찰판</a><a class="nav-summary" href="https://etin94-prog.github.io/stock_reports/reports/dashboard_summary.html">모바일 요약</a><a class="nav-hub" href="https://etin94-prog.github.io/stock_reports/reports/stockeasy_hub.html">종목별 리서치</a><a class="nav-my" href="https://etin94-prog.github.io/stock_reports/reports/my_dashboard.html">My 대시보드</a><a class="nav-guide" href="https://etin94-prog.github.io/stock_reports/reports/onboarding.html">사용 안내</a><p>PC 검증실: 실사 기록 · 지지 이력 · 분기 대조 · 통합 검사 · 가상매매. 가정 입력과 저장은 StockAgent 서버가 실행 중인 이 PC에서 사용합니다.</p></div></details></nav></div><div class="wrap"><header class="head"><div><div class="eyebrow">STOCKAGENT / WATCH DESK</div>
 <h1>하락장 종목 관찰판</h1><p class="notice" id="public-watch-notice">게시용 읽기 전용 관찰판입니다. 가정 저장·분기 보강·가상매매는 StockAgent PC의 로컬 검증실에서 사용합니다. 대시보드 게시 시 저장 자료로 갱신합니다. 화면의 자료 기준일을 확인하세요. <a href="#pc-connection-guide">PC 검증실 연결 안내</a></p><p class="lead">가치 가정은 유지되는지, 가격선은 어디인지, 반등 근거는 무엇인지.<br>내 종목의 확인할 사실을 한곳에 모았습니다.</p></div>
-<div class="stamp"><b>저장 자료 기반</b><br><span class="muted">생성 2026-12-16 19:17 KST<br>실시간 시세·자동 매매 화면 아님</span></div></header>
+<div class="stamp"><b>저장 자료 기반</b><br><span class="muted">생성 2026-12-16 19:32 KST<br>실시간 시세·자동 매매 화면 아님</span></div></header>
 <section class="summary" aria-label="관찰 현황"><div><strong>12</strong>관찰 종목</div>
 <div><strong>12</strong>일봉 확보</div><div><strong>0</strong>자료 오류·주의 종목</div><div><strong>12</strong>실사 미완료 종목</div></section>
 <p></p>
@@ -391,6 +391,54 @@ html[data-ui][data-night]{color-scheme:dark;--ink:#e6f1fc;--quiet:#b4c7db;--line
  html[data-ui] body :is(section,td,th,article,header,div,p,b,small,h2,span){background:white!important;color:#111!important;box-shadow:none!important}
  html[data-ui] :is(tr,figure,svg,.ui-trend){break-inside:avoid}html[data-ui] thead{display:table-header-group}
  html[data-ui] .ui-scroll{overflow:visible;max-height:none}}
+.ui-rounds a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+@media(max-width:460px){[data-ui=reader] .ui-rounds{grid-template-columns:1fr}}
+.ui-rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ui-rounds>div{background:var(--wash);border-radius:10px;padding:10px;border-top:3px solid var(--quiet)}
+.ui-rounds>div+div{border-color:var(--accent)}
+.ui-rounds :is(small,strong){display:block;overflow-wrap:anywhere}
+.ui-rounds strong{font-size:20px;color:var(--ink)}
+.ui-relative input{width:100%;min-height:44px;accent-color:var(--accent)}
+.ui-desk.ui-middle-strip>*{grid-column:1/-1}
+.ui-pane-controls{display:none}
+@media(min-width:1000px){
+ .ui-pane-controls{display:block;margin:10px 0;color:var(--accent)}
+ .ui-pane-controls summary{min-height:44px;line-height:44px;cursor:pointer}
+ .ui-pane-controls button[draggable]{cursor:grab}
+ .ui-desk.ui-box{grid-auto-flow:row dense}
+ .ui-desk.ui-box[data-leading="1"]{grid-template-columns:minmax(0,1fr) minmax(0,var(--chart-size))}
+ .ui-desk .ui-period select,.ui-period button{min-height:44px;min-width:44px;max-width:100%;padding:6px}
+ .ui-desk .ui-period{gap:5px}
+}
+@media(max-width:760px){
+ html[data-ui=home] .mast{padding-top:0;margin-bottom:4px}
+ html[data-ui=home] .mast h1{margin:0}
+ html[data-ui=home] .workspace h2{margin:8px 0;font-size:18px}
+ html[data-ui=home] #risk-queue{padding:12px;margin-bottom:8px}
+ html[data-ui=home] #risk-queue .rq-tools{gap:4px 8px}
+ html[data-ui=home] #risk-queue .ui-chips{margin:4px 0}
+ html[data-ui=home] #risk-queue li{padding:8px 12px}
+ html[data-ui=home] #risk-queue .ui-trend{margin:2px 0;padding:2px 0}
+ html[data-ui=home] #risk-queue .rq-title label{margin-inline-start:auto}
+}
+html[data-ui] .ui-tools :is(select,button,a):focus-visible,html[data-ui] [tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html[data-ui] .ui-grid svg{height:auto}
+html[data-ui] .ui-note{font-size:14px;line-height:1.55;color:var(--quiet)}
+html[data-ui] .ui-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+html[data-ui] .ui-panel{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+html[data-ui] .ui-panel h3{margin:0 0 8px}
+html[data-ui] .ui-panel [hidden]{display:none!important}
+html[data-ui] .ui-controls button{min-height:44px;min-width:44px}
+html[data-ui] .ui-controls button[aria-pressed=true]{color:var(--paper);background:var(--accent)}
+html[data-ui][data-night] .ui-controls button[aria-pressed=true]{color:white!important;background:#235582!important}
+@media print{
+ html[data-ui] :is(.ui-no-print,dialog,.ui-compact,.ui-quick){display:none!important}
+ html[data-ui] :is(table,article,section,.ui-panel,.page){max-height:none!important;overflow:visible!important}
+ html[data-ui] :is(.ui-scroll,table,article,section){break-inside:auto}
+ html[data-ui] :is(tr,figure,.ui-trend,svg){break-inside:avoid}
+ html[data-ui] :is(h1,h2,h3,caption){break-after:avoid}
+ html[data-ui] :is(img,svg){max-width:100%!important;max-height:235mm}
+}
 .ui-loading:after{content:'';display:block;height:100px;border-radius:12px;margin:10px 0;background:linear-gradient(100deg,var(--wash),var(--line),var(--wash));background-size:200% 100%}
 @media(prefers-reduced-motion:no-preference){.ui-loading:after{animation:loading-band 1.4s infinite linear}}
 @keyframes loading-band{to{background-position:200% 0}}
@@ -516,12 +564,13 @@ typeSize.value=read('size','normal');
 typeSize.onchange=()=>{html.dataset.typeSize=typeSize.value;store('size',typeSize.value);};
 typeSize.onchange();bar.append(typeSize);
 function openSheet(title,content){
+  const opener=doc.activeElement;
   const sheet=el('dialog',undefined,'detail-sheet');
   sheet.setAttribute('aria-label',title);
   const header=el('div',undefined,'ui-controls');
   header.append(el('strong',title),act('닫기',()=>sheet.close()));
   sheet.append(header,content);
-  sheet.onclose=()=>sheet.remove();
+  sheet.onclose=()=>{sheet.remove();if(opener?.isConnected)opener.focus({preventScroll:true});};
   sheet.onclick=e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close();};
   doc.body.append(sheet);sheet.showModal();
 }
@@ -609,6 +658,37 @@ function drawRecovery(host){
   host.append(panel);panel.hidden=!panel.childElementCount;
 }
 const overview=one('#ui-recovery');
+for(const box of all('.ui-relative')){
+  box.ontoggle=()=>{
+    if(!box.open||one('svg',box))return;
+    const [days,lines]=JSON.parse(box.dataset.lines);
+    const colors=['var(--accent)','var(--good)','#b66a14'];
+    const values=lines.flatMap(([,row])=>row);
+    const lo=Math.min(...values),hi=Math.max(...values);
+    const svg=lineChart([lo,hi],'공통 첫 관측일 대비 등락률');
+    const sample=one('path',svg);svg.replaceChildren();
+    for(const [i,[name,row]] of lines.entries()){
+      const path=sample.cloneNode(false);
+      path.setAttribute('d',row.map((v,j)=>(j?'L':'M')+(6+328*j/(days.length-1))+','+(100-90*(v-lo)/(hi-lo||1))).join(' '));
+      path.setAttribute('stroke',colors[i]);path.setAttribute('stroke-dasharray',['none','6 3','2 3'][i]);
+      svg.append(path);
+    }
+    const slider=el('input');slider.type='range';slider.min=0;slider.max=days.length-1;slider.value=slider.max;
+    slider.setAttribute('aria-label','등락률 관측일');
+    const legend=el('div');
+    slider.oninput=()=>{
+      const j=Number(slider.value);
+      legend.replaceChildren(el('strong',days[j]));
+      slider.setAttribute('aria-valuetext',days[j]);
+      lines.forEach(([name,row],i)=>{
+        const item=el('div',['실선','파선','점선'][i]+' · '+name+' '+pct(row[j]));
+        item.style.borderLeft='5px solid '+colors[i];item.style.paddingLeft='8px';legend.append(item);
+      });
+    };
+    slider.oninput();
+    box.append(el('p',days[0]+' 대비 등락률 · 고점 대비 낙폭과 구분'),svg,slider,legend);
+  };
+}
 for(const container of all('.ui-drawdowns')){
   const rows=JSON.parse(container.dataset.loss);
   const max=Math.max(...rows.map(([,n])=>Math.abs(n)),1);

@@ -41,14 +41,36 @@ details{margin:12px 0}summary{cursor:pointer;color:var(--blue);font-weight:700;p
 .layout .comparison-panel>div p{font-weight:650;border-left:4px solid;padding:4px 8px;margin:0;font-size:14px}
 .layout .comparison-panel input{padding:0;accent-color:#195ba7}
 .layout .comparison-panel h2{margin-bottom:8px}
+.layout .top select{margin:4px 6px 4px 0;max-width:100%}
+.layout .compare-table{width:100%;min-width:850px;border-collapse:collapse;margin-top:16px;font-size:14px;text-align:left}
+.layout .comparison-panel .table-wrap{display:block;overflow-x:auto;max-width:100%}
+.layout .compare-table caption{padding:6px;text-align:left;color:#355271}
+.layout .compare-table td:nth-child(6),.layout .compare-table td:nth-child(7){white-space:nowrap;font-variant-numeric:tabular-nums}
+.layout .preferences{margin-top:8px;font-size:14px;color:#355271}
+.layout .preferences button{margin:6px 6px 0 0;min-height:44px}
+.compare-table th,.compare-table td{border-bottom:1px solid #e4eaf2;padding:10px 8px;vertical-align:top}
+.compare-table th{background:#edf4fc;color:#24476d}
+.compare-table th{white-space:nowrap}
+.compare-table td:last-child{min-width:134px}
+.compare-table td:last-child a{justify-content:center;border-radius:8px;background:#edf4fc;color:#1e5688;text-decoration:none}
+.compare-table td:nth-child(2){font-variant-numeric:tabular-nums;font-weight:750}
+@media(max-width:760px){
+ .layout .compare-table{border-collapse:separate;border-spacing:0}
+ .layout .compare-table :is(td,th):first-child{width:104px;max-width:104px;white-space:normal}
+}
 @media(max-width:760px){
  .layout aside{padding:12px 14px}.layout aside h1{font-size:20px;margin:0}
  .layout aside .muted{margin:2px 0 8px}
  .layout aside label[for=find]{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
  .layout aside input{margin:0 0 6px}.layout aside nav{gap:6px;scroll-snap-type:x proximity}
  .layout aside nav a{flex:0 0 auto;scroll-snap-align:start;background:#eff5fc;font-size:14px;padding:6px 11px}
- .layout .top{padding:12px 14px}.layout .top select{width:100%}
- .layout .top output{padding:6px 0 0}.layout .compare-dock{font-size:14px;padding:6px}
+ .layout .top{padding:12px 14px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 6px}
+ .layout .top select{width:100%;margin:0;min-width:0;padding-inline:5px;font-size:14px}
+ .layout .top>b,.layout .top>p,.layout .top>.preferences{grid-column:1/-1}
+ .layout .top>b{grid-row:1;grid-column:1}.layout .top>output{grid-row:1;grid-column:2;justify-self:end}
+ .layout .top>p{margin:0 0 4px}.layout .preferences{margin-top:0}
+ .layout .top output{padding:3px 0 0}.layout .compare-dock{font-size:14px;padding:6px}
+ .layout .top:has(output[data-long])>output{grid-column:1/-1;grid-row:auto;justify-self:start}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -78,165 +100,225 @@ document.addEventListener('DOMContentLoaded',()=>{
   phone.addEventListener('change',adapt);
   adapt();
 });
-</script></head><body><div id="watch-navigation"><nav aria-label="StockAgent 이동"><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#market">전체 시황</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#stocks">종목 분석</a><a class="nav-nodes" href="http://127.0.0.1:8780/nodes" title="운영 PC에서 열기">종목 노드 분석</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#flows">수급 비교</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#reports">산출물</a><details class="nav-more"><summary>더보기 ▾</summary><div><a class="nav-market" href="https://etin94-prog.github.io/stock_reports/reports/market_context.html">하락장 전체 뷰</a><a class="nav-watch" href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html">하락장 관찰판</a><a class="nav-summary" href="https://etin94-prog.github.io/stock_reports/reports/dashboard_summary.html">모바일 요약</a><a class="nav-hub" href="https://etin94-prog.github.io/stock_reports/reports/stockeasy_hub.html">종목별 리서치</a><a class="nav-my" href="https://etin94-prog.github.io/stock_reports/reports/my_dashboard.html">My 대시보드</a><a class="nav-guide" href="https://etin94-prog.github.io/stock_reports/reports/onboarding.html">사용 안내</a><a class="nav-workbench" href="http://127.0.0.1:8780/workbench">PC 검증실</a><p>PC 검증실: 실사 기록 · 지지 이력 · 분기 대조 · 통합 검사 · 가상매매. 가정 입력과 저장은 StockAgent 서버가 실행 중인 이 PC에서 사용합니다.</p></div></details></nav></div><div class="layout"><aside><h1>등록 종목 비교</h1><p class="muted">12종목 · 생성 2026-12-16 18:05<br>저장된 회차입니다. 실시간 시세가 아닙니다.</p>
+</script></head><body><div id="watch-navigation"><nav aria-label="StockAgent 이동"><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#market">전체 시황</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#stocks">종목 분석</a><a class="nav-nodes" href="http://127.0.0.1:8780/nodes" title="운영 PC에서 열기">종목 노드 분석</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#flows">수급 비교</a><a href="https://etin94-prog.github.io/stock_reports/reports/dashboard_home.html#reports">산출물</a><details class="nav-more"><summary>더보기 ▾</summary><div><a class="nav-market" href="https://etin94-prog.github.io/stock_reports/reports/market_context.html">하락장 전체 뷰</a><a class="nav-watch" href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html">하락장 관찰판</a><a class="nav-summary" href="https://etin94-prog.github.io/stock_reports/reports/dashboard_summary.html">모바일 요약</a><a class="nav-hub" href="https://etin94-prog.github.io/stock_reports/reports/stockeasy_hub.html">종목별 리서치</a><a class="nav-my" href="https://etin94-prog.github.io/stock_reports/reports/my_dashboard.html">My 대시보드</a><a class="nav-guide" href="https://etin94-prog.github.io/stock_reports/reports/onboarding.html">사용 안내</a><a class="nav-workbench" href="http://127.0.0.1:8780/workbench">PC 검증실</a><p>PC 검증실: 실사 기록 · 지지 이력 · 분기 대조 · 통합 검사 · 가상매매. 가정 입력과 저장은 StockAgent 서버가 실행 중인 이 PC에서 사용합니다.</p></div></details></nav></div><div class="layout"><aside><h1>등록 종목 비교</h1><p class="muted">12종목 · 생성 2026-12-16 18:18<br>저장된 회차입니다. 실시간 시세가 아닙니다.</p>
 <label for="find">종목 찾기</label><input id="find" type="search" placeholder="종목명 입력"><nav aria-label="종목 이동"><a href="#stock-267260">HD현대일렉트릭</a><a href="#stock-329180">HD현대중공업</a><a href="#stock-373220">LG에너지솔루션</a><a href="#stock-218410">RFHIC</a><a href="#stock-000660">SK하이닉스</a><a href="#stock-034020">두산에너빌리티</a><a href="#stock-058470">리노공업</a><a href="#stock-005930">삼성전자</a><a href="#stock-007660">이수페타시스</a><a href="#stock-039490">키움증권</a><a href="#stock-352820">하이브</a><a href="#stock-195870">해성디에스</a></nav></aside>
 <main><section class="top"><b>변화 확인</b><p>점수·행동이 바뀐 종목부터 표시합니다. 2~4개를 선택하면 종가를 비교할 수 있습니다.</p>
 </section><div class="cards"><article class="stock" id="stock-267260" data-name="HD현대일렉트릭"
- data-prices="{&quot;20260917&quot;: 712000.0, &quot;20260918&quot;: 725000.0, &quot;20260921&quot;: 714000.0, &quot;20260922&quot;: 714000.0, &quot;20260923&quot;: 708000.0, &quot;20260928&quot;: 693000.0, &quot;20260929&quot;: 681000.0, &quot;20260930&quot;: 662000.0, &quot;20261001&quot;: 673000.0, &quot;20261002&quot;: 678000.0, &quot;20261006&quot;: 683000.0, &quot;20261007&quot;: 628000.0, &quot;20261008&quot;: 606000.0, &quot;20261012&quot;: 582000.0, &quot;20261013&quot;: 560000.0, &quot;20261014&quot;: 543000.0, &quot;20261015&quot;: 487000.0, &quot;20261016&quot;: 516000.0, &quot;20261019&quot;: 525000.0, &quot;20261020&quot;: 487500.0, &quot;20261021&quot;: 499000.0, &quot;20261022&quot;: 490000.0, &quot;20261023&quot;: 470000.0, &quot;20261026&quot;: 447000.0, &quot;20261027&quot;: 450000.0, &quot;20261028&quot;: 462500.0, &quot;20261029&quot;: 440500.0, &quot;20261030&quot;: 424500.0, &quot;20261102&quot;: 446500.0, &quot;20261103&quot;: 439000.0, &quot;20261104&quot;: 438500.0, &quot;20261105&quot;: 401500.0, &quot;20261106&quot;: 366500.0, &quot;20261109&quot;: 356000.0, &quot;20261110&quot;: 394000.0, &quot;20261111&quot;: 405000.0, &quot;20261112&quot;: 421000.0, &quot;20261113&quot;: 416000.0, &quot;20261116&quot;: 401000.0, &quot;20261117&quot;: 378500.0, &quot;20261118&quot;: 382500.0, &quot;20261119&quot;: 415500.0, &quot;20261120&quot;: 386500.0, &quot;20261123&quot;: 377500.0, &quot;20261124&quot;: 400000.0, &quot;20261125&quot;: 383000.0, &quot;20261126&quot;: 387500.0, &quot;20261127&quot;: 418500.0, &quot;20261130&quot;: 453000.0, &quot;20261201&quot;: 480000.0, &quot;20261202&quot;: 493000.0, &quot;20261203&quot;: 592000.0, &quot;20261204&quot;: 528000.0, &quot;20261207&quot;: 556000.0, &quot;20261208&quot;: 544000.0, &quot;20261209&quot;: 508000.0, &quot;20261210&quot;: 533000.0, &quot;20261211&quot;: 511000.0, &quot;20261214&quot;: 511000.0, &quot;20261215&quot;: 510000.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 712000.0, &quot;20260918&quot;: 725000.0, &quot;20260921&quot;: 714000.0, &quot;20260922&quot;: 714000.0, &quot;20260923&quot;: 708000.0, &quot;20260928&quot;: 693000.0, &quot;20260929&quot;: 681000.0, &quot;20260930&quot;: 662000.0, &quot;20261001&quot;: 673000.0, &quot;20261002&quot;: 678000.0, &quot;20261006&quot;: 683000.0, &quot;20261007&quot;: 628000.0, &quot;20261008&quot;: 606000.0, &quot;20261012&quot;: 582000.0, &quot;20261013&quot;: 560000.0, &quot;20261014&quot;: 543000.0, &quot;20261015&quot;: 487000.0, &quot;20261016&quot;: 516000.0, &quot;20261019&quot;: 525000.0, &quot;20261020&quot;: 487500.0, &quot;20261021&quot;: 499000.0, &quot;20261022&quot;: 490000.0, &quot;20261023&quot;: 470000.0, &quot;20261026&quot;: 447000.0, &quot;20261027&quot;: 450000.0, &quot;20261028&quot;: 462500.0, &quot;20261029&quot;: 440500.0, &quot;20261030&quot;: 424500.0, &quot;20261102&quot;: 446500.0, &quot;20261103&quot;: 439000.0, &quot;20261104&quot;: 438500.0, &quot;20261105&quot;: 401500.0, &quot;20261106&quot;: 366500.0, &quot;20261109&quot;: 356000.0, &quot;20261110&quot;: 394000.0, &quot;20261111&quot;: 405000.0, &quot;20261112&quot;: 421000.0, &quot;20261113&quot;: 416000.0, &quot;20261116&quot;: 401000.0, &quot;20261117&quot;: 378500.0, &quot;20261118&quot;: 382500.0, &quot;20261119&quot;: 415500.0, &quot;20261120&quot;: 386500.0, &quot;20261123&quot;: 377500.0, &quot;20261124&quot;: 400000.0, &quot;20261125&quot;: 383000.0, &quot;20261126&quot;: 387500.0, &quot;20261127&quot;: 418500.0, &quot;20261130&quot;: 453000.0, &quot;20261201&quot;: 480000.0, &quot;20261202&quot;: 493000.0, &quot;20261203&quot;: 592000.0, &quot;20261204&quot;: 528000.0, &quot;20261207&quot;: 556000.0, &quot;20261208&quot;: 544000.0, &quot;20261209&quot;: 508000.0, &quot;20261210&quot;: 533000.0, &quot;20261211&quot;: 511000.0, &quot;20261214&quot;: 511000.0, &quot;20261215&quot;: 510000.0}" data-recorded="2026-12-16 15:55"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSPI" data-flow-at="20261216 15:30"
+ data-industry="전기장비" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;09:30&quot;, 0.0], [&quot;10:30&quot;, 1021.0], [&quot;11:00&quot;, 1021.0], [&quot;11:30&quot;, 1548.0], [&quot;12:00&quot;, 1548.0], [&quot;12:30&quot;, 1548.0], [&quot;13:00&quot;, 1548.0], [&quot;13:30&quot;, 4222.0], [&quot;14:00&quot;, 4222.0], [&quot;14:30&quot;, 5320.0], [&quot;15:00&quot;, 5320.0], [&quot;15:30&quot;, 5320.0]], &quot;\uae30\uad00&quot;: [[&quot;10:30&quot;, -1545.0], [&quot;11:00&quot;, -1545.0], [&quot;11:30&quot;, 0.0], [&quot;12:00&quot;, 0.0], [&quot;12:30&quot;, 0.0], [&quot;13:00&quot;, 0.0], [&quot;13:30&quot;, 0.0], [&quot;14:00&quot;, 0.0], [&quot;14:30&quot;, 513.0], [&quot;15:00&quot;, 513.0], [&quot;15:30&quot;, 513.0]], &quot;\ud310\uc815&quot;: [[&quot;2026-12-03 16:01&quot;, 65.8], [&quot;2026-12-03 20:33&quot;, 70.6], [&quot;2026-12-03 22:54&quot;, 71.4], [&quot;2026-12-04 16:03&quot;, 48.3], [&quot;2026-12-04 21:08&quot;, 56.9], [&quot;2026-12-04 21:39&quot;, 56.9], [&quot;2026-12-07 21:09&quot;, 58.6], [&quot;2026-12-08 17:19&quot;, 50.4], [&quot;2026-12-08 20:28&quot;, 49.2], [&quot;2026-12-09 16:00&quot;, 39.2], [&quot;2026-12-09 20:26&quot;, 38.6], [&quot;2026-12-10 15:56&quot;, 55.4], [&quot;2026-12-10 20:33&quot;, 53.9], [&quot;2026-12-11 16:02&quot;, 56.3], [&quot;2026-12-11 20:49&quot;, 56.6], [&quot;2026-12-14 16:03&quot;, 54.7], [&quot;2026-12-14 21:23&quot;, 52.7], [&quot;2026-12-15 15:56&quot;, 59.6], [&quot;2026-12-15 20:26&quot;, 59.1], [&quot;2026-12-16 15:55&quot;, 52.1]]}"
+ data-foreign="+5,320" data-institution="+513">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>HD현대일렉트릭</h2><span class="muted">267260</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="down"><div><small>20261215 저장 종가</small><b>510,000원</b> <span>-0.20%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,31.3 7.3,27.0 12.5,30.8 17.8,32.0 23.1,29.1 28.3,31.3 33.6,30.7 38.8,26.6 44.1,22.1 49.4,18.6 54.6,16.9 59.9,4.0 65.2,12.4 70.4,8.7 75.7,10.3 80.9,15.0 86.2,11.7 91.5,14.6 96.7,14.6 102.0,14.7"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 15:55 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 충족도 높음</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>52.1</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 59.1점 / 상승 신호 충돌 — 추격 보류</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 59.1점 / 상승 신호 충돌 — 추격 보류 · 총점 차이 -7.0점</p>
+<details><summary>당일 지표 변화 6개</summary><p>직전 2026-12-15 20:26 대비 · 변동폭 순</p><p>일목 3요소 15 → 4점 · 추세 지속 10 → 0점 · 그랜빌 국면 6 → 12점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 7.5/15점<meter aria-label="거래량 관문" max="15.0" value="7.5"></meter></div><div>추세 구조 · 4/15점<meter aria-label="추세 구조" max="15.0" value="4.0"></meter></div><div>그랜빌 국면 · 12/12점<meter aria-label="그랜빌 국면" max="12.0" value="12.0"></meter></div><div>일목 3요소 · 4/15점<meter aria-label="일목 3요소" max="15.0" value="4.0"></meter></div><div>추세 지속 · 0/10점<meter aria-label="추세 지속" max="10.0" value="0.0"></meter></div><div>급등주 요건 · 2/10점<meter aria-label="급등주 요건" max="10.0" value="2"></meter></div><div>지표 시그널 · 9.7/23점<meter aria-label="지표 시그널" max="23.0" value="9.7"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 높음</span><small>원본 점수 69.7</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 낮음</span><small>원본 점수 39.2</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 일목 3요소 3/3 매수</li><li>일봉 · B · 거래량 관문 상승시세의 관문 통과</li><li>일봉 · B · 지표 시그널 가중 매수 7.9 / 매도 3.3 · 동조 13B/5S</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음 (과거 측정에서 하락 국면의 65~79점은 오히려 평균보다 성과가 </li><li>일봉 · S · 급등주 요건 3/10 충족</li><li>일봉 · S · 그랜빌 국면 매도④</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-267260">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-329180" data-name="HD현대중공업"
- data-prices="{&quot;20260917&quot;: 469500.0, &quot;20260918&quot;: 460000.0, &quot;20260921&quot;: 450500.0, &quot;20260922&quot;: 455500.0, &quot;20260923&quot;: 441000.0, &quot;20260928&quot;: 442000.0, &quot;20260929&quot;: 429000.0, &quot;20260930&quot;: 433500.0, &quot;20261001&quot;: 431500.0, &quot;20261002&quot;: 426000.0, &quot;20261006&quot;: 420500.0, &quot;20261007&quot;: 400000.0, &quot;20261008&quot;: 384000.0, &quot;20261012&quot;: 365500.0, &quot;20261013&quot;: 366500.0, &quot;20261014&quot;: 369000.0, &quot;20261015&quot;: 352500.0, &quot;20261016&quot;: 351500.0, &quot;20261019&quot;: 345500.0, &quot;20261020&quot;: 318000.0, &quot;20261021&quot;: 320000.0, &quot;20261022&quot;: 309000.0, &quot;20261023&quot;: 305000.0, &quot;20261026&quot;: 289500.0, &quot;20261027&quot;: 291500.0, &quot;20261028&quot;: 285500.0, &quot;20261029&quot;: 272000.0, &quot;20261030&quot;: 274000.0, &quot;20261102&quot;: 288000.0, &quot;20261103&quot;: 287500.0, &quot;20261104&quot;: 283500.0, &quot;20261105&quot;: 271000.0, &quot;20261106&quot;: 262500.0, &quot;20261109&quot;: 257500.0, &quot;20261110&quot;: 267500.0, &quot;20261111&quot;: 262500.0, &quot;20261112&quot;: 267500.0, &quot;20261113&quot;: 271000.0, &quot;20261116&quot;: 270000.0, &quot;20261117&quot;: 256500.0, &quot;20261118&quot;: 255500.0, &quot;20261119&quot;: 261500.0, &quot;20261120&quot;: 247000.0, &quot;20261123&quot;: 238500.0, &quot;20261124&quot;: 250500.0, &quot;20261125&quot;: 243500.0, &quot;20261126&quot;: 238500.0, &quot;20261127&quot;: 250500.0, &quot;20261130&quot;: 256500.0, &quot;20261201&quot;: 259500.0, &quot;20261202&quot;: 261500.0, &quot;20261203&quot;: 272500.0, &quot;20261204&quot;: 253500.0, &quot;20261207&quot;: 252000.0, &quot;20261208&quot;: 260500.0, &quot;20261209&quot;: 264000.0, &quot;20261210&quot;: 265000.0, &quot;20261211&quot;: 259500.0, &quot;20261214&quot;: 267500.0, &quot;20261215&quot;: 266000.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 469500.0, &quot;20260918&quot;: 460000.0, &quot;20260921&quot;: 450500.0, &quot;20260922&quot;: 455500.0, &quot;20260923&quot;: 441000.0, &quot;20260928&quot;: 442000.0, &quot;20260929&quot;: 429000.0, &quot;20260930&quot;: 433500.0, &quot;20261001&quot;: 431500.0, &quot;20261002&quot;: 426000.0, &quot;20261006&quot;: 420500.0, &quot;20261007&quot;: 400000.0, &quot;20261008&quot;: 384000.0, &quot;20261012&quot;: 365500.0, &quot;20261013&quot;: 366500.0, &quot;20261014&quot;: 369000.0, &quot;20261015&quot;: 352500.0, &quot;20261016&quot;: 351500.0, &quot;20261019&quot;: 345500.0, &quot;20261020&quot;: 318000.0, &quot;20261021&quot;: 320000.0, &quot;20261022&quot;: 309000.0, &quot;20261023&quot;: 305000.0, &quot;20261026&quot;: 289500.0, &quot;20261027&quot;: 291500.0, &quot;20261028&quot;: 285500.0, &quot;20261029&quot;: 272000.0, &quot;20261030&quot;: 274000.0, &quot;20261102&quot;: 288000.0, &quot;20261103&quot;: 287500.0, &quot;20261104&quot;: 283500.0, &quot;20261105&quot;: 271000.0, &quot;20261106&quot;: 262500.0, &quot;20261109&quot;: 257500.0, &quot;20261110&quot;: 267500.0, &quot;20261111&quot;: 262500.0, &quot;20261112&quot;: 267500.0, &quot;20261113&quot;: 271000.0, &quot;20261116&quot;: 270000.0, &quot;20261117&quot;: 256500.0, &quot;20261118&quot;: 255500.0, &quot;20261119&quot;: 261500.0, &quot;20261120&quot;: 247000.0, &quot;20261123&quot;: 238500.0, &quot;20261124&quot;: 250500.0, &quot;20261125&quot;: 243500.0, &quot;20261126&quot;: 238500.0, &quot;20261127&quot;: 250500.0, &quot;20261130&quot;: 256500.0, &quot;20261201&quot;: 259500.0, &quot;20261202&quot;: 261500.0, &quot;20261203&quot;: 272500.0, &quot;20261204&quot;: 253500.0, &quot;20261207&quot;: 252000.0, &quot;20261208&quot;: 260500.0, &quot;20261209&quot;: 264000.0, &quot;20261210&quot;: 265000.0, &quot;20261211&quot;: 259500.0, &quot;20261214&quot;: 267500.0, &quot;20261215&quot;: 266000.0}" data-recorded="2026-12-16 15:41"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSPI" data-flow-at="20261216 15:30"
+ data-industry="조선" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;10:30&quot;, -514.0], [&quot;11:00&quot;, -514.0], [&quot;11:30&quot;, -1045.0], [&quot;12:00&quot;, -1045.0], [&quot;12:30&quot;, -1045.0], [&quot;13:00&quot;, -1045.0], [&quot;13:30&quot;, -534.0], [&quot;14:00&quot;, -534.0], [&quot;14:30&quot;, -532.0], [&quot;15:00&quot;, -532.0], [&quot;15:30&quot;, -532.0]], &quot;\uae30\uad00&quot;: [[&quot;10:30&quot;, -258.0], [&quot;11:00&quot;, -258.0], [&quot;11:30&quot;, 0.0], [&quot;12:00&quot;, 0.0], [&quot;12:30&quot;, 0.0], [&quot;13:00&quot;, 0.0], [&quot;13:30&quot;, 801.0], [&quot;14:00&quot;, 801.0], [&quot;14:30&quot;, 531.0], [&quot;15:00&quot;, 531.0], [&quot;15:30&quot;, 531.0]], &quot;\ud310\uc815&quot;: [[&quot;2026-12-03 15:44&quot;, 53.0], [&quot;2026-12-03 20:20&quot;, 51.5], [&quot;2026-12-03 22:49&quot;, 52.4], [&quot;2026-12-04 15:43&quot;, 46.2], [&quot;2026-12-04 20:58&quot;, 46.1], [&quot;2026-12-07 20:30&quot;, 52.9], [&quot;2026-12-08 16:12&quot;, 46.8], [&quot;2026-12-08 20:18&quot;, 49.2], [&quot;2026-12-09 15:45&quot;, 47.6], [&quot;2026-12-09 20:17&quot;, 47.0], [&quot;2026-12-10 13:17&quot;, 41.7], [&quot;2026-12-10 15:41&quot;, 48.7], [&quot;2026-12-10 20:22&quot;, 48.1], [&quot;2026-12-11 15:43&quot;, 39.4], [&quot;2026-12-11 20:35&quot;, 42.1], [&quot;2026-12-14 15:43&quot;, 55.2], [&quot;2026-12-14 20:41&quot;, 53.7], [&quot;2026-12-15 15:42&quot;, 50.2], [&quot;2026-12-15 20:18&quot;, 50.3], [&quot;2026-12-16 15:41&quot;, 39.8]]}"
+ data-foreign="-532" data-institution="+531">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>HD현대중공업</h2><span class="muted">329180</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="down"><div><small>20261215 저장 종가</small><b>266,000원</b> <span>-0.56%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,18.0 7.3,13.1 12.5,25.0 17.8,32.0 23.1,22.1 28.3,27.9 33.6,32.0 38.8,22.1 44.1,17.2 49.4,14.7 54.6,13.1 59.9,4.0 65.2,19.6 70.4,20.9 75.7,13.9 80.9,11.0 86.2,10.2 91.5,14.7 96.7,8.1 102.0,9.4"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 15:41 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 충족도 낮음</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>39.8</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 50.3점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 50.3점 / 방향 혼조 — 상단 돌파·하단 이탈 확인 · 총점 차이 -10.5점</p>
+<details><summary>당일 지표 변화 3개</summary><p>직전 2026-12-15 20:18 대비 · 변동폭 순</p><p>일목 3요소 15 → 0점 · 지표 시그널 10.2 → 18.9점 · 급등주 요건 6 → 3점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 7.5/15점<meter aria-label="거래량 관문" max="15.0" value="7.5"></meter></div><div>추세 구조 · 7.5/15점<meter aria-label="추세 구조" max="15.0" value="7.5"></meter></div><div>그랜빌 국면 · 6/12점<meter aria-label="그랜빌 국면" max="12.0" value="6.0"></meter></div><div>일목 3요소 · 0/15점<meter aria-label="일목 3요소" max="15.0" value="0.0"></meter></div><div>추세 지속 · 5/10점<meter aria-label="추세 지속" max="10.0" value="5.0"></meter></div><div>급등주 요건 · 3/10점<meter aria-label="급등주 요건" max="10.0" value="3"></meter></div><div>지표 시그널 · 18.9/23점<meter aria-label="지표 시그널" max="23.0" value="18.9"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 낮음</span><small>원본 점수 35.4</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 47.9</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 추세 지속 하락추세선 유지</li><li>일봉 · S · 급등주 요건 0/10 충족</li><li>당일 · B · 지표 시그널 가중 매수 5.5 / 매도 1.0 · 동조 9B/2S</li><li>당일 · S · 일목 3요소 0/3 매수</li><li>당일 · S · 급등주 요건 3/10 충족</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
-<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85_20261211_mobile_fundamental.html">/dr · 2026-12-11</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-329180">하락장 관찰</a></div>
+<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85_20261210_1256_stockalarm_mobile.html">직전 /as · 2026-12-10 12:56</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85_20261211_mobile_fundamental.html">/dr · 2026-12-11</a><a href="https://etin94-prog.github.io/stock_reports/reports/HD%ED%98%84%EB%8C%80%EC%A4%91%EA%B3%B5%EC%97%85_20261210_mobile_fundamental.html">직전 /dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-329180">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-373220" data-name="LG에너지솔루션"
- data-prices="{&quot;20260917&quot;: 365000.0, &quot;20260918&quot;: 364000.0, &quot;20260921&quot;: 352000.0, &quot;20260922&quot;: 350500.0, &quot;20260923&quot;: 351500.0, &quot;20260928&quot;: 364000.0, &quot;20260929&quot;: 352500.0, &quot;20260930&quot;: 357000.0, &quot;20261001&quot;: 360500.0, &quot;20261002&quot;: 371000.0, &quot;20261006&quot;: 390000.0, &quot;20261007&quot;: 391000.0, &quot;20261008&quot;: 401000.0, &quot;20261012&quot;: 398000.0, &quot;20261013&quot;: 410000.0, &quot;20261014&quot;: 422000.0, &quot;20261015&quot;: 402500.0, &quot;20261016&quot;: 403000.0, &quot;20261019&quot;: 432000.0, &quot;20261020&quot;: 414000.0, &quot;20261021&quot;: 411500.0, &quot;20261022&quot;: 390000.0, &quot;20261023&quot;: 383000.0, &quot;20261026&quot;: 375000.0, &quot;20261027&quot;: 382500.0, &quot;20261028&quot;: 389500.0, &quot;20261029&quot;: 356000.0, &quot;20261030&quot;: 359500.0, &quot;20261102&quot;: 356000.0, &quot;20261103&quot;: 338000.0, &quot;20261104&quot;: 355000.0, &quot;20261105&quot;: 346000.0, &quot;20261106&quot;: 337500.0, &quot;20261109&quot;: 318000.0, &quot;20261110&quot;: 330500.0, &quot;20261111&quot;: 335500.0, &quot;20261112&quot;: 329500.0, &quot;20261113&quot;: 324500.0, &quot;20261116&quot;: 318500.0, &quot;20261117&quot;: 305500.0, &quot;20261118&quot;: 305000.0, &quot;20261119&quot;: 302000.0, &quot;20261120&quot;: 299500.0, &quot;20261123&quot;: 291500.0, &quot;20261124&quot;: 314500.0, &quot;20261125&quot;: 308500.0, &quot;20261126&quot;: 302000.0, &quot;20261127&quot;: 316500.0, &quot;20261130&quot;: 321000.0, &quot;20261201&quot;: 322500.0, &quot;20261202&quot;: 319500.0, &quot;20261203&quot;: 326500.0, &quot;20261204&quot;: 310500.0, &quot;20261207&quot;: 302000.0, &quot;20261208&quot;: 326000.0, &quot;20261209&quot;: 332500.0, &quot;20261210&quot;: 340000.0, &quot;20261211&quot;: 330000.0, &quot;20261214&quot;: 346000.0, &quot;20261215&quot;: 346500.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 365000.0, &quot;20260918&quot;: 364000.0, &quot;20260921&quot;: 352000.0, &quot;20260922&quot;: 350500.0, &quot;20260923&quot;: 351500.0, &quot;20260928&quot;: 364000.0, &quot;20260929&quot;: 352500.0, &quot;20260930&quot;: 357000.0, &quot;20261001&quot;: 360500.0, &quot;20261002&quot;: 371000.0, &quot;20261006&quot;: 390000.0, &quot;20261007&quot;: 391000.0, &quot;20261008&quot;: 401000.0, &quot;20261012&quot;: 398000.0, &quot;20261013&quot;: 410000.0, &quot;20261014&quot;: 422000.0, &quot;20261015&quot;: 402500.0, &quot;20261016&quot;: 403000.0, &quot;20261019&quot;: 432000.0, &quot;20261020&quot;: 414000.0, &quot;20261021&quot;: 411500.0, &quot;20261022&quot;: 390000.0, &quot;20261023&quot;: 383000.0, &quot;20261026&quot;: 375000.0, &quot;20261027&quot;: 382500.0, &quot;20261028&quot;: 389500.0, &quot;20261029&quot;: 356000.0, &quot;20261030&quot;: 359500.0, &quot;20261102&quot;: 356000.0, &quot;20261103&quot;: 338000.0, &quot;20261104&quot;: 355000.0, &quot;20261105&quot;: 346000.0, &quot;20261106&quot;: 337500.0, &quot;20261109&quot;: 318000.0, &quot;20261110&quot;: 330500.0, &quot;20261111&quot;: 335500.0, &quot;20261112&quot;: 329500.0, &quot;20261113&quot;: 324500.0, &quot;20261116&quot;: 318500.0, &quot;20261117&quot;: 305500.0, &quot;20261118&quot;: 305000.0, &quot;20261119&quot;: 302000.0, &quot;20261120&quot;: 299500.0, &quot;20261123&quot;: 291500.0, &quot;20261124&quot;: 314500.0, &quot;20261125&quot;: 308500.0, &quot;20261126&quot;: 302000.0, &quot;20261127&quot;: 316500.0, &quot;20261130&quot;: 321000.0, &quot;20261201&quot;: 322500.0, &quot;20261202&quot;: 319500.0, &quot;20261203&quot;: 326500.0, &quot;20261204&quot;: 310500.0, &quot;20261207&quot;: 302000.0, &quot;20261208&quot;: 326000.0, &quot;20261209&quot;: 332500.0, &quot;20261210&quot;: 340000.0, &quot;20261211&quot;: 330000.0, &quot;20261214&quot;: 346000.0, &quot;20261215&quot;: 346500.0}" data-recorded="2026-12-16 15:53"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSPI" data-flow-at="20261216 15:30"
+ data-industry="전기제품" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;09:30&quot;, 697.0], [&quot;10:30&quot;, 1044.0], [&quot;11:00&quot;, 1044.0], [&quot;11:30&quot;, 1445.0], [&quot;12:00&quot;, 1445.0], [&quot;12:30&quot;, 1445.0], [&quot;13:00&quot;, 1445.0], [&quot;13:30&quot;, 1080.0], [&quot;14:00&quot;, 1080.0], [&quot;14:30&quot;, 719.0], [&quot;15:00&quot;, 719.0], [&quot;15:30&quot;, 719.0]], &quot;\uae30\uad00&quot;: [[&quot;10:30&quot;, -348.0], [&quot;11:00&quot;, -348.0], [&quot;11:30&quot;, 360.0], [&quot;12:00&quot;, 360.0], [&quot;12:30&quot;, 360.0], [&quot;13:00&quot;, 360.0], [&quot;13:30&quot;, 9000.0], [&quot;14:00&quot;, 9000.0], [&quot;14:30&quot;, 12220.0], [&quot;15:00&quot;, 12220.0], [&quot;15:30&quot;, 12220.0]], &quot;\ud310\uc815&quot;: [[&quot;2026-12-02 20:27&quot;, 52.5], [&quot;2026-12-03 15:58&quot;, 47.1], [&quot;2026-12-03 20:31&quot;, 44.7], [&quot;2026-12-03 22:53&quot;, 45.6], [&quot;2026-12-04 16:01&quot;, 47.4], [&quot;2026-12-04 21:07&quot;, 48.0], [&quot;2026-12-07 21:03&quot;, 47.1], [&quot;2026-12-08 16:40&quot;, 59.7], [&quot;2026-12-08 20:27&quot;, 59.6], [&quot;2026-12-09 15:59&quot;, 51.2], [&quot;2026-12-09 20:25&quot;, 51.5], [&quot;2026-12-10 15:55&quot;, 54.2], [&quot;2026-12-10 20:31&quot;, 52.7], [&quot;2026-12-11 15:59&quot;, 46.8], [&quot;2026-12-11 20:48&quot;, 49.0], [&quot;2026-12-14 16:01&quot;, 63.2], [&quot;2026-12-14 21:21&quot;, 62.7], [&quot;2026-12-15 15:55&quot;, 47.5], [&quot;2026-12-15 20:25&quot;, 47.0], [&quot;2026-12-16 15:53&quot;, 54.6]]}"
+ data-foreign="+719" data-institution="+12,220">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>LG에너지솔루션</h2><span class="muted">373220</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="up"><div><small>20261215 저장 종가</small><b>346,500원</b> <span>+0.14%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,25.1 7.3,26.7 12.5,27.9 17.8,32.0 23.1,20.3 28.3,23.3 33.6,26.7 38.8,19.3 44.1,17.0 49.4,16.2 54.6,17.7 59.9,14.2 65.2,22.3 70.4,26.7 75.7,14.4 80.9,11.1 86.2,7.3 91.5,12.4 96.7,4.3 102.0,4.0"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 15:53 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 혼재</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>54.6</strong></div>
 <div><small>원본 행동</small><strong class="action">정규장 마감 약세 — 신규 진입 보류·이탈 관리</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 47.0점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 47.0점 / 방향 혼조 — 상단 돌파·하단 이탈 확인 · 총점 차이 +7.6점</p>
+<details><summary>당일 지표 변화 5개</summary><p>직전 2026-12-15 20:25 대비 · 변동폭 순</p><p>일목 3요소 11 → 0점 · 지표 시그널 7.3 → 16점 · 추세 지속 5 → 0점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 0/15점<meter aria-label="거래량 관문" max="15.0" value="0.0"></meter></div><div>추세 구조 · 7.5/15점<meter aria-label="추세 구조" max="15.0" value="7.5"></meter></div><div>그랜빌 국면 · 12/12점<meter aria-label="그랜빌 국면" max="12.0" value="12.0"></meter></div><div>일목 3요소 · 0/15점<meter aria-label="일목 3요소" max="15.0" value="0.0"></meter></div><div>추세 지속 · 0/10점<meter aria-label="추세 지속" max="10.0" value="0.0"></meter></div><div>급등주 요건 · 1/10점<meter aria-label="급등주 요건" max="10.0" value="1"></meter></div><div>지표 시그널 · 16/23점<meter aria-label="지표 시그널" max="23.0" value="16.0"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 혼재</span><small>원본 점수 46.4</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 낮음</span><small>원본 점수 36.5</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 추세 구조 고점 하락 (하락 우위)</li><li>일봉 · S · 지표 시그널 가중 매수 2.3 / 매도 5.4 · 동조 8B/9S</li><li>당일 · B · 그랜빌 국면 매수①</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
-<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/LG%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98_20261211_2010_stockalarm_mobile.html">/as · 2026-12-11 20:10</a><a href="https://etin94-prog.github.io/stock_reports/reports/LG%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/LG%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-373220">하락장 관찰</a></div>
+<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/LG%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98_20261211_2010_stockalarm_mobile.html">/as · 2026-12-11 20:10</a><a href="https://etin94-prog.github.io/stock_reports/reports/LG%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98_20261210_1530_stockalarm_mobile.html">직전 /as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/LG%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/LG%EC%97%90%EB%84%88%EC%A7%80%EC%86%94%EB%A3%A8%EC%85%98_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-373220">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-218410" data-name="RFHIC"
- data-prices="{&quot;20260917&quot;: 53400.0, &quot;20260918&quot;: 60100.0, &quot;20260921&quot;: 59700.0, &quot;20260922&quot;: 59000.0, &quot;20260923&quot;: 58600.0, &quot;20260928&quot;: 57300.0, &quot;20260929&quot;: 57800.0, &quot;20260930&quot;: 58500.0, &quot;20261001&quot;: 60000.0, &quot;20261002&quot;: 62000.0, &quot;20261006&quot;: 62400.0, &quot;20261007&quot;: 58900.0, &quot;20261008&quot;: 58500.0, &quot;20261012&quot;: 57300.0, &quot;20261013&quot;: 53700.0, &quot;20261014&quot;: 55300.0, &quot;20261015&quot;: 47550.0, &quot;20261016&quot;: 50300.0, &quot;20261019&quot;: 52100.0, &quot;20261020&quot;: 47450.0, &quot;20261021&quot;: 47650.0, &quot;20261022&quot;: 47200.0, &quot;20261023&quot;: 45350.0, &quot;20261026&quot;: 47150.0, &quot;20261027&quot;: 46900.0, &quot;20261028&quot;: 51500.0, &quot;20261029&quot;: 51800.0, &quot;20261030&quot;: 49500.0, &quot;20261102&quot;: 52000.0, &quot;20261103&quot;: 46950.0, &quot;20261104&quot;: 47950.0, &quot;20261105&quot;: 40100.0, &quot;20261106&quot;: 37200.0, &quot;20261109&quot;: 42450.0, &quot;20261110&quot;: 50600.0, &quot;20261111&quot;: 54600.0, &quot;20261112&quot;: 55100.0, &quot;20261113&quot;: 54600.0, &quot;20261116&quot;: 53600.0, &quot;20261117&quot;: 54700.0, &quot;20261118&quot;: 55700.0, &quot;20261119&quot;: 56000.0, &quot;20261120&quot;: 52200.0, &quot;20261123&quot;: 56600.0, &quot;20261124&quot;: 57200.0, &quot;20261125&quot;: 53600.0, &quot;20261126&quot;: 60000.0, &quot;20261127&quot;: 66200.0, &quot;20261130&quot;: 72400.0, &quot;20261201&quot;: 70800.0, &quot;20261202&quot;: 69700.0, &quot;20261203&quot;: 74300.0, &quot;20261204&quot;: 65600.0, &quot;20261207&quot;: 64900.0, &quot;20261208&quot;: 70400.0, &quot;20261209&quot;: 67500.0, &quot;20261210&quot;: 67600.0, &quot;20261211&quot;: 70700.0, &quot;20261214&quot;: 73200.0, &quot;20261215&quot;: 79700.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 53400.0, &quot;20260918&quot;: 60100.0, &quot;20260921&quot;: 59700.0, &quot;20260922&quot;: 59000.0, &quot;20260923&quot;: 58600.0, &quot;20260928&quot;: 57300.0, &quot;20260929&quot;: 57800.0, &quot;20260930&quot;: 58500.0, &quot;20261001&quot;: 60000.0, &quot;20261002&quot;: 62000.0, &quot;20261006&quot;: 62400.0, &quot;20261007&quot;: 58900.0, &quot;20261008&quot;: 58500.0, &quot;20261012&quot;: 57300.0, &quot;20261013&quot;: 53700.0, &quot;20261014&quot;: 55300.0, &quot;20261015&quot;: 47550.0, &quot;20261016&quot;: 50300.0, &quot;20261019&quot;: 52100.0, &quot;20261020&quot;: 47450.0, &quot;20261021&quot;: 47650.0, &quot;20261022&quot;: 47200.0, &quot;20261023&quot;: 45350.0, &quot;20261026&quot;: 47150.0, &quot;20261027&quot;: 46900.0, &quot;20261028&quot;: 51500.0, &quot;20261029&quot;: 51800.0, &quot;20261030&quot;: 49500.0, &quot;20261102&quot;: 52000.0, &quot;20261103&quot;: 46950.0, &quot;20261104&quot;: 47950.0, &quot;20261105&quot;: 40100.0, &quot;20261106&quot;: 37200.0, &quot;20261109&quot;: 42450.0, &quot;20261110&quot;: 50600.0, &quot;20261111&quot;: 54600.0, &quot;20261112&quot;: 55100.0, &quot;20261113&quot;: 54600.0, &quot;20261116&quot;: 53600.0, &quot;20261117&quot;: 54700.0, &quot;20261118&quot;: 55700.0, &quot;20261119&quot;: 56000.0, &quot;20261120&quot;: 52200.0, &quot;20261123&quot;: 56600.0, &quot;20261124&quot;: 57200.0, &quot;20261125&quot;: 53600.0, &quot;20261126&quot;: 60000.0, &quot;20261127&quot;: 66200.0, &quot;20261130&quot;: 72400.0, &quot;20261201&quot;: 70800.0, &quot;20261202&quot;: 69700.0, &quot;20261203&quot;: 74300.0, &quot;20261204&quot;: 65600.0, &quot;20261207&quot;: 64900.0, &quot;20261208&quot;: 70400.0, &quot;20261209&quot;: 67500.0, &quot;20261210&quot;: 67600.0, &quot;20261211&quot;: 70700.0, &quot;20261214&quot;: 73200.0, &quot;20261215&quot;: 79700.0}" data-recorded="2026-12-16 15:58"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSDAQ" data-flow-at="20261216 15:30"
+ data-industry="통신장비" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;09:30&quot;, -1023.0], [&quot;10:30&quot;, -1765.0], [&quot;11:00&quot;, -1765.0], [&quot;11:30&quot;, -1348.0], [&quot;12:00&quot;, -1348.0], [&quot;12:30&quot;, -1348.0], [&quot;13:00&quot;, -1348.0], [&quot;13:30&quot;, -2920.0], [&quot;14:00&quot;, -2920.0], [&quot;14:30&quot;, -3124.0], [&quot;15:00&quot;, -3124.0], [&quot;15:30&quot;, -3124.0]], &quot;\uae30\uad00&quot;: [[&quot;10:30&quot;, 463.0], [&quot;11:00&quot;, 463.0], [&quot;11:30&quot;, 807.0], [&quot;12:00&quot;, 807.0], [&quot;12:30&quot;, 807.0], [&quot;13:00&quot;, 807.0], [&quot;13:30&quot;, 1694.0], [&quot;14:00&quot;, 1694.0], [&quot;14:30&quot;, 2418.0], [&quot;15:00&quot;, 2418.0], [&quot;15:30&quot;, 2418.0]], &quot;\ud310\uc815&quot;: [[&quot;2026-12-02 20:33&quot;, 54.7], [&quot;2026-12-03 16:06&quot;, 55.9], [&quot;2026-12-03 20:38&quot;, 54.9], [&quot;2026-12-03 22:55&quot;, 55.7], [&quot;2026-12-04 16:13&quot;, 55.1], [&quot;2026-12-04 21:13&quot;, 57.3], [&quot;2026-12-07 21:15&quot;, 59.4], [&quot;2026-12-08 17:26&quot;, 50.0], [&quot;2026-12-08 20:31&quot;, 56.9], [&quot;2026-12-09 16:05&quot;, 35.4], [&quot;2026-12-09 20:29&quot;, 31.6], [&quot;2026-12-10 16:00&quot;, 52.5], [&quot;2026-12-10 20:37&quot;, 51.2], [&quot;2026-12-11 16:08&quot;, 50.5], [&quot;2026-12-11 20:54&quot;, 54.5], [&quot;2026-12-14 16:20&quot;, 54.9], [&quot;2026-12-14 21:43&quot;, 55.5], [&quot;2026-12-15 16:00&quot;, 54.5], [&quot;2026-12-15 20:29&quot;, 58.7], [&quot;2026-12-16 15:58&quot;, 58.1]]}"
+ data-foreign="-3,124" data-institution="+2,418">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>RFHIC</h2><span class="muted">218410</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="up"><div><small>20261215 저장 종가</small><b>79,700원</b> <span>+8.88%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,28.4 7.3,28.1 12.5,32.0 17.8,27.5 23.1,26.9 28.3,30.6 33.6,24.1 38.8,17.7 44.1,11.4 49.4,13.1 54.6,14.2 59.9,9.5 65.2,18.4 70.4,19.1 75.7,13.5 80.9,16.4 86.2,16.3 91.5,13.2 96.7,10.6 102.0,4.0"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 15:58 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 충족도 높음</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>58.1</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 58.7점 / 시간외 수급 확인 — 익일 관심 강화</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 58.7점 / 시간외 수급 확인 — 익일 관심 강화 · 총점 차이 -0.6점</p>
+<details><summary>당일 지표 변화 3개</summary><p>직전 2026-12-15 20:29 대비 · 변동폭 순</p><p>일목 3요소 15 → 0점 · 지표 시그널 5 → 17.8점 · 추세 지속 5 → 10점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 7.5/15점<meter aria-label="거래량 관문" max="15.0" value="7.5"></meter></div><div>추세 구조 · 7.5/15점<meter aria-label="추세 구조" max="15.0" value="7.5"></meter></div><div>그랜빌 국면 · 6/12점<meter aria-label="그랜빌 국면" max="12.0" value="6.0"></meter></div><div>일목 3요소 · 0/15점<meter aria-label="일목 3요소" max="15.0" value="0.0"></meter></div><div>추세 지속 · 10/10점<meter aria-label="추세 지속" max="10.0" value="10.0"></meter></div><div>급등주 요건 · 1/10점<meter aria-label="급등주 요건" max="10.0" value="1"></meter></div><div>지표 시그널 · 17.8/23점<meter aria-label="지표 시그널" max="23.0" value="17.8"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 높음</span><small>원본 점수 76.3</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 49.8</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 일목 3요소 3/3 매수</li><li>일봉 · B · 추세 구조 상승추세 성립</li><li>일봉 · S · KOSDAQ 하락 국면 — 이 점수를 방향 근거로 쓰지 않음 (과거 측정에서 하락 국면의 65~79점은 오히려 평균보다 성과가</li><li>일봉 · S · 급등주 요건 3/10 충족</li><li>일봉 · S · 그랜빌 국면 매도④</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/RFHIC_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/RFHIC_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/RFHIC_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-218410">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-000660" data-name="SK하이닉스"
- data-prices="{&quot;20260917&quot;: 1745000.0, &quot;20260918&quot;: 1857000.0, &quot;20260921&quot;: 1868000.0, &quot;20260922&quot;: 1840000.0, &quot;20260923&quot;: 1862000.0, &quot;20260928&quot;: 1768000.0, &quot;20260929&quot;: 1765000.0, &quot;20260930&quot;: 1776000.0, &quot;20261001&quot;: 1833000.0, &quot;20261002&quot;: 1841000.0, &quot;20261006&quot;: 1773000.0, &quot;20261007&quot;: 1723000.0, &quot;20261008&quot;: 1681000.0, &quot;20261012&quot;: 1605000.0, &quot;20261013&quot;: 1443000.0, &quot;20261014&quot;: 1419000.0, &quot;20261015&quot;: 1262000.0, &quot;20261016&quot;: 1272000.0, &quot;20261019&quot;: 1277000.0, &quot;20261020&quot;: 1223000.0, &quot;20261021&quot;: 1294000.0, &quot;20261022&quot;: 1223000.0, &quot;20261023&quot;: 1277000.0, &quot;20261026&quot;: 1275000.0, &quot;20261027&quot;: 1341000.0, &quot;20261028&quot;: 1487000.0, &quot;20261029&quot;: 1526000.0, &quot;20261030&quot;: 1418000.0, &quot;20261102&quot;: 1472000.0, &quot;20261103&quot;: 1398000.0, &quot;20261104&quot;: 1396000.0, &quot;20261105&quot;: 1264000.0, &quot;20261106&quot;: 1132000.0, &quot;20261109&quot;: 1136000.0, &quot;20261110&quot;: 1212000.0, &quot;20261111&quot;: 1277000.0, &quot;20261112&quot;: 1254000.0, &quot;20261113&quot;: 1216000.0, &quot;20261116&quot;: 1120000.0, &quot;20261117&quot;: 1098000.0, &quot;20261118&quot;: 1144000.0, &quot;20261119&quot;: 1183000.0, &quot;20261120&quot;: 1113000.0, &quot;20261123&quot;: 1085000.0, &quot;20261124&quot;: 1158000.0, &quot;20261125&quot;: 1030000.0, &quot;20261126&quot;: 1053000.0, &quot;20261127&quot;: 1110000.0, &quot;20261130&quot;: 1237000.0, &quot;20261201&quot;: 1260000.0, &quot;20261202&quot;: 1291000.0, &quot;20261203&quot;: 1337000.0, &quot;20261204&quot;: 1253000.0, &quot;20261207&quot;: 1234000.0, &quot;20261208&quot;: 1270000.0, &quot;20261209&quot;: 1229000.0, &quot;20261210&quot;: 1268000.0, &quot;20261211&quot;: 1165000.0, &quot;20261214&quot;: 1191000.0, &quot;20261215&quot;: 1150000.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 1745000.0, &quot;20260918&quot;: 1857000.0, &quot;20260921&quot;: 1868000.0, &quot;20260922&quot;: 1840000.0, &quot;20260923&quot;: 1862000.0, &quot;20260928&quot;: 1768000.0, &quot;20260929&quot;: 1765000.0, &quot;20260930&quot;: 1776000.0, &quot;20261001&quot;: 1833000.0, &quot;20261002&quot;: 1841000.0, &quot;20261006&quot;: 1773000.0, &quot;20261007&quot;: 1723000.0, &quot;20261008&quot;: 1681000.0, &quot;20261012&quot;: 1605000.0, &quot;20261013&quot;: 1443000.0, &quot;20261014&quot;: 1419000.0, &quot;20261015&quot;: 1262000.0, &quot;20261016&quot;: 1272000.0, &quot;20261019&quot;: 1277000.0, &quot;20261020&quot;: 1223000.0, &quot;20261021&quot;: 1294000.0, &quot;20261022&quot;: 1223000.0, &quot;20261023&quot;: 1277000.0, &quot;20261026&quot;: 1275000.0, &quot;20261027&quot;: 1341000.0, &quot;20261028&quot;: 1487000.0, &quot;20261029&quot;: 1526000.0, &quot;20261030&quot;: 1418000.0, &quot;20261102&quot;: 1472000.0, &quot;20261103&quot;: 1398000.0, &quot;20261104&quot;: 1396000.0, &quot;20261105&quot;: 1264000.0, &quot;20261106&quot;: 1132000.0, &quot;20261109&quot;: 1136000.0, &quot;20261110&quot;: 1212000.0, &quot;20261111&quot;: 1277000.0, &quot;20261112&quot;: 1254000.0, &quot;20261113&quot;: 1216000.0, &quot;20261116&quot;: 1120000.0, &quot;20261117&quot;: 1098000.0, &quot;20261118&quot;: 1144000.0, &quot;20261119&quot;: 1183000.0, &quot;20261120&quot;: 1113000.0, &quot;20261123&quot;: 1085000.0, &quot;20261124&quot;: 1158000.0, &quot;20261125&quot;: 1030000.0, &quot;20261126&quot;: 1053000.0, &quot;20261127&quot;: 1110000.0, &quot;20261130&quot;: 1237000.0, &quot;20261201&quot;: 1260000.0, &quot;20261202&quot;: 1291000.0, &quot;20261203&quot;: 1337000.0, &quot;20261204&quot;: 1253000.0, &quot;20261207&quot;: 1234000.0, &quot;20261208&quot;: 1270000.0, &quot;20261209&quot;: 1229000.0, &quot;20261210&quot;: 1268000.0, &quot;20261211&quot;: 1165000.0, &quot;20261214&quot;: 1191000.0, &quot;20261215&quot;: 1150000.0}" data-recorded="2026-12-16 15:49"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSPI" data-flow-at="20261216 15:30"
+ data-industry="반도체와반도체장비" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;09:30&quot;, -2191.0], [&quot;10:30&quot;, -1122.0], [&quot;11:00&quot;, -1122.0], [&quot;11:30&quot;, 15898.0], [&quot;12:00&quot;, 15898.0], [&quot;12:30&quot;, 15898.0], [&quot;13:00&quot;, 15898.0], [&quot;13:30&quot;, -34136.0], [&quot;14:00&quot;, -34136.0], [&quot;14:30&quot;, -34712.0], [&quot;15:00&quot;, -34712.0], [&quot;15:30&quot;, -34712.0]], &quot;\uae30\uad00&quot;: [[&quot;10:30&quot;, -10116.0], [&quot;11:00&quot;, -10116.0], [&quot;11:30&quot;, -11430.0], [&quot;12:00&quot;, -11430.0], [&quot;12:30&quot;, -11430.0], [&quot;13:00&quot;, -11430.0], [&quot;13:30&quot;, -30810.0], [&quot;14:00&quot;, -30810.0], [&quot;14:30&quot;, 4070.0], [&quot;15:00&quot;, 4070.0], [&quot;15:30&quot;, 4070.0]], &quot;\ud310\uc815&quot;: [[&quot;2026-12-02 20:25&quot;, 42.7], [&quot;2026-12-03 15:53&quot;, 48.2], [&quot;2026-12-03 20:28&quot;, 45.4], [&quot;2026-12-03 22:52&quot;, 46.3], [&quot;2026-12-04 15:56&quot;, 38.9], [&quot;2026-12-04 21:04&quot;, 42.9], [&quot;2026-12-07 20:48&quot;, 38.8], [&quot;2026-12-08 16:32&quot;, 46.6], [&quot;2026-12-08 20:25&quot;, 46.0], [&quot;2026-12-09 15:55&quot;, 40.9], [&quot;2026-12-09 20:23&quot;, 41.6], [&quot;2026-12-10 15:50&quot;, 46.7], [&quot;2026-12-10 20:29&quot;, 41.2], [&quot;2026-12-11 15:55&quot;, 40.2], [&quot;2026-12-11 20:45&quot;, 48.7], [&quot;2026-12-14 15:52&quot;, 50.6], [&quot;2026-12-14 21:19&quot;, 49.9], [&quot;2026-12-15 15:51&quot;, 44.6], [&quot;2026-12-15 20:23&quot;, 43.3], [&quot;2026-12-16 15:49&quot;, 31.7]]}"
+ data-foreign="-34,712" data-institution="+4,070">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>SK하이닉스</h2><span class="muted">000660</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="down"><div><small>20261215 저장 종가</small><b>1,150,000원</b> <span>-3.44%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,21.6 7.3,18.0 12.5,24.4 17.8,27.0 23.1,20.3 28.3,32.0 33.6,29.9 38.8,24.7 44.1,13.1 49.4,11.0 54.6,8.2 59.9,4.0 65.2,11.7 70.4,13.4 75.7,10.1 80.9,13.9 86.2,10.3 91.5,19.7 96.7,17.3 102.0,21.1"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 15:49 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 충족도 낮음</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>31.7</strong></div>
 <div><small>원본 행동</small><strong class="action">정규장 마감 약세 — 신규 진입 보류·이탈 관리</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 43.3점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 43.3점 / 방향 혼조 — 상단 돌파·하단 이탈 확인 · 총점 차이 -11.6점</p>
+<details><summary>당일 지표 변화 5개</summary><p>직전 2026-12-15 20:23 대비 · 변동폭 순</p><p>일목 3요소 15 → 0점 · 추세 지속 10 → 0점 · 그랜빌 국면 6 → 0점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 7.5/15점<meter aria-label="거래량 관문" max="15.0" value="7.5"></meter></div><div>추세 구조 · 7.5/15점<meter aria-label="추세 구조" max="15.0" value="7.5"></meter></div><div>그랜빌 국면 · 0/12점<meter aria-label="그랜빌 국면" max="12.0" value="0.0"></meter></div><div>일목 3요소 · 0/15점<meter aria-label="일목 3요소" max="15.0" value="0.0"></meter></div><div>추세 지속 · 0/10점<meter aria-label="추세 지속" max="10.0" value="0.0"></meter></div><div>급등주 요건 · 2/10점<meter aria-label="급등주 요건" max="10.0" value="2"></meter></div><div>지표 시그널 · 15.5/23점<meter aria-label="지표 시그널" max="23.0" value="15.5"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 낮음</span><small>원본 점수 36.6</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 낮음</span><small>원본 점수 32.5</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 지표 시그널 가중 매수 7.3 / 매도 4.2 · 동조 12B/9S</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 그랜빌 국면 매도①</li><li>일봉 · S · 추세 지속 하락추세선 유지</li><li>당일 · S · 그랜빌 국면 매도①</li><li>당일 · S · 일목 3요소 0/3 매수</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-000660">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-034020" data-name="두산에너빌리티"
- data-prices="{&quot;20260917&quot;: 85400.0, &quot;20260918&quot;: 84900.0, &quot;20260921&quot;: 85300.0, &quot;20260922&quot;: 86500.0, &quot;20260923&quot;: 81700.0, &quot;20260928&quot;: 82000.0, &quot;20260929&quot;: 79700.0, &quot;20260930&quot;: 81600.0, &quot;20261001&quot;: 82100.0, &quot;20261002&quot;: 81100.0, &quot;20261006&quot;: 81500.0, &quot;20261007&quot;: 80500.0, &quot;20261008&quot;: 78000.0, &quot;20261012&quot;: 71500.0, &quot;20261013&quot;: 70200.0, &quot;20261014&quot;: 69400.0, &quot;20261015&quot;: 63300.0, &quot;20261016&quot;: 64600.0, &quot;20261019&quot;: 66600.0, &quot;20261020&quot;: 62800.0, &quot;20261021&quot;: 63500.0, &quot;20261022&quot;: 61600.0, &quot;20261023&quot;: 59400.0, &quot;20261026&quot;: 57600.0, &quot;20261027&quot;: 58900.0, &quot;20261028&quot;: 61400.0, &quot;20261029&quot;: 56700.0, &quot;20261030&quot;: 54800.0, &quot;20261102&quot;: 55700.0, &quot;20261103&quot;: 52200.0, &quot;20261104&quot;: 52700.0, &quot;20261105&quot;: 49300.0, &quot;20261106&quot;: 44700.0, &quot;20261109&quot;: 43350.0, &quot;20261110&quot;: 46950.0, &quot;20261111&quot;: 47350.0, &quot;20261112&quot;: 47200.0, &quot;20261113&quot;: 46850.0, &quot;20261116&quot;: 44900.0, &quot;20261117&quot;: 42600.0, &quot;20261118&quot;: 43050.0, &quot;20261119&quot;: 43800.0, &quot;20261120&quot;: 40750.0, &quot;20261123&quot;: 39700.0, &quot;20261124&quot;: 42850.0, &quot;20261125&quot;: 40000.0, &quot;20261126&quot;: 40500.0, &quot;20261127&quot;: 43900.0, &quot;20261130&quot;: 46800.0, &quot;20261201&quot;: 48500.0, &quot;20261202&quot;: 48700.0, &quot;20261203&quot;: 54700.0, &quot;20261204&quot;: 49500.0, &quot;20261207&quot;: 49550.0, &quot;20261208&quot;: 49700.0, &quot;20261209&quot;: 49850.0, &quot;20261210&quot;: 49950.0, &quot;20261211&quot;: 47750.0, &quot;20261214&quot;: 48600.0, &quot;20261215&quot;: 47600.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 85400.0, &quot;20260918&quot;: 84900.0, &quot;20260921&quot;: 85300.0, &quot;20260922&quot;: 86500.0, &quot;20260923&quot;: 81700.0, &quot;20260928&quot;: 82000.0, &quot;20260929&quot;: 79700.0, &quot;20260930&quot;: 81600.0, &quot;20261001&quot;: 82100.0, &quot;20261002&quot;: 81100.0, &quot;20261006&quot;: 81500.0, &quot;20261007&quot;: 80500.0, &quot;20261008&quot;: 78000.0, &quot;20261012&quot;: 71500.0, &quot;20261013&quot;: 70200.0, &quot;20261014&quot;: 69400.0, &quot;20261015&quot;: 63300.0, &quot;20261016&quot;: 64600.0, &quot;20261019&quot;: 66600.0, &quot;20261020&quot;: 62800.0, &quot;20261021&quot;: 63500.0, &quot;20261022&quot;: 61600.0, &quot;20261023&quot;: 59400.0, &quot;20261026&quot;: 57600.0, &quot;20261027&quot;: 58900.0, &quot;20261028&quot;: 61400.0, &quot;20261029&quot;: 56700.0, &quot;20261030&quot;: 54800.0, &quot;20261102&quot;: 55700.0, &quot;20261103&quot;: 52200.0, &quot;20261104&quot;: 52700.0, &quot;20261105&quot;: 49300.0, &quot;20261106&quot;: 44700.0, &quot;20261109&quot;: 43350.0, &quot;20261110&quot;: 46950.0, &quot;20261111&quot;: 47350.0, &quot;20261112&quot;: 47200.0, &quot;20261113&quot;: 46850.0, &quot;20261116&quot;: 44900.0, &quot;20261117&quot;: 42600.0, &quot;20261118&quot;: 43050.0, &quot;20261119&quot;: 43800.0, &quot;20261120&quot;: 40750.0, &quot;20261123&quot;: 39700.0, &quot;20261124&quot;: 42850.0, &quot;20261125&quot;: 40000.0, &quot;20261126&quot;: 40500.0, &quot;20261127&quot;: 43900.0, &quot;20261130&quot;: 46800.0, &quot;20261201&quot;: 48500.0, &quot;20261202&quot;: 48700.0, &quot;20261203&quot;: 54700.0, &quot;20261204&quot;: 49500.0, &quot;20261207&quot;: 49550.0, &quot;20261208&quot;: 49700.0, &quot;20261209&quot;: 49850.0, &quot;20261210&quot;: 49950.0, &quot;20261211&quot;: 47750.0, &quot;20261214&quot;: 48600.0, &quot;20261215&quot;: 47600.0}" data-recorded="2026-12-16 16:01"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSPI" data-flow-at="20261216 15:30"
+ data-industry="기계" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;09:30&quot;, -418.0], [&quot;10:30&quot;, -426.0], [&quot;11:00&quot;, -426.0], [&quot;11:30&quot;, -1564.0], [&quot;12:00&quot;, -1564.0], [&quot;12:30&quot;, -1564.0], [&quot;13:00&quot;, -1564.0], [&quot;13:30&quot;, -1551.0], [&quot;14:00&quot;, -1551.0], [&quot;14:30&quot;, -787.0], [&quot;15:00&quot;, -787.0], [&quot;15:30&quot;, -787.0]], &quot;\uae30\uad00&quot;: [[&quot;10:30&quot;, -652.0], [&quot;11:00&quot;, -652.0], [&quot;11:30&quot;, -754.0], [&quot;12:00&quot;, -754.0], [&quot;12:30&quot;, -754.0], [&quot;13:00&quot;, -754.0], [&quot;13:30&quot;, 770.0], [&quot;14:00&quot;, 770.0], [&quot;14:30&quot;, 1991.0], [&quot;15:00&quot;, 1991.0], [&quot;15:30&quot;, 1991.0]], &quot;\ud310\uc815&quot;: [[&quot;2026-12-02 20:36&quot;, 41.3], [&quot;2026-12-03 16:10&quot;, 57.0], [&quot;2026-12-03 20:41&quot;, 56.1], [&quot;2026-12-03 22:57&quot;, 57.0], [&quot;2026-12-04 16:19&quot;, 41.5], [&quot;2026-12-04 21:17&quot;, 47.8], [&quot;2026-12-07 21:20&quot;, 53.3], [&quot;2026-12-08 17:30&quot;, 35.9], [&quot;2026-12-08 20:33&quot;, 35.0], [&quot;2026-12-09 16:09&quot;, 49.8], [&quot;2026-12-09 20:31&quot;, 48.4], [&quot;2026-12-10 16:05&quot;, 45.1], [&quot;2026-12-10 20:39&quot;, 44.6], [&quot;2026-12-11 16:13&quot;, 34.4], [&quot;2026-12-11 20:57&quot;, 41.4], [&quot;2026-12-14 16:26&quot;, 48.4], [&quot;2026-12-14 21:52&quot;, 46.0], [&quot;2026-12-15 16:03&quot;, 44.0], [&quot;2026-12-15 20:31&quot;, 43.4], [&quot;2026-12-16 16:01&quot;, 44.1]]}"
+ data-foreign="-787" data-institution="+1,991">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>두산에너빌리티</h2><span class="muted">034020</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="down"><div><small>20261215 저장 종가</small><b>47,600원</b> <span>-2.06%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,25.7 7.3,24.3 12.5,30.0 17.8,32.0 23.1,26.1 28.3,31.4 33.6,30.5 38.8,24.2 44.1,18.7 49.4,15.6 54.6,15.2 59.9,4.0 65.2,13.7 70.4,13.6 75.7,13.3 80.9,13.1 86.2,12.9 91.5,17.0 96.7,15.4 102.0,17.3"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 16:01 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 혼재</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>44.1</strong></div>
 <div><small>원본 행동</small><strong class="action">정규장 마감 약세 — 신규 진입 보류·이탈 관리</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 43.4점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 43.4점 / 방향 혼조 — 상단 돌파·하단 이탈 확인 · 총점 차이 +0.7점</p>
+<details><summary>당일 지표 변화 5개</summary><p>직전 2026-12-15 20:31 대비 · 변동폭 순</p><p>일목 3요소 15 → 0점 · 추세 지속 5 → 0점 · 지표 시그널 10.6 → 6.8점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 7.5/15점<meter aria-label="거래량 관문" max="15.0" value="7.5"></meter></div><div>추세 구조 · 4/15점<meter aria-label="추세 구조" max="15.0" value="4.0"></meter></div><div>그랜빌 국면 · 6/12점<meter aria-label="그랜빌 국면" max="12.0" value="6.0"></meter></div><div>일목 3요소 · 0/15점<meter aria-label="일목 3요소" max="15.0" value="0.0"></meter></div><div>추세 지속 · 0/10점<meter aria-label="추세 지속" max="10.0" value="0.0"></meter></div><div>급등주 요건 · 2/10점<meter aria-label="급등주 요건" max="10.0" value="2"></meter></div><div>지표 시그널 · 6.8/23점<meter aria-label="지표 시그널" max="23.0" value="6.8"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 혼재</span><small>원본 점수 50.2</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 매우 낮음</span><small>원본 점수 26.3</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 하락추세 돌파 — 전환 기대</li><li>일봉 · B · 거래량 관문 관문 미형성 · 건전한 눌림목</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 추세 구조 저점 하락 (지지 붕괴)</li><li>일봉 · S · 급등주 요건 2/10 충족</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-034020">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-058470" data-name="리노공업"
- data-prices="{&quot;20260917&quot;: 66400.0, &quot;20260918&quot;: 69600.0, &quot;20260921&quot;: 69800.0, &quot;20260922&quot;: 75000.0, &quot;20260923&quot;: 74300.0, &quot;20260928&quot;: 71200.0, &quot;20260929&quot;: 73500.0, &quot;20260930&quot;: 73400.0, &quot;20261001&quot;: 81400.0, &quot;20261002&quot;: 84300.0, &quot;20261006&quot;: 86900.0, &quot;20261007&quot;: 85200.0, &quot;20261008&quot;: 87900.0, &quot;20261012&quot;: 78100.0, &quot;20261013&quot;: 79600.0, &quot;20261014&quot;: 76000.0, &quot;20261015&quot;: 67200.0, &quot;20261016&quot;: 70800.0, &quot;20261019&quot;: 69400.0, &quot;20261020&quot;: 67500.0, &quot;20261021&quot;: 67400.0, &quot;20261022&quot;: 64200.0, &quot;20261023&quot;: 61600.0, &quot;20261026&quot;: 59000.0, &quot;20261027&quot;: 61400.0, &quot;20261028&quot;: 63500.0, &quot;20261029&quot;: 61700.0, &quot;20261030&quot;: 56100.0, &quot;20261102&quot;: 57000.0, &quot;20261103&quot;: 53500.0, &quot;20261104&quot;: 55600.0, &quot;20261105&quot;: 50300.0, &quot;20261106&quot;: 46600.0, &quot;20261109&quot;: 46450.0, &quot;20261110&quot;: 48600.0, &quot;20261111&quot;: 52000.0, &quot;20261112&quot;: 52500.0, &quot;20261113&quot;: 51600.0, &quot;20261116&quot;: 49000.0, &quot;20261117&quot;: 47650.0, &quot;20261118&quot;: 48300.0, &quot;20261119&quot;: 53400.0, &quot;20261120&quot;: 45350.0, &quot;20261123&quot;: 44700.0, &quot;20261124&quot;: 48500.0, &quot;20261125&quot;: 45750.0, &quot;20261126&quot;: 46750.0, &quot;20261127&quot;: 52400.0, &quot;20261130&quot;: 53900.0, &quot;20261201&quot;: 53200.0, &quot;20261202&quot;: 53600.0, &quot;20261203&quot;: 56300.0, &quot;20261204&quot;: 52200.0, &quot;20261207&quot;: 52300.0, &quot;20261208&quot;: 54200.0, &quot;20261209&quot;: 52300.0, &quot;20261210&quot;: 54100.0, &quot;20261211&quot;: 50300.0, &quot;20261214&quot;: 52000.0, &quot;20261215&quot;: 52100.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 66400.0, &quot;20260918&quot;: 69600.0, &quot;20260921&quot;: 69800.0, &quot;20260922&quot;: 75000.0, &quot;20260923&quot;: 74300.0, &quot;20260928&quot;: 71200.0, &quot;20260929&quot;: 73500.0, &quot;20260930&quot;: 73400.0, &quot;20261001&quot;: 81400.0, &quot;20261002&quot;: 84300.0, &quot;20261006&quot;: 86900.0, &quot;20261007&quot;: 85200.0, &quot;20261008&quot;: 87900.0, &quot;20261012&quot;: 78100.0, &quot;20261013&quot;: 79600.0, &quot;20261014&quot;: 76000.0, &quot;20261015&quot;: 67200.0, &quot;20261016&quot;: 70800.0, &quot;20261019&quot;: 69400.0, &quot;20261020&quot;: 67500.0, &quot;20261021&quot;: 67400.0, &quot;20261022&quot;: 64200.0, &quot;20261023&quot;: 61600.0, &quot;20261026&quot;: 59000.0, &quot;20261027&quot;: 61400.0, &quot;20261028&quot;: 63500.0, &quot;20261029&quot;: 61700.0, &quot;20261030&quot;: 56100.0, &quot;20261102&quot;: 57000.0, &quot;20261103&quot;: 53500.0, &quot;20261104&quot;: 55600.0, &quot;20261105&quot;: 50300.0, &quot;20261106&quot;: 46600.0, &quot;20261109&quot;: 46450.0, &quot;20261110&quot;: 48600.0, &quot;20261111&quot;: 52000.0, &quot;20261112&quot;: 52500.0, &quot;20261113&quot;: 51600.0, &quot;20261116&quot;: 49000.0, &quot;20261117&quot;: 47650.0, &quot;20261118&quot;: 48300.0, &quot;20261119&quot;: 53400.0, &quot;20261120&quot;: 45350.0, &quot;20261123&quot;: 44700.0, &quot;20261124&quot;: 48500.0, &quot;20261125&quot;: 45750.0, &quot;20261126&quot;: 46750.0, &quot;20261127&quot;: 52400.0, &quot;20261130&quot;: 53900.0, &quot;20261201&quot;: 53200.0, &quot;20261202&quot;: 53600.0, &quot;20261203&quot;: 56300.0, &quot;20261204&quot;: 52200.0, &quot;20261207&quot;: 52300.0, &quot;20261208&quot;: 54200.0, &quot;20261209&quot;: 52300.0, &quot;20261210&quot;: 54100.0, &quot;20261211&quot;: 50300.0, &quot;20261214&quot;: 52000.0, &quot;20261215&quot;: 52100.0}" data-recorded="2026-12-16 15:35"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSDAQ" data-flow-at="20261216 15:30"
+ data-industry="반도체와반도체장비" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;09:30&quot;, 205.0], [&quot;10:30&quot;, 460.0], [&quot;11:00&quot;, 460.0], [&quot;11:30&quot;, 205.0], [&quot;12:00&quot;, 205.0], [&quot;12:30&quot;, 205.0], [&quot;13:00&quot;, 205.0], [&quot;13:30&quot;, 417.0], [&quot;14:00&quot;, 417.0], [&quot;14:30&quot;, 477.0], [&quot;15:00&quot;, 477.0], [&quot;15:30&quot;, 477.0]], &quot;\uae30\uad00&quot;: [[&quot;11:30&quot;, -207.0], [&quot;12:00&quot;, -207.0], [&quot;12:30&quot;, -207.0], [&quot;13:00&quot;, -207.0], [&quot;13:30&quot;, -999.0], [&quot;14:00&quot;, -999.0], [&quot;14:30&quot;, -1378.0], [&quot;15:00&quot;, -1378.0], [&quot;15:30&quot;, -1378.0]], &quot;\ud310\uc815&quot;: [[&quot;2026-12-04 15:35&quot;, 47.2], [&quot;2026-12-04 20:19&quot;, 51.6], [&quot;2026-12-07 20:24&quot;, 46.6], [&quot;2026-12-08 13:50&quot;, 43.5], [&quot;2026-12-08 16:03&quot;, 58.8], [&quot;2026-12-08 20:14&quot;, 55.9], [&quot;2026-12-09 15:35&quot;, 49.7], [&quot;2026-12-09 20:13&quot;, 41.8], [&quot;2026-12-10 13:08&quot;, 51.0], [&quot;2026-12-10 14:02&quot;, 52.9], [&quot;2026-12-10 15:35&quot;, 68.2], [&quot;2026-12-10 20:18&quot;, 67.6], [&quot;2026-12-11 15:38&quot;, 28.6], [&quot;2026-12-11 20:27&quot;, 30.6], [&quot;2026-12-14 12:53&quot;, 51.3], [&quot;2026-12-14 15:38&quot;, 66.9], [&quot;2026-12-14 20:38&quot;, 63.5], [&quot;2026-12-15 15:35&quot;, 52.4], [&quot;2026-12-15 20:14&quot;, 48.0], [&quot;2026-12-16 15:35&quot;, 46.7]]}"
+ data-foreign="+477" data-institution="-1,378">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>리노공업</h2><span class="muted">058470</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="up"><div><small>20261215 저장 종가</small><b>52,100원</b> <span>+0.19%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,23.3 7.3,11.0 12.5,30.4 17.8,32.0 23.1,22.8 28.3,29.5 33.6,27.1 38.8,13.4 44.1,9.8 49.4,11.5 54.6,10.5 59.9,4.0 65.2,13.9 70.4,13.7 75.7,9.1 80.9,13.7 86.2,9.3 91.5,18.5 96.7,14.4 102.0,14.1"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 15:35 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 혼재</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>46.7</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 48.0점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 48.0점 / 방향 혼조 — 상단 돌파·하단 이탈 확인 · 총점 차이 -1.3점</p>
+<details><summary>당일 지표 변화 5개</summary><p>직전 2026-12-15 20:14 대비 · 변동폭 순</p><p>일목 3요소 15 → 4점 · 그랜빌 국면 6 → 12점 · 추세 지속 5 → 10점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 7.5/15점<meter aria-label="거래량 관문" max="15.0" value="7.5"></meter></div><div>추세 구조 · 7.5/15점<meter aria-label="추세 구조" max="15.0" value="7.5"></meter></div><div>그랜빌 국면 · 12/12점<meter aria-label="그랜빌 국면" max="12.0" value="12.0"></meter></div><div>일목 3요소 · 4/15점<meter aria-label="일목 3요소" max="15.0" value="4.0"></meter></div><div>추세 지속 · 10/10점<meter aria-label="추세 지속" max="10.0" value="10.0"></meter></div><div>급등주 요건 · 2/10점<meter aria-label="급등주 요건" max="10.0" value="2"></meter></div><div>지표 시그널 · 8.1/23점<meter aria-label="지표 시그널" max="23.0" value="8.1"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 혼재</span><small>원본 점수 58.4</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 51.1</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 그랜빌 국면 매수①</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSDAQ 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 급등주 요건 0/10 충족</li><li>당일 · B · 추세 지속 하락추세 돌파 — 전환 기대</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
-<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%A6%AC%EB%85%B8%EA%B3%B5%EC%97%85_20261214_1251_stockalarm_mobile.html">/as · 2026-12-14 12:51</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%A6%AC%EB%85%B8%EA%B3%B5%EC%97%85_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%A6%AC%EB%85%B8%EA%B3%B5%EC%97%85_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-058470">하락장 관찰</a></div>
+<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%A6%AC%EB%85%B8%EA%B3%B5%EC%97%85_20261214_1251_stockalarm_mobile.html">/as · 2026-12-14 12:51</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%A6%AC%EB%85%B8%EA%B3%B5%EC%97%85_20261210_1530_stockalarm_mobile.html">직전 /as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%A6%AC%EB%85%B8%EA%B3%B5%EC%97%85_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EB%A6%AC%EB%85%B8%EA%B3%B5%EC%97%85_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-058470">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-005930" data-name="삼성전자"
- data-prices="{&quot;20260917&quot;: 252500.0, &quot;20260918&quot;: 261000.0, &quot;20260921&quot;: 274000.0, &quot;20260922&quot;: 276500.0, &quot;20260923&quot;: 285500.0, &quot;20260928&quot;: 270000.0, &quot;20260929&quot;: 272500.0, &quot;20260930&quot;: 268500.0, &quot;20261001&quot;: 276000.0, &quot;20261002&quot;: 276000.0, &quot;20261006&quot;: 272000.0, &quot;20261007&quot;: 268500.0, &quot;20261008&quot;: 262000.0, &quot;20261012&quot;: 250500.0, &quot;20261013&quot;: 232000.0, &quot;20261014&quot;: 232000.0, &quot;20261015&quot;: 210000.0, &quot;20261016&quot;: 215500.0, &quot;20261019&quot;: 218000.0, &quot;20261020&quot;: 211500.0, &quot;20261021&quot;: 223500.0, &quot;20261022&quot;: 214500.0, &quot;20261023&quot;: 215500.0, &quot;20261026&quot;: 213000.0, &quot;20261027&quot;: 222000.0, &quot;20261028&quot;: 242000.0, &quot;20261029&quot;: 232000.0, &quot;20261030&quot;: 225000.0, &quot;20261102&quot;: 229000.0, &quot;20261103&quot;: 219500.0, &quot;20261104&quot;: 218000.0, &quot;20261105&quot;: 201500.0, &quot;20261106&quot;: 188700.0, &quot;20261109&quot;: 189900.0, &quot;20261110&quot;: 198900.0, &quot;20261111&quot;: 206000.0, &quot;20261112&quot;: 208000.0, &quot;20261113&quot;: 206000.0, &quot;20261116&quot;: 196800.0, &quot;20261117&quot;: 190300.0, &quot;20261118&quot;: 194700.0, &quot;20261119&quot;: 196900.0, &quot;20261120&quot;: 183100.0, &quot;20261123&quot;: 177500.0, &quot;20261124&quot;: 189400.0, &quot;20261125&quot;: 170700.0, &quot;20261126&quot;: 171300.0, &quot;20261127&quot;: 179100.0, &quot;20261130&quot;: 191700.0, &quot;20261201&quot;: 193200.0, &quot;20261202&quot;: 195500.0, &quot;20261203&quot;: 201000.0, &quot;20261204&quot;: 188800.0, &quot;20261207&quot;: 185500.0, &quot;20261208&quot;: 187000.0, &quot;20261209&quot;: 182400.0, &quot;20261210&quot;: 186900.0, &quot;20261211&quot;: 175900.0, &quot;20261214&quot;: 175500.0, &quot;20261215&quot;: 172000.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 252500.0, &quot;20260918&quot;: 261000.0, &quot;20260921&quot;: 274000.0, &quot;20260922&quot;: 276500.0, &quot;20260923&quot;: 285500.0, &quot;20260928&quot;: 270000.0, &quot;20260929&quot;: 272500.0, &quot;20260930&quot;: 268500.0, &quot;20261001&quot;: 276000.0, &quot;20261002&quot;: 276000.0, &quot;20261006&quot;: 272000.0, &quot;20261007&quot;: 268500.0, &quot;20261008&quot;: 262000.0, &quot;20261012&quot;: 250500.0, &quot;20261013&quot;: 232000.0, &quot;20261014&quot;: 232000.0, &quot;20261015&quot;: 210000.0, &quot;20261016&quot;: 215500.0, &quot;20261019&quot;: 218000.0, &quot;20261020&quot;: 211500.0, &quot;20261021&quot;: 223500.0, &quot;20261022&quot;: 214500.0, &quot;20261023&quot;: 215500.0, &quot;20261026&quot;: 213000.0, &quot;20261027&quot;: 222000.0, &quot;20261028&quot;: 242000.0, &quot;20261029&quot;: 232000.0, &quot;20261030&quot;: 225000.0, &quot;20261102&quot;: 229000.0, &quot;20261103&quot;: 219500.0, &quot;20261104&quot;: 218000.0, &quot;20261105&quot;: 201500.0, &quot;20261106&quot;: 188700.0, &quot;20261109&quot;: 189900.0, &quot;20261110&quot;: 198900.0, &quot;20261111&quot;: 206000.0, &quot;20261112&quot;: 208000.0, &quot;20261113&quot;: 206000.0, &quot;20261116&quot;: 196800.0, &quot;20261117&quot;: 190300.0, &quot;20261118&quot;: 194700.0, &quot;20261119&quot;: 196900.0, &quot;20261120&quot;: 183100.0, &quot;20261123&quot;: 177500.0, &quot;20261124&quot;: 189400.0, &quot;20261125&quot;: 170700.0, &quot;20261126&quot;: 171300.0, &quot;20261127&quot;: 179100.0, &quot;20261130&quot;: 191700.0, &quot;20261201&quot;: 193200.0, &quot;20261202&quot;: 195500.0, &quot;20261203&quot;: 201000.0, &quot;20261204&quot;: 188800.0, &quot;20261207&quot;: 185500.0, &quot;20261208&quot;: 187000.0, &quot;20261209&quot;: 182400.0, &quot;20261210&quot;: 186900.0, &quot;20261211&quot;: 175900.0, &quot;20261214&quot;: 175500.0, &quot;20261215&quot;: 172000.0}" data-recorded="2026-12-16 15:39"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSPI" data-flow-at="20261216 15:30"
+ data-industry="반도체와반도체장비" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;09:30&quot;, -19901.0], [&quot;10:30&quot;, -20761.0], [&quot;11:00&quot;, -20761.0], [&quot;11:30&quot;, 12743.0], [&quot;12:00&quot;, 12743.0], [&quot;12:30&quot;, 12743.0], [&quot;13:00&quot;, 12743.0], [&quot;13:30&quot;, 59606.0], [&quot;14:00&quot;, 59606.0], [&quot;14:30&quot;, 98931.0], [&quot;15:00&quot;, 98931.0], [&quot;15:30&quot;, 98931.0]], &quot;\uae30\uad00&quot;: [[&quot;10:30&quot;, -14525.0], [&quot;11:00&quot;, -14525.0], [&quot;11:30&quot;, -26319.0], [&quot;12:00&quot;, -26319.0], [&quot;12:30&quot;, -26319.0], [&quot;13:00&quot;, -26319.0], [&quot;13:30&quot;, 40530.0], [&quot;14:00&quot;, 40530.0], [&quot;14:30&quot;, 69840.0], [&quot;15:00&quot;, 69840.0], [&quot;15:30&quot;, 69840.0]], &quot;\ud310\uc815&quot;: [[&quot;2026-12-03 15:40&quot;, 64.3], [&quot;2026-12-03 20:18&quot;, 62.4], [&quot;2026-12-03 22:48&quot;, 63.3], [&quot;2026-12-04 15:40&quot;, 46.4], [&quot;2026-12-04 20:56&quot;, 50.1], [&quot;2026-12-07 20:28&quot;, 45.6], [&quot;2026-12-08 15:11&quot;, 42.7], [&quot;2026-12-08 16:09&quot;, 47.7], [&quot;2026-12-08 20:17&quot;, 48.6], [&quot;2026-12-09 15:41&quot;, 45.4], [&quot;2026-12-09 20:16&quot;, 46.0], [&quot;2026-12-10 15:39&quot;, 44.0], [&quot;2026-12-10 20:20&quot;, 43.0], [&quot;2026-12-11 15:41&quot;, 32.5], [&quot;2026-12-11 20:32&quot;, 39.4], [&quot;2026-12-14 15:41&quot;, 38.2], [&quot;2026-12-14 20:40&quot;, 37.4], [&quot;2026-12-15 15:39&quot;, 44.1], [&quot;2026-12-15 20:16&quot;, 44.6], [&quot;2026-12-16 15:39&quot;, 38.6]]}"
+ data-foreign="+98,931" data-institution="+69,840">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>삼성전자</h2><span class="muted">005930</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="down"><div><small>20261215 저장 종가</small><b>172,000원</b> <span>-1.99%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,9.8 7.3,7.8 12.5,20.5 17.8,25.7 23.1,14.7 28.3,32.0 33.6,31.4 38.8,24.2 44.1,12.6 49.4,11.2 54.6,9.1 59.9,4.0 65.2,15.3 70.4,18.3 75.7,16.9 80.9,21.2 86.2,17.0 91.5,27.2 96.7,27.6 102.0,30.8"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 15:39 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 충족도 매우 낮음</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>38.6</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 44.6점 / 상승 신호 충돌 — 추격 보류</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 44.6점 / 상승 신호 충돌 — 추격 보류 · 총점 차이 -6.0점</p>
+<details><summary>당일 지표 변화 6개</summary><p>직전 2026-12-15 20:16 대비 · 변동폭 순</p><p>일목 3요소 15 → 4점 · 거래량 관문 15 → 7.5점 · 추세 지속 10 → 5점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 7.5/15점<meter aria-label="거래량 관문" max="15.0" value="7.5"></meter></div><div>추세 구조 · 6/15점<meter aria-label="추세 구조" max="15.0" value="6.0"></meter></div><div>그랜빌 국면 · 6/12점<meter aria-label="그랜빌 국면" max="12.0" value="6.0"></meter></div><div>일목 3요소 · 4/15점<meter aria-label="일목 3요소" max="15.0" value="4.0"></meter></div><div>추세 지속 · 5/10점<meter aria-label="추세 지속" max="10.0" value="5.0"></meter></div><div>급등주 요건 · 3/10점<meter aria-label="급등주 요건" max="10.0" value="3"></meter></div><div>지표 시그널 · 10.4/23점<meter aria-label="지표 시그널" max="23.0" value="10.4"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 매우 낮음</span><small>원본 점수 19.7</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 낮음</span><small>원본 점수 41.9</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 추세 구조 하락추세 성립</li><li>일봉 · S · 일목 3요소 0/3 매수</li><li>당일 · S · 일목 3요소 1/3 매수</li><li>당일 · S · 급등주 요건 3/10 충족</li><li>당일 · S · 추세 구조 확산 (변동성 확대)</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-005930">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-007660" data-name="이수페타시스"
- data-prices="{&quot;20260917&quot;: 106000.0, &quot;20260918&quot;: 103700.0, &quot;20260921&quot;: 110300.0, &quot;20260922&quot;: 112900.0, &quot;20260923&quot;: 118900.0, &quot;20260928&quot;: 112300.0, &quot;20260929&quot;: 118000.0, &quot;20260930&quot;: 115100.0, &quot;20261001&quot;: 123400.0, &quot;20261002&quot;: 121200.0, &quot;20261006&quot;: 131900.0, &quot;20261007&quot;: 122000.0, &quot;20261008&quot;: 125500.0, &quot;20261012&quot;: 120900.0, &quot;20261013&quot;: 117200.0, &quot;20261014&quot;: 111200.0, &quot;20261015&quot;: 96300.0, &quot;20261016&quot;: 99400.0, &quot;20261019&quot;: 98600.0, &quot;20261020&quot;: 95900.0, &quot;20261021&quot;: 95900.0, &quot;20261022&quot;: 90400.0, &quot;20261023&quot;: 87000.0, &quot;20261026&quot;: 83500.0, &quot;20261027&quot;: 89000.0, &quot;20261028&quot;: 96800.0, &quot;20261029&quot;: 92600.0, &quot;20261030&quot;: 84200.0, &quot;20261102&quot;: 88000.0, &quot;20261103&quot;: 79800.0, &quot;20261104&quot;: 80500.0, &quot;20261105&quot;: 69600.0, &quot;20261106&quot;: 62100.0, &quot;20261109&quot;: 63300.0, &quot;20261110&quot;: 68700.0, &quot;20261111&quot;: 82000.0, &quot;20261112&quot;: 84100.0, &quot;20261113&quot;: 88500.0, &quot;20261116&quot;: 81500.0, &quot;20261117&quot;: 83800.0, &quot;20261118&quot;: 79900.0, &quot;20261119&quot;: 83000.0, &quot;20261120&quot;: 69600.0, &quot;20261123&quot;: 71200.0, &quot;20261124&quot;: 73600.0, &quot;20261125&quot;: 64800.0, &quot;20261126&quot;: 64900.0, &quot;20261127&quot;: 68400.0, &quot;20261130&quot;: 75500.0, &quot;20261201&quot;: 78100.0, &quot;20261202&quot;: 79600.0, &quot;20261203&quot;: 84800.0, &quot;20261204&quot;: 76800.0, &quot;20261207&quot;: 76100.0, &quot;20261208&quot;: 80000.0, &quot;20261209&quot;: 77200.0, &quot;20261210&quot;: 80500.0, &quot;20261211&quot;: 74000.0, &quot;20261214&quot;: 75000.0, &quot;20261215&quot;: 75900.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 106000.0, &quot;20260918&quot;: 103700.0, &quot;20260921&quot;: 110300.0, &quot;20260922&quot;: 112900.0, &quot;20260923&quot;: 118900.0, &quot;20260928&quot;: 112300.0, &quot;20260929&quot;: 118000.0, &quot;20260930&quot;: 115100.0, &quot;20261001&quot;: 123400.0, &quot;20261002&quot;: 121200.0, &quot;20261006&quot;: 131900.0, &quot;20261007&quot;: 122000.0, &quot;20261008&quot;: 125500.0, &quot;20261012&quot;: 120900.0, &quot;20261013&quot;: 117200.0, &quot;20261014&quot;: 111200.0, &quot;20261015&quot;: 96300.0, &quot;20261016&quot;: 99400.0, &quot;20261019&quot;: 98600.0, &quot;20261020&quot;: 95900.0, &quot;20261021&quot;: 95900.0, &quot;20261022&quot;: 90400.0, &quot;20261023&quot;: 87000.0, &quot;20261026&quot;: 83500.0, &quot;20261027&quot;: 89000.0, &quot;20261028&quot;: 96800.0, &quot;20261029&quot;: 92600.0, &quot;20261030&quot;: 84200.0, &quot;20261102&quot;: 88000.0, &quot;20261103&quot;: 79800.0, &quot;20261104&quot;: 80500.0, &quot;20261105&quot;: 69600.0, &quot;20261106&quot;: 62100.0, &quot;20261109&quot;: 63300.0, &quot;20261110&quot;: 68700.0, &quot;20261111&quot;: 82000.0, &quot;20261112&quot;: 84100.0, &quot;20261113&quot;: 88500.0, &quot;20261116&quot;: 81500.0, &quot;20261117&quot;: 83800.0, &quot;20261118&quot;: 79900.0, &quot;20261119&quot;: 83000.0, &quot;20261120&quot;: 69600.0, &quot;20261123&quot;: 71200.0, &quot;20261124&quot;: 73600.0, &quot;20261125&quot;: 64800.0, &quot;20261126&quot;: 64900.0, &quot;20261127&quot;: 68400.0, &quot;20261130&quot;: 75500.0, &quot;20261201&quot;: 78100.0, &quot;20261202&quot;: 79600.0, &quot;20261203&quot;: 84800.0, &quot;20261204&quot;: 76800.0, &quot;20261207&quot;: 76100.0, &quot;20261208&quot;: 80000.0, &quot;20261209&quot;: 77200.0, &quot;20261210&quot;: 80500.0, &quot;20261211&quot;: 74000.0, &quot;20261214&quot;: 75000.0, &quot;20261215&quot;: 75900.0}" data-recorded="2026-12-16 15:33"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSPI" data-flow-at="20261216 15:30"
+ data-industry="반도체와반도체장비" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;09:30&quot;, -72.0], [&quot;10:30&quot;, -297.0], [&quot;11:00&quot;, -297.0], [&quot;11:30&quot;, -526.0], [&quot;12:00&quot;, -526.0], [&quot;12:30&quot;, -526.0], [&quot;13:00&quot;, -526.0], [&quot;13:30&quot;, 153.0], [&quot;14:00&quot;, 153.0], [&quot;14:30&quot;, 616.0], [&quot;15:00&quot;, 616.0], [&quot;15:30&quot;, 616.0]], &quot;\uae30\uad00&quot;: [[&quot;10:30&quot;, 75.0], [&quot;11:00&quot;, 75.0], [&quot;11:30&quot;, -149.0], [&quot;12:00&quot;, -149.0], [&quot;12:30&quot;, -149.0], [&quot;13:00&quot;, -149.0], [&quot;13:30&quot;, -764.0], [&quot;14:00&quot;, -764.0], [&quot;14:30&quot;, -1075.0], [&quot;15:00&quot;, -1075.0], [&quot;15:30&quot;, -1075.0]], &quot;\ud310\uc815&quot;: [[&quot;2026-12-03 15:33&quot;, 47.8], [&quot;2026-12-03 20:13&quot;, 59.1], [&quot;2026-12-03 22:47&quot;, 60.0], [&quot;2026-12-04 15:34&quot;, 42.2], [&quot;2026-12-04 20:16&quot;, 42.4], [&quot;2026-12-07 20:22&quot;, 43.3], [&quot;2026-12-08 13:32&quot;, 46.7], [&quot;2026-12-08 15:36&quot;, 61.3], [&quot;2026-12-08 20:13&quot;, 56.0], [&quot;2026-12-09 15:33&quot;, 43.0], [&quot;2026-12-09 20:12&quot;, 34.7], [&quot;2026-12-10 15:33&quot;, 42.0], [&quot;2026-12-10 20:17&quot;, 44.7], [&quot;2026-12-11 15:35&quot;, 38.4], [&quot;2026-12-11 20:22&quot;, 37.4], [&quot;2026-12-14 15:36&quot;, 50.5], [&quot;2026-12-14 20:36&quot;, 44.8], [&quot;2026-12-15 15:33&quot;, 51.9], [&quot;2026-12-15 20:12&quot;, 54.3], [&quot;2026-12-16 15:33&quot;, 53.9]]}"
+ data-foreign="+616" data-institution="-1,075">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>이수페타시스</h2><span class="muted">007660</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="up"><div><small>20261215 저장 종가</small><b>75,900원</b> <span>+1.20%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,10.9 7.3,6.5 12.5,25.3 17.8,23.0 23.1,19.7 28.3,32.0 33.6,31.9 38.8,27.0 44.1,17.0 49.4,13.4 54.6,11.3 59.9,4.0 65.2,15.2 70.4,16.2 75.7,10.7 80.9,14.6 86.2,10.0 91.5,19.1 96.7,17.7 102.0,16.5"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 15:33 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 혼재</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>53.9</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 54.3점 / 상승 신호 충돌 — 추격 보류</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 54.3점 / 상승 신호 충돌 — 추격 보류 · 총점 차이 -0.4점</p>
+<details><summary>당일 지표 변화 5개</summary><p>직전 2026-12-15 20:12 대비 · 변동폭 순</p><p>일목 3요소 15 → 0점 · 지표 시그널 10.3 → 16.8점 · 그랜빌 국면 6 → 12점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 7.5/15점<meter aria-label="거래량 관문" max="15.0" value="7.5"></meter></div><div>추세 구조 · 7.5/15점<meter aria-label="추세 구조" max="15.0" value="7.5"></meter></div><div>그랜빌 국면 · 12/12점<meter aria-label="그랜빌 국면" max="12.0" value="12.0"></meter></div><div>일목 3요소 · 0/15점<meter aria-label="일목 3요소" max="15.0" value="0.0"></meter></div><div>추세 지속 · 10/10점<meter aria-label="추세 지속" max="10.0" value="10.0"></meter></div><div>급등주 요건 · 2/10점<meter aria-label="급등주 요건" max="10.0" value="2"></meter></div><div>지표 시그널 · 16.8/23점<meter aria-label="지표 시그널" max="23.0" value="16.8"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 혼재</span><small>원본 점수 56.3</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 55.8</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 지표 시그널 가중 매수 5.6 / 매도 0.6 · 동조 10B/1S</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 그랜빌 국면 매도①</li><li>일봉 · S · 급등주 요건 0/10 충족</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
 <div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%9D%B4%EC%88%98%ED%8E%98%ED%83%80%EC%8B%9C%EC%8A%A4_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%9D%B4%EC%88%98%ED%8E%98%ED%83%80%EC%8B%9C%EC%8A%A4_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%EC%9D%B4%EC%88%98%ED%8E%98%ED%83%80%EC%8B%9C%EC%8A%A4_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-007660">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-039490" data-name="키움증권"
- data-prices="{&quot;20260917&quot;: 263000.0, &quot;20260918&quot;: 262500.0, &quot;20260921&quot;: 264500.0, &quot;20260922&quot;: 262000.0, &quot;20260923&quot;: 266000.0, &quot;20260928&quot;: 257000.0, &quot;20260929&quot;: 255500.0, &quot;20260930&quot;: 251500.0, &quot;20261001&quot;: 262500.0, &quot;20261002&quot;: 259500.0, &quot;20261006&quot;: 253000.0, &quot;20261007&quot;: 247000.0, &quot;20261008&quot;: 243000.0, &quot;20261012&quot;: 238000.0, &quot;20261013&quot;: 230000.0, &quot;20261014&quot;: 226000.0, &quot;20261015&quot;: 210000.0, &quot;20261016&quot;: 222500.0, &quot;20261019&quot;: 228500.0, &quot;20261020&quot;: 220000.0, &quot;20261021&quot;: 223500.0, &quot;20261022&quot;: 216500.0, &quot;20261023&quot;: 214500.0, &quot;20261026&quot;: 210500.0, &quot;20261027&quot;: 216000.0, &quot;20261028&quot;: 231000.0, &quot;20261029&quot;: 236500.0, &quot;20261030&quot;: 219500.0, &quot;20261102&quot;: 205500.0, &quot;20261103&quot;: 199300.0, &quot;20261104&quot;: 199700.0, &quot;20261105&quot;: 199700.0, &quot;20261106&quot;: 186400.0, &quot;20261109&quot;: 179200.0, &quot;20261110&quot;: 184700.0, &quot;20261111&quot;: 190900.0, &quot;20261112&quot;: 192600.0, &quot;20261113&quot;: 201500.0, &quot;20261116&quot;: 198900.0, &quot;20261117&quot;: 194300.0, &quot;20261118&quot;: 197900.0, &quot;20261119&quot;: 194600.0, &quot;20261120&quot;: 188500.0, &quot;20261123&quot;: 189600.0, &quot;20261124&quot;: 198100.0, &quot;20261125&quot;: 197100.0, &quot;20261126&quot;: 204000.0, &quot;20261127&quot;: 233000.0, &quot;20261130&quot;: 254000.0, &quot;20261201&quot;: 247000.0, &quot;20261202&quot;: 235500.0, &quot;20261203&quot;: 241000.0, &quot;20261204&quot;: 222500.0, &quot;20261207&quot;: 224000.0, &quot;20261208&quot;: 231500.0, &quot;20261209&quot;: 231500.0, &quot;20261210&quot;: 238000.0, &quot;20261211&quot;: 226000.0, &quot;20261214&quot;: 230000.0, &quot;20261215&quot;: 226500.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 263000.0, &quot;20260918&quot;: 262500.0, &quot;20260921&quot;: 264500.0, &quot;20260922&quot;: 262000.0, &quot;20260923&quot;: 266000.0, &quot;20260928&quot;: 257000.0, &quot;20260929&quot;: 255500.0, &quot;20260930&quot;: 251500.0, &quot;20261001&quot;: 262500.0, &quot;20261002&quot;: 259500.0, &quot;20261006&quot;: 253000.0, &quot;20261007&quot;: 247000.0, &quot;20261008&quot;: 243000.0, &quot;20261012&quot;: 238000.0, &quot;20261013&quot;: 230000.0, &quot;20261014&quot;: 226000.0, &quot;20261015&quot;: 210000.0, &quot;20261016&quot;: 222500.0, &quot;20261019&quot;: 228500.0, &quot;20261020&quot;: 220000.0, &quot;20261021&quot;: 223500.0, &quot;20261022&quot;: 216500.0, &quot;20261023&quot;: 214500.0, &quot;20261026&quot;: 210500.0, &quot;20261027&quot;: 216000.0, &quot;20261028&quot;: 231000.0, &quot;20261029&quot;: 236500.0, &quot;20261030&quot;: 219500.0, &quot;20261102&quot;: 205500.0, &quot;20261103&quot;: 199300.0, &quot;20261104&quot;: 199700.0, &quot;20261105&quot;: 199700.0, &quot;20261106&quot;: 186400.0, &quot;20261109&quot;: 179200.0, &quot;20261110&quot;: 184700.0, &quot;20261111&quot;: 190900.0, &quot;20261112&quot;: 192600.0, &quot;20261113&quot;: 201500.0, &quot;20261116&quot;: 198900.0, &quot;20261117&quot;: 194300.0, &quot;20261118&quot;: 197900.0, &quot;20261119&quot;: 194600.0, &quot;20261120&quot;: 188500.0, &quot;20261123&quot;: 189600.0, &quot;20261124&quot;: 198100.0, &quot;20261125&quot;: 197100.0, &quot;20261126&quot;: 204000.0, &quot;20261127&quot;: 233000.0, &quot;20261130&quot;: 254000.0, &quot;20261201&quot;: 247000.0, &quot;20261202&quot;: 235500.0, &quot;20261203&quot;: 241000.0, &quot;20261204&quot;: 222500.0, &quot;20261207&quot;: 224000.0, &quot;20261208&quot;: 231500.0, &quot;20261209&quot;: 231500.0, &quot;20261210&quot;: 238000.0, &quot;20261211&quot;: 226000.0, &quot;20261214&quot;: 230000.0, &quot;20261215&quot;: 226500.0}" data-recorded="2026-12-16 15:51"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSPI" data-flow-at="20261216 15:30"
+ data-industry="증권" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;09:30&quot;, 223.0], [&quot;10:30&quot;, 669.0], [&quot;11:00&quot;, 669.0], [&quot;11:30&quot;, 902.0], [&quot;12:00&quot;, 902.0], [&quot;12:30&quot;, 902.0], [&quot;13:00&quot;, 902.0], [&quot;13:30&quot;, 1125.0], [&quot;14:00&quot;, 1125.0], [&quot;14:30&quot;, 2504.0], [&quot;15:00&quot;, 2504.0], [&quot;15:30&quot;, 2504.0]], &quot;\uae30\uad00&quot;: [], &quot;\ud310\uc815&quot;: [[&quot;2026-12-03 15:56&quot;, 54.3], [&quot;2026-12-03 20:29&quot;, 53.2], [&quot;2026-12-03 22:52&quot;, 54.1], [&quot;2026-12-04 15:58&quot;, 47.1], [&quot;2026-12-04 21:06&quot;, 47.9], [&quot;2026-12-07 20:57&quot;, 63.6], [&quot;2026-12-08 16:37&quot;, 46.0], [&quot;2026-12-08 20:26&quot;, 47.9], [&quot;2026-12-09 15:57&quot;, 39.8], [&quot;2026-12-09 20:24&quot;, 39.9], [&quot;2026-12-10 13:21&quot;, 61.6], [&quot;2026-12-10 15:52&quot;, 41.6], [&quot;2026-12-10 20:30&quot;, 41.6], [&quot;2026-12-11 15:57&quot;, 37.4], [&quot;2026-12-11 20:46&quot;, 40.7], [&quot;2026-12-14 15:54&quot;, 46.7], [&quot;2026-12-14 21:20&quot;, 45.3], [&quot;2026-12-15 15:53&quot;, 60.4], [&quot;2026-12-15 20:24&quot;, 59.1], [&quot;2026-12-16 15:51&quot;, 42.2]]}"
+ data-foreign="+2,504" data-institution="미수집">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>키움증권</h2><span class="muted">039490</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="down"><div><small>20261215 저장 종가</small><b>226,500원</b> <span>-1.52%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,28.0 7.3,29.4 12.5,32.0 17.8,31.5 23.1,27.9 28.3,28.3 33.6,25.4 38.8,13.0 44.1,4.0 49.4,7.0 54.6,11.9 59.9,9.6 65.2,17.5 70.4,16.8 75.7,13.6 80.9,13.6 86.2,10.8 91.5,16.0 96.7,14.3 102.0,15.8"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 15:51 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 혼재</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>42.2</strong></div>
 <div><small>원본 행동</small><strong class="action">정규장 마감 약세 — 신규 진입 보류·이탈 관리</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 59.1점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 59.1점 / 방향 혼조 — 상단 돌파·하단 이탈 확인 · 총점 차이 -16.9점</p>
+<details><summary>당일 지표 변화 5개</summary><p>직전 2026-12-15 20:24 대비 · 변동폭 순</p><p>일목 3요소 11 → 0점 · 추세 구조 11 → 3점 · 거래량 관문 15 → 7.5점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 7.5/15점<meter aria-label="거래량 관문" max="15.0" value="7.5"></meter></div><div>추세 구조 · 3/15점<meter aria-label="추세 구조" max="15.0" value="3.0"></meter></div><div>그랜빌 국면 · 6/12점<meter aria-label="그랜빌 국면" max="12.0" value="6.0"></meter></div><div>일목 3요소 · 0/15점<meter aria-label="일목 3요소" max="15.0" value="0.0"></meter></div><div>추세 지속 · 5/10점<meter aria-label="추세 지속" max="10.0" value="5.0"></meter></div><div>급등주 요건 · 3/10점<meter aria-label="급등주 요건" max="10.0" value="3"></meter></div><div>지표 시그널 · 5.2/23점<meter aria-label="지표 시그널" max="23.0" value="5.2"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 혼재</span><small>원본 점수 60.6</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 매우 낮음</span><small>원본 점수 29.7</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 거래량 관문 상승시세의 관문 통과</li><li>일봉 · B · 지표 시그널 가중 매수 6.2 / 매도 1.9 · 동조 8B/8S</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음</li><li>일봉 · S · 추세 지속 하락추세선 유지</li><li>일봉 · S · 급등주 요건 0/10 충족</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
-<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-039490">하락장 관찰</a></div>
+<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C_20261210_1256_stockalarm_mobile.html">직전 /as · 2026-12-10 12:56</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-039490">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-352820" data-name="하이브"
- data-prices="{&quot;20260917&quot;: 165600.0, &quot;20260918&quot;: 165900.0, &quot;20260921&quot;: 162500.0, &quot;20260922&quot;: 156300.0, &quot;20260923&quot;: 156800.0, &quot;20260928&quot;: 161900.0, &quot;20260929&quot;: 158700.0, &quot;20260930&quot;: 156600.0, &quot;20261001&quot;: 156200.0, &quot;20261002&quot;: 155300.0, &quot;20261006&quot;: 157000.0, &quot;20261007&quot;: 167000.0, &quot;20261008&quot;: 163900.0, &quot;20261012&quot;: 156500.0, &quot;20261013&quot;: 163400.0, &quot;20261014&quot;: 163800.0, &quot;20261015&quot;: 165100.0, &quot;20261016&quot;: 176800.0, &quot;20261019&quot;: 188500.0, &quot;20261020&quot;: 184600.0, &quot;20261021&quot;: 182900.0, &quot;20261022&quot;: 177200.0, &quot;20261023&quot;: 176500.0, &quot;20261026&quot;: 174100.0, &quot;20261027&quot;: 169400.0, &quot;20261028&quot;: 168000.0, &quot;20261029&quot;: 158000.0, &quot;20261030&quot;: 157000.0, &quot;20261102&quot;: 155000.0, &quot;20261103&quot;: 155900.0, &quot;20261104&quot;: 138000.0, &quot;20261105&quot;: 149300.0, &quot;20261106&quot;: 146800.0, &quot;20261109&quot;: 143200.0, &quot;20261110&quot;: 143400.0, &quot;20261111&quot;: 147800.0, &quot;20261112&quot;: 155700.0, &quot;20261113&quot;: 155700.0, &quot;20261116&quot;: 158400.0, &quot;20261117&quot;: 154800.0, &quot;20261118&quot;: 166600.0, &quot;20261119&quot;: 189400.0, &quot;20261120&quot;: 183600.0, &quot;20261123&quot;: 172000.0, &quot;20261124&quot;: 172800.0, &quot;20261125&quot;: 176900.0, &quot;20261126&quot;: 185700.0, &quot;20261127&quot;: 188600.0, &quot;20261130&quot;: 190500.0, &quot;20261201&quot;: 185300.0, &quot;20261202&quot;: 185100.0, &quot;20261203&quot;: 182000.0, &quot;20261204&quot;: 177000.0, &quot;20261207&quot;: 173800.0, &quot;20261208&quot;: 169700.0, &quot;20261209&quot;: 174000.0, &quot;20261210&quot;: 177200.0, &quot;20261211&quot;: 176000.0, &quot;20261214&quot;: 191100.0, &quot;20261215&quot;: 188600.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 165600.0, &quot;20260918&quot;: 165900.0, &quot;20260921&quot;: 162500.0, &quot;20260922&quot;: 156300.0, &quot;20260923&quot;: 156800.0, &quot;20260928&quot;: 161900.0, &quot;20260929&quot;: 158700.0, &quot;20260930&quot;: 156600.0, &quot;20261001&quot;: 156200.0, &quot;20261002&quot;: 155300.0, &quot;20261006&quot;: 157000.0, &quot;20261007&quot;: 167000.0, &quot;20261008&quot;: 163900.0, &quot;20261012&quot;: 156500.0, &quot;20261013&quot;: 163400.0, &quot;20261014&quot;: 163800.0, &quot;20261015&quot;: 165100.0, &quot;20261016&quot;: 176800.0, &quot;20261019&quot;: 188500.0, &quot;20261020&quot;: 184600.0, &quot;20261021&quot;: 182900.0, &quot;20261022&quot;: 177200.0, &quot;20261023&quot;: 176500.0, &quot;20261026&quot;: 174100.0, &quot;20261027&quot;: 169400.0, &quot;20261028&quot;: 168000.0, &quot;20261029&quot;: 158000.0, &quot;20261030&quot;: 157000.0, &quot;20261102&quot;: 155000.0, &quot;20261103&quot;: 155900.0, &quot;20261104&quot;: 138000.0, &quot;20261105&quot;: 149300.0, &quot;20261106&quot;: 146800.0, &quot;20261109&quot;: 143200.0, &quot;20261110&quot;: 143400.0, &quot;20261111&quot;: 147800.0, &quot;20261112&quot;: 155700.0, &quot;20261113&quot;: 155700.0, &quot;20261116&quot;: 158400.0, &quot;20261117&quot;: 154800.0, &quot;20261118&quot;: 166600.0, &quot;20261119&quot;: 189400.0, &quot;20261120&quot;: 183600.0, &quot;20261123&quot;: 172000.0, &quot;20261124&quot;: 172800.0, &quot;20261125&quot;: 176900.0, &quot;20261126&quot;: 185700.0, &quot;20261127&quot;: 188600.0, &quot;20261130&quot;: 190500.0, &quot;20261201&quot;: 185300.0, &quot;20261202&quot;: 185100.0, &quot;20261203&quot;: 182000.0, &quot;20261204&quot;: 177000.0, &quot;20261207&quot;: 173800.0, &quot;20261208&quot;: 169700.0, &quot;20261209&quot;: 174000.0, &quot;20261210&quot;: 177200.0, &quot;20261211&quot;: 176000.0, &quot;20261214&quot;: 191100.0, &quot;20261215&quot;: 188600.0}" data-recorded="2026-12-16 15:43"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSPI" data-flow-at="20261216 15:30"
+ data-industry="방송과엔터테인먼트" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;09:30&quot;, 359.0], [&quot;10:30&quot;, -1610.0], [&quot;11:00&quot;, -1610.0], [&quot;11:30&quot;, -2320.0], [&quot;12:00&quot;, -2320.0], [&quot;12:30&quot;, -2320.0], [&quot;13:00&quot;, -2320.0], [&quot;13:30&quot;, -2309.0], [&quot;14:00&quot;, -2309.0], [&quot;14:30&quot;, -2153.0], [&quot;15:00&quot;, -2153.0], [&quot;15:30&quot;, -2153.0]], &quot;\uae30\uad00&quot;: [[&quot;10:30&quot;, -357.0], [&quot;11:00&quot;, -357.0], [&quot;11:30&quot;, -1425.0], [&quot;12:00&quot;, -1425.0], [&quot;12:30&quot;, -1425.0], [&quot;13:00&quot;, -1425.0], [&quot;13:30&quot;, -1420.0], [&quot;14:00&quot;, -1420.0], [&quot;14:30&quot;, -1616.0], [&quot;15:00&quot;, -1616.0], [&quot;15:30&quot;, -1616.0]], &quot;\ud310\uc815&quot;: [[&quot;2026-12-03 15:46&quot;, 47.4], [&quot;2026-12-03 20:22&quot;, 45.9], [&quot;2026-12-03 22:49&quot;, 46.8], [&quot;2026-12-04 15:46&quot;, 54.4], [&quot;2026-12-04 21:00&quot;, 54.6], [&quot;2026-12-07 20:34&quot;, 51.7], [&quot;2026-12-08 16:16&quot;, 42.7], [&quot;2026-12-08 20:20&quot;, 45.3], [&quot;2026-12-09 15:48&quot;, 52.6], [&quot;2026-12-09 20:18&quot;, 51.9], [&quot;2026-12-10 13:14&quot;, 53.5], [&quot;2026-12-10 15:43&quot;, 50.2], [&quot;2026-12-10 20:24&quot;, 48.5], [&quot;2026-12-11 15:46&quot;, 47.3], [&quot;2026-12-11 20:37&quot;, 47.9], [&quot;2026-12-14 15:45&quot;, 66.0], [&quot;2026-12-14 20:43&quot;, 66.0], [&quot;2026-12-15 15:44&quot;, 61.7], [&quot;2026-12-15 20:19&quot;, 61.7], [&quot;2026-12-16 15:43&quot;, 41.3]]}"
+ data-foreign="-2,153" data-institution="-1,616">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>하이브</h2><span class="muted">352820</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="down"><div><small>20261215 저장 종가</small><b>188,600원</b> <span>-1.31%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,32.0 7.3,5.9 12.5,12.6 17.8,25.8 23.1,24.9 28.3,20.2 33.6,10.2 38.8,6.9 44.1,4.7 49.4,10.6 54.6,10.9 59.9,14.4 65.2,20.1 70.4,23.8 75.7,28.5 80.9,23.5 86.2,19.9 91.5,21.3 96.7,4.0 102.0,6.9"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 15:43 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 충족도 높음</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>41.3</strong></div>
 <div><small>원본 행동</small><strong class="action">정규장 마감 약세 — 신규 진입 보류·이탈 관리</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 61.7점 / 상승 신호 충돌 — 추격 보류</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 61.7점 / 상승 신호 충돌 — 추격 보류 · 총점 차이 -20.4점</p>
+<details><summary>당일 지표 변화 6개</summary><p>직전 2026-12-15 20:19 대비 · 변동폭 순</p><p>일목 3요소 15 → 0점 · 거래량 관문 7.5 → 15점 · 추세 지속 10 → 5점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 15/15점<meter aria-label="거래량 관문" max="15.0" value="15.0"></meter></div><div>추세 구조 · 7.5/15점<meter aria-label="추세 구조" max="15.0" value="7.5"></meter></div><div>그랜빌 국면 · 6/12점<meter aria-label="그랜빌 국면" max="12.0" value="6.0"></meter></div><div>일목 3요소 · 0/15점<meter aria-label="일목 3요소" max="15.0" value="0.0"></meter></div><div>추세 지속 · 5/10점<meter aria-label="추세 지속" max="10.0" value="5.0"></meter></div><div>급등주 요건 · 2/10점<meter aria-label="급등주 요건" max="10.0" value="2"></meter></div><div>지표 시그널 · 11.1/23점<meter aria-label="지표 시그널" max="23.0" value="11.1"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 높음</span><small>원본 점수 76.4</small></div><div class="evidence"><b>당일</b><span>기술 조건 혼재</span><small>원본 점수 46.6</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 일목 3요소 3/3 매수</li><li>일봉 · B · 그랜빌 국면 매수①</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음 (과거 측정에서 하락 국면의 65~79점은 오히려 평균보다 성과가 </li><li>일봉 · S · 급등주 요건 2/10 충족</li><li>당일 · B · 거래량 관문 상승시세의 관문 통과</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
-<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-352820">하락장 관찰</a></div>
+<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_1530_stockalarm_mobile.html">/as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_1256_stockalarm_mobile.html">직전 /as · 2026-12-10 12:56</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%98%EC%9D%B4%EB%B8%8C_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-352820">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article><article class="stock" id="stock-195870" data-name="해성디에스"
- data-prices="{&quot;20260917&quot;: 54400.0, &quot;20260918&quot;: 57500.0, &quot;20260921&quot;: 56300.0, &quot;20260922&quot;: 59700.0, &quot;20260923&quot;: 61200.0, &quot;20260928&quot;: 60000.0, &quot;20260929&quot;: 63000.0, &quot;20260930&quot;: 61900.0, &quot;20261001&quot;: 66500.0, &quot;20261002&quot;: 65300.0, &quot;20261006&quot;: 66700.0, &quot;20261007&quot;: 64700.0, &quot;20261008&quot;: 66000.0, &quot;20261012&quot;: 62300.0, &quot;20261013&quot;: 61200.0, &quot;20261014&quot;: 57500.0, &quot;20261015&quot;: 49450.0, &quot;20261016&quot;: 50900.0, &quot;20261019&quot;: 49800.0, &quot;20261020&quot;: 47550.0, &quot;20261021&quot;: 48600.0, &quot;20261022&quot;: 45800.0, &quot;20261023&quot;: 44050.0, &quot;20261026&quot;: 41550.0, &quot;20261027&quot;: 44650.0, &quot;20261028&quot;: 53500.0, &quot;20261029&quot;: 51300.0, &quot;20261030&quot;: 46850.0, &quot;20261102&quot;: 46050.0, &quot;20261103&quot;: 43300.0, &quot;20261104&quot;: 44250.0, &quot;20261105&quot;: 37400.0, &quot;20261106&quot;: 33700.0, &quot;20261109&quot;: 35750.0, &quot;20261110&quot;: 37700.0, &quot;20261111&quot;: 42800.0, &quot;20261112&quot;: 45050.0, &quot;20261113&quot;: 45450.0, &quot;20261116&quot;: 41250.0, &quot;20261117&quot;: 41850.0, &quot;20261118&quot;: 41350.0, &quot;20261119&quot;: 43150.0, &quot;20261120&quot;: 39200.0, &quot;20261123&quot;: 38050.0, &quot;20261124&quot;: 44100.0, &quot;20261125&quot;: 40550.0, &quot;20261126&quot;: 39250.0, &quot;20261127&quot;: 43150.0, &quot;20261130&quot;: 45650.0, &quot;20261201&quot;: 46200.0, &quot;20261202&quot;: 46350.0, &quot;20261203&quot;: 47900.0, &quot;20261204&quot;: 46500.0, &quot;20261207&quot;: 44500.0, &quot;20261208&quot;: 45900.0, &quot;20261209&quot;: 45300.0, &quot;20261210&quot;: 46250.0, &quot;20261211&quot;: 43300.0, &quot;20261214&quot;: 44550.0, &quot;20261215&quot;: 45100.0}"
- data-changed="1" data-gap="0">
+ data-prices="{&quot;20260917&quot;: 54400.0, &quot;20260918&quot;: 57500.0, &quot;20260921&quot;: 56300.0, &quot;20260922&quot;: 59700.0, &quot;20260923&quot;: 61200.0, &quot;20260928&quot;: 60000.0, &quot;20260929&quot;: 63000.0, &quot;20260930&quot;: 61900.0, &quot;20261001&quot;: 66500.0, &quot;20261002&quot;: 65300.0, &quot;20261006&quot;: 66700.0, &quot;20261007&quot;: 64700.0, &quot;20261008&quot;: 66000.0, &quot;20261012&quot;: 62300.0, &quot;20261013&quot;: 61200.0, &quot;20261014&quot;: 57500.0, &quot;20261015&quot;: 49450.0, &quot;20261016&quot;: 50900.0, &quot;20261019&quot;: 49800.0, &quot;20261020&quot;: 47550.0, &quot;20261021&quot;: 48600.0, &quot;20261022&quot;: 45800.0, &quot;20261023&quot;: 44050.0, &quot;20261026&quot;: 41550.0, &quot;20261027&quot;: 44650.0, &quot;20261028&quot;: 53500.0, &quot;20261029&quot;: 51300.0, &quot;20261030&quot;: 46850.0, &quot;20261102&quot;: 46050.0, &quot;20261103&quot;: 43300.0, &quot;20261104&quot;: 44250.0, &quot;20261105&quot;: 37400.0, &quot;20261106&quot;: 33700.0, &quot;20261109&quot;: 35750.0, &quot;20261110&quot;: 37700.0, &quot;20261111&quot;: 42800.0, &quot;20261112&quot;: 45050.0, &quot;20261113&quot;: 45450.0, &quot;20261116&quot;: 41250.0, &quot;20261117&quot;: 41850.0, &quot;20261118&quot;: 41350.0, &quot;20261119&quot;: 43150.0, &quot;20261120&quot;: 39200.0, &quot;20261123&quot;: 38050.0, &quot;20261124&quot;: 44100.0, &quot;20261125&quot;: 40550.0, &quot;20261126&quot;: 39250.0, &quot;20261127&quot;: 43150.0, &quot;20261130&quot;: 45650.0, &quot;20261201&quot;: 46200.0, &quot;20261202&quot;: 46350.0, &quot;20261203&quot;: 47900.0, &quot;20261204&quot;: 46500.0, &quot;20261207&quot;: 44500.0, &quot;20261208&quot;: 45900.0, &quot;20261209&quot;: 45300.0, &quot;20261210&quot;: 46250.0, &quot;20261211&quot;: 43300.0, &quot;20261214&quot;: 44550.0, &quot;20261215&quot;: 45100.0}" data-recorded="2026-12-16 15:37"
+ data-changed="1" data-gap="0"
+ data-exchange="KOSPI" data-flow-at="20261216 15:30"
+ data-industry="반도체와반도체장비" data-series="{&quot;\uc678\uad6d\uc778&quot;: [[&quot;09:30&quot;, -44.0], [&quot;10:30&quot;, -89.0], [&quot;11:00&quot;, -89.0], [&quot;11:30&quot;, -1.0], [&quot;12:00&quot;, -1.0], [&quot;12:30&quot;, -1.0], [&quot;13:00&quot;, -1.0], [&quot;13:30&quot;, 141.0], [&quot;14:00&quot;, 141.0], [&quot;14:30&quot;, 425.0], [&quot;15:00&quot;, 425.0], [&quot;15:30&quot;, 425.0]], &quot;\uae30\uad00&quot;: [[&quot;10:30&quot;, -44.0], [&quot;11:00&quot;, -44.0], [&quot;11:30&quot;, -136.0], [&quot;12:00&quot;, -136.0], [&quot;12:30&quot;, -136.0], [&quot;13:00&quot;, -136.0], [&quot;13:30&quot;, -188.0], [&quot;14:00&quot;, -188.0], [&quot;14:30&quot;, -47.0], [&quot;15:00&quot;, -47.0], [&quot;15:30&quot;, -47.0]], &quot;\ud310\uc815&quot;: [[&quot;2026-12-04 15:37&quot;, 49.9], [&quot;2026-12-04 20:47&quot;, 52.2], [&quot;2026-12-07 20:26&quot;, 43.5], [&quot;2026-12-08 15:01&quot;, 46.9], [&quot;2026-12-08 16:05&quot;, 49.6], [&quot;2026-12-08 20:15&quot;, 50.5], [&quot;2026-12-09 15:38&quot;, 54.4], [&quot;2026-12-09 20:15&quot;, 55.0], [&quot;2026-12-10 12:59&quot;, 50.8], [&quot;2026-12-10 14:04&quot;, 49.2], [&quot;2026-12-10 15:36&quot;, 49.3], [&quot;2026-12-10 20:19&quot;, 48.4], [&quot;2026-12-11 15:40&quot;, 43.1], [&quot;2026-12-11 20:29&quot;, 44.2], [&quot;2026-12-14 12:56&quot;, 63.0], [&quot;2026-12-14 15:40&quot;, 64.8], [&quot;2026-12-14 20:39&quot;, 63.9], [&quot;2026-12-15 15:37&quot;, 46.2], [&quot;2026-12-15 20:15&quot;, 47.5], [&quot;2026-12-16 15:37&quot;, 57.0]]}"
+ data-foreign="+425" data-institution="-47">
 <button type="button" class="compare" aria-pressed="false">비교 선택</button>
 <div class="head"><div><h2>해성디에스</h2><span class="muted">195870</span> <span class="badge">24시간 이내</span></div></div>
+<div class="ui-trend" data-move="up"><div><small>20261215 저장 종가</small><b>45,100원</b> <span>+1.23%</span></div><svg viewBox="0 0 104 36" role="img" aria-label="최근 20개 종가 흐름"><path d="M2 33H102" stroke="currentColor" opacity=".2"/><path fill="none" stroke="currentColor" stroke-width="2.3" d="M2.0,22.6 7.3,17.5 12.5,28.7 17.8,32.0 23.1,14.8 28.3,24.9 33.6,28.6 38.8,17.5 44.1,10.4 49.4,8.8 54.6,8.4 59.9,4.0 65.2,8.0 70.4,13.7 75.7,9.7 80.9,11.4 86.2,8.7 91.5,17.1 96.7,13.5 102.0,12.0"/></svg></div>
 <p class="muted">판정 적립 2026-12-16 15:37 · 시세 관측 시각이 아닙니다</p>
 <p>일봉 확인 · 기술 조건 충족도 높음</p>
 <div class="metrics"><div><small>마지막 원본 점수</small><strong>57.0</strong></div>
 <div><small>원본 행동</small><strong class="action">방향 혼조 — 상단 돌파·하단 이탈 확인</strong></div></div>
-<p class="change"><b>점수 또는 행동 변경</b> · 직전 47.5점 / 방향 혼조 — 상단 돌파·하단 이탈 확인</p>
+<p class="change"><b>점수 또는 행동 변경</b> · 직전 47.5점 / 방향 혼조 — 상단 돌파·하단 이탈 확인 · 총점 차이 +9.5점</p>
+<details><summary>당일 지표 변화 5개</summary><p>직전 2026-12-15 20:15 대비 · 변동폭 순</p><p>일목 3요소 15 → 0점 · 지표 시그널 6.6 → 15.5점 · 그랜빌 국면 6 → 0점</p><small>배점이 같은 당일 항목만 비교합니다. 최종 판단의 원인은 별도 확인이 필요합니다.</small></details><details class="ui-scores"><summary>당일 항목별 득점과 배점</summary><div>거래량 관문 · 7.5/15점<meter aria-label="거래량 관문" max="15.0" value="7.5"></meter></div><div>추세 구조 · 7.5/15점<meter aria-label="추세 구조" max="15.0" value="7.5"></meter></div><div>그랜빌 국면 · 0/12점<meter aria-label="그랜빌 국면" max="12.0" value="0.0"></meter></div><div>일목 3요소 · 0/15점<meter aria-label="일목 3요소" max="15.0" value="0.0"></meter></div><div>추세 지속 · 10/10점<meter aria-label="추세 지속" max="10.0" value="10.0"></meter></div><div>급등주 요건 · 2/10점<meter aria-label="급등주 요건" max="10.0" value="2"></meter></div><div>지표 시그널 · 15.5/23점<meter aria-label="지표 시그널" max="23.0" value="15.5"></meter></div><small>표시 가능한 당일 항목만 포함합니다. 일봉·최종 점수와 구분하세요.</small></details>
 <div class="evidence-grid"><div class="evidence"><b>일봉</b><span>기술 조건 충족도 높음</span><small>원본 점수 67.9</small></div><div class="evidence"><b>당일</b><span>기술 조건 충족도 낮음</span><small>원본 점수 42.5</small></div></div>
 <details><summary>저장된 차트 신호</summary><ul><li>일봉 · B · 추세 지속 상승추세선 유지</li><li>일봉 · B · 그랜빌 국면 매수①</li><li>일봉 · B · 일목 3요소 2/3 매수</li><li>일봉 · S · KOSPI 하락 국면 — 이 점수를 방향 근거로 쓰지 않음 (과거 측정에서 하락 국면의 65~79점은 오히려 평균보다 성과가 </li><li>일봉 · S · 급등주 요건 2/10 충족</li><li>당일 · B · 추세 지속 하락추세 돌파 — 전환 기대</li></ul></details><p class="edition-warning">공개 AS와 판정 기록의 시각이 다르거나 미확인입니다.</p>
-<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%B4%EC%84%B1%EB%94%94%EC%97%90%EC%8A%A4_20261214_1251_stockalarm_mobile.html">/as · 2026-12-14 12:51</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%B4%EC%84%B1%EB%94%94%EC%97%90%EC%8A%A4_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%B4%EC%84%B1%EB%94%94%EC%97%90%EC%8A%A4_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-195870">하락장 관찰</a></div>
+<div class="links"><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%B4%EC%84%B1%EB%94%94%EC%97%90%EC%8A%A4_20261214_1251_stockalarm_mobile.html">/as · 2026-12-14 12:51</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%B4%EC%84%B1%EB%94%94%EC%97%90%EC%8A%A4_20261210_1530_stockalarm_mobile.html">직전 /as · 2026-12-10 15:30</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%B4%EC%84%B1%EB%94%94%EC%97%90%EC%8A%A4_20261210_combined_mobile.html">/sa · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/%ED%95%B4%EC%84%B1%EB%94%94%EC%97%90%EC%8A%A4_20261210_mobile_fundamental.html">/dr · 2026-12-10</a><a href="https://etin94-prog.github.io/stock_reports/reports/bear_watch.html#stock-195870">하락장 관찰</a></div>
 <p class="muted">출처: chart_history · 원문은 파일명 시각 기준입니다.</p></article></div></main></div>
 
 <script>
@@ -244,9 +326,34 @@ document.addEventListener('DOMContentLoaded',()=>{
   const q=document.getElementById('find'), cards=Array.from(document.querySelectorAll('.stock'));
   const filter=document.createElement('select'), info=document.createElement('output');
   filter.setAttribute('aria-label','종목 필터');info.setAttribute('aria-live','polite');
-  for(const [value,text] of [['all','전체'],['changed','판정 변경'],['gap','자료 없음·24시간 초과'],['pair','선택 종목 비교']])
+  for(const [value,text] of [['all','전체'],['changed','판정 변경'],['gap','자료·시각 확인'],['pair','선택 종목 비교']])
     filter.add(new Option(text,value));
-  document.querySelector('.top').append(filter,info);
+  const order=document.createElement('select');
+  order.setAttribute('aria-label','정렬 방식');
+  for(const [value,text] of [['default','변경 우선'],['name','이름순'],['latest','최근 기록순'],['gap','자료 공백 우선']])
+    order.add(new Option(text,value));
+  filter.add(new Option('관심 종목','favorite'));
+  const favoriteKey='stockagent.favorite.';
+  for(const card of cards){
+    const star=document.createElement('button');
+    star.type='button';star.className='favorite';
+    star.setAttribute('aria-label',card.dataset.name+' 관심 종목');
+    function mark(on){
+      star.textContent=on?'★ 관심 해제':'☆ 관심 등록';
+      star.setAttribute('aria-pressed',String(on));
+      card.dataset.favorite=on?'1':'0';
+    }
+    mark(false);
+    try{mark(localStorage.getItem(favoriteKey+card.id)==='1');}catch{}
+    star.onclick=()=>{
+      mark(card.dataset.favorite!=='1');
+      update();
+      try{localStorage.setItem(favoriteKey+card.id,card.dataset.favorite);}
+      catch{info.textContent+=' · 관심 표시가 현재 화면에만 유지됩니다';}
+    };
+    card.querySelector('.change').after(star);
+  }
+  document.querySelector('.top').append(filter,order,info);
   const dock=document.createElement('div'),empty=document.createElement('p');
   dock.className='compare-dock';
   dock.innerHTML='<span></span><button type="button">비교 보기</button><button type="button">선택 해제</button>';
@@ -259,6 +366,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const state=JSON.parse(sessionStorage.getItem(key)||'{}');
     selected=cards.filter(c=>state.ids?.includes(c.id)).slice(0,4);
     q.value=state.q||'';filter.value=state.filter||'all';
+    order.value=state.order||'default';
   }catch{/* Storage may be unavailable in a standalone file. */}
   const panel=document.createElement('section');
   panel.className='comparison-panel';panel.tabIndex=-1;
@@ -268,13 +376,41 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.querySelector('.top').after(panel);
   const span=panel.querySelector('select'), slider=panel.querySelector('input');
   const svg=panel.querySelector('svg'), caption=panel.querySelector('p'), legend=panel.querySelector('div');
+  const table=document.createElement('table');
+  table.className='compare-table';
+  table.innerHTML='<caption>마지막 판정과 키움 KRX 누적 순매수 · 백만원 · 차트 날짜 이동과 별개</caption><thead><tr><th>종목·시장</th><th>점수</th><th>당일 행동</th><th>일봉</th><th>판정 시각</th><th>외국인</th><th>기관</th><th>수급 시각</th><th>원문</th></tr></thead><tbody></tbody>';
+  const wrap=document.createElement('div');wrap.className='table-wrap';wrap.append(table);panel.append(wrap);
+  function compareFacts(){
+    const body=table.tBodies[0];body.replaceChildren();
+    for(const card of selected){
+      const row=body.insertRow();
+      const values=[card.dataset.name+' · '+card.dataset.exchange,card.querySelector('.metrics strong').textContent,
+        card.querySelector('.action').textContent,card.querySelector('p.muted + p').textContent,
+        card.dataset.recorded||'기록 없음',card.dataset.foreign,card.dataset.institution,card.dataset.flowAt];
+      for(const value of values)row.insertCell().textContent=value;
+      const cell=row.insertCell();
+      for(const link of card.querySelectorAll('.links a')){
+        if(!link.textContent.startsWith('/'))continue;
+        const copy=link.cloneNode(false);copy.textContent=link.textContent.split(' · ')[0];
+        copy.title=link.textContent;copy.style.cssText='display:inline-flex;align-items:center;min-height:44px;min-width:44px';
+        cell.append(copy);
+      }
+      if(!cell.childElementCount)cell.textContent='미확인';
+    }
+  }
   try{span.value=sessionStorage.getItem(key+'.range')||'20';}catch{}
+  const priceCache=new WeakMap();
   function chart(){
     panel.hidden=selected.length<2;
     if(panel.hidden)return;
-    const rows=selected.map(c=>JSON.parse(c.dataset.prices));
+    compareFacts();
+    const rows=selected.map(c=>{
+      if(!priceCache.has(c))priceCache.set(c,JSON.parse(c.dataset.prices));
+      return priceCache.get(c);
+    });
     const dates=Object.keys(rows[0]).filter(d=>rows.every(r=>r[d]>0)).sort().slice(-Number(span.value));
     const missing=dates.length<2;
+    table.dispatchEvent(new CustomEvent('compare-series',{detail:{selected,dates,rows}}));
     svg.style.display=missing?'none':'block';slider.hidden=missing;
     svg.replaceChildren();legend.replaceChildren();
     if(missing){caption.textContent='공통 거래일 부족 · 선택 종목의 일봉을 확인하세요.';return;}
@@ -292,6 +428,11 @@ document.addEventListener('DOMContentLoaded',()=>{
     series.forEach((row,i)=>line(row.map((v,j)=>x(j)+','+y(v)).join(' '),colors[i]));
     const marker=line('','#64748b');
     slider.max=dates.length-1;slider.value=slider.max;
+    svg.onpointermove=event=>{
+      if(event.pointerType!=='mouse')return;
+      const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      slider.value=Math.round((point.x-8)/684*(dates.length-1));slider.oninput();
+    };
     slider.oninput=()=>{
       const j=Number(slider.value);
       marker.setAttribute('points',x(j)+',0 '+x(j)+',180');
@@ -326,7 +467,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     const mismatch=times.length>=2&&(new Set(times).size>1||times[0].includes('기록 없음'));
     info.textContent=' 표시 '+count+'개 · 비교 '+selected.length+'/4'+
       (mismatch?' · 판정 시각 불일치 또는 미확인':'')+(mode==='pair'&&!count?' · 전체에서 비교할 종목을 선택하세요.':'');
-    try{sessionStorage.setItem(key,JSON.stringify({ids:selected.map(c=>c.id),q:q.value,filter:mode}));}
+    info.toggleAttribute('data-long',info.textContent.length>20);
+    try{sessionStorage.setItem(key,JSON.stringify({ids:selected.map(c=>c.id),q:q.value,filter:mode,order:order.value}));}
     catch{info.textContent+=' · 이 화면에서만 유지';}
   }
   for(const card of cards)card.querySelector('.compare').onclick=()=>{
@@ -342,8 +484,471 @@ document.addEventListener('DOMContentLoaded',()=>{
   dock.lastElementChild.onclick=()=>{selected=[];resetFilter();q.focus();};
   document.querySelectorAll('aside nav a').forEach(a=>a.onclick=resetFilter);
   q.oninput=()=>{if(filter.value==='pair')filter.value='all';update();};
-  filter.onchange=update;update();
+  function sortCards(){
+    const rows=cards.slice();
+    if(order.value==='name')rows.sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name,'ko'));
+    if(order.value==='gap')rows.sort((a,b)=>b.dataset.gap-a.dataset.gap);
+    if(order.value==='latest'){
+      const stamp=c=>Date.parse(c.dataset.recorded)||-Infinity;
+      rows.sort((a,b)=>stamp(b)-stamp(a));
+    }
+    document.querySelector('.cards').append(...rows);update();
+  }
+  order.onchange=sortCards;filter.onchange=update;sortCards();
+  const prefs=document.createElement('details');
+  prefs.className='preferences';
+  prefs.innerHTML='<summary>다른 기기로 설정 옮기기</summary><p>관심 종목 코드와 정렬·차트 기간만 저장합니다. 가져온 관심 종목은 기존 목록에 추가합니다.</p>'+
+    '<button type="button">설정 저장</button><button type="button">설정 가져오기</button>'+
+    '<input hidden type="file" accept=".json"><output aria-live="polite"></output>';
+  document.querySelector('.top').append(prefs);
+  const file=prefs.querySelector('input'),status=prefs.querySelector('output');
+  const [save,load]=prefs.querySelectorAll('button');
+  save.onclick=()=>{
+    const favorites=cards.filter(c=>c.dataset.favorite==='1').map(c=>c.id.slice(6));
+    const data={format:'stockagent-1',favorites,order:order.value,range:span.value};
+    const href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+    const a=document.createElement('a');a.href=href;a.download='stockagent-preferences.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(href),2000);
+  };
+  load.onclick=()=>file.click();
+  file.onchange=async()=>{
+    const src=file.files[0];if(!src)return;
+    try{
+      if(src.size>65536)throw Error();
+      const data=JSON.parse(await src.text());
+      if(data.format!=='stockagent-1'||!Array.isArray(data.favorites)||
+          !data.favorites.every(code=>typeof code==='string'&&/^[0-9A-Z]{6}$/.test(code))||
+          ![...order.options].some(o=>o.value===data.order)||!['20','40','60'].includes(data.range))throw Error();
+      const wanted=new Set(data.favorites);
+      let count=0,temporary=false;
+      for(const card of cards){
+        if(!wanted.has(card.id.slice(6)))continue;
+        if(card.dataset.favorite!=='1')card.querySelector('.favorite').click();
+        try{if(localStorage.getItem(favoriteKey+card.id)!=='1')temporary=true;}catch{temporary=true;}
+        count++;
+      }
+      order.value=data.order;span.value=data.range;span.onchange();sortCards();
+      status.textContent='관심 '+count+'개 적용 · 미등록 '+(wanted.size-count)+'개'+(temporary?' · 현재 화면에서만 유지':'');
+    }catch{status.textContent='설정 파일 형식을 확인하세요.';}
+    finally{file.value='';}
+  };
 })();
 </script>
 
+<style>[data-ui=reader] .ui-bar{justify-content:flex-start;gap:5px;padding:0 6px}
+[data-ui=reader] .ui-bar :is(button,select){padding:7px;font-size:13px}
+[data-ui=reader] .ui-bar small:empty{display:none}
+.ui-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:6px}
+.ui-map button.ui-act{color:var(--ink);background:color-mix(in srgb,var(--tone,var(--quiet)) var(--intensity,6%),var(--paper))}
+.ui-map [data-direction=up]{--tone:var(--gain)}.ui-map [data-direction=down]{--tone:var(--loss)}
+.ui-map strong,.ui-map small{display:block}.ui-map strong{color:var(--tone,var(--ink));font-size:18px}
+.ui-map button:hover{outline:2px solid var(--accent)}
+.ui-desk{display:none}
+@media(min-width:1000px){.ui-box.ui-desk{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:22px;align-items:center}}
+.ui-desk small,.ui-desk button{display:block;margin-top:8px}
+.ui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin:12px 0}
+.ui-grid>div{padding:12px;background:var(--wash);border-radius:12px;font-weight:650}
+.ui-grid [data-direction=up]{color:var(--gain)}.ui-grid [data-direction=down]{color:var(--loss)}
+.ui-grid svg,.ui-box svg{display:block;max-height:250px}
+.comparison-panel.ui-large:not([hidden]){position:fixed;inset:2vh 2vw;z-index:9999;overflow:auto;box-shadow:0 0 0 100vmax #0c1f38a6}
+.comparison-panel.ui-large>svg{max-height:55vh!important}
+.comparison-panel label,.ui-box summary,.comparison-panel summary{display:inline-flex;min-height:44px;align-items:center;cursor:pointer;padding:0 6px}
+.layout .comparison-panel>.ui-controls{display:flex;gap:8px}
+.comparison-panel details label{gap:5px}
+.comparison-panel details input[type=checkbox]{min-height:20px;width:20px;height:20px}
+.compare-table th{resize:horizontal;overflow:auto}
+.compare-table :is(td,th):first-child{position:sticky;left:0;background:var(--paper);z-index:1}
+.compare-table [hidden]{display:none!important}
+[data-density=tight] .cards .stock{padding:10px}[data-density=tight] .stock p{margin:3px 0}
+.ui-progress{display:block;position:fixed;bottom:0;left:0;width:100%;height:5px;z-index:10000;accent-color:var(--accent);border:0}
+#ui-funnel summary{cursor:pointer;min-height:44px;line-height:44px}
+#ui-funnel button{min-height:44px;white-space:normal}
+.ui-history .ui-controls,.ui-history .ui-box{margin:8px 0}
+.ui-scroll{max-width:100%;overflow:auto}
+.ui-box summary:before{content:'＋ ';margin-right:6px}.ui-box[open]>summary:before{content:'− '}
+.mast .ui-bar{margin:0;padding:0}.mast .ui-bar select{width:100px}
+[data-ui=home] .mast{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+[data-ui=home] .mast>div:first-child{flex:1}
+[data-ui=home] .workspace nav a{gap:8px}
+[data-ui=home] #risk-queue .ui-chips{margin:8px 0}
+[data-ui=home] #risk-queue .ui-controls button{width:auto;flex:1}
+[data-ui=home] #risk-queue summary{font-weight:650;font-size:14px;color:var(--accent);cursor:pointer;min-height:44px;line-height:44px}
+[data-ui=home] .index-strip article{background:#133759;color:white}
+@media(max-width:760px){
+[data-ui=home] .mast h1{font-size:18px}[data-ui=home] .mast h1 span{display:none}
+[data-ui=home] .mast .ui-bar select{width:88px;padding:4px;font-size:13px}
+[data-ui=home] .mast .tools summary{padding:6px;font-size:13px}
+[data-ui=home] .index-strip article{padding:10px;border-radius:12px}
+[data-ui=home] .index-strip article p{display:none}
+[data-ui=home] .index-strip article strong{font-size:18px}
+[data-ui=home] .index-strip article small{display:block;font-size:12px}
+[data-ui=home] .workspace nav a{flex-direction:column;gap:2px;font-size:13px}
+[data-ui=home] .workspace{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+html[data-ui]{--ink:#132c46;--quiet:#50657a;--line:#d8e3ec;--paper:#fff;--wash:#edf4fa;--accent:#135bac;--gain:#b33639;--loss:#1458b8;--good:#006e5e;--canvas:#f0f4f8;scroll-padding-top:12px}
+html[data-ui] body{font-variant-numeric:tabular-nums;line-height:1.55;overflow-wrap:anywhere}
+html[data-ui] :focus-visible{outline:3px solid #168bc8;outline-offset:3px}
+.ui-bar,.ui-controls,.ui-chips,.ui-trend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ui-bar{max-width:1440px;margin:8px auto;padding:0 12px;justify-content:space-between;font:600 14px/1.5 system-ui;color:var(--quiet)}
+.ui-bar select,.ui-tools :is(select,button,a,summary),button.ui-act{min-height:44px;min-width:44px;max-width:100%;font:600 14px/1.45 system-ui;padding:9px 12px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box;background:var(--paper);color:var(--accent);cursor:pointer;text-decoration:none}
+.ui-tools button:hover,button.ui-act:hover{background:var(--wash)}
+.ui-tools button[aria-pressed=true],.ui-act[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.ui-box{box-sizing:border-box;padding:16px;margin:12px 0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui;min-width:0}
+.ui-box h2,.ui-box h3{font-size:18px;line-height:1.4;margin:0 0 8px;color:var(--ink)}
+.ui-box small,.ui-missing{font-size:13px;color:var(--quiet)}
+.ui-trend{justify-content:space-between;flex-wrap:nowrap;margin:6px 0;padding:6px 0;border-bottom:1px solid var(--line);color:var(--quiet)}
+.ui-trend svg{width:min(38%,130px);height:46px}.ui-trend small{display:block;color:var(--quiet);font-size:12px}
+.ui-trend b,#risk-queue .ui-trend b{display:inline;font-size:19px;color:var(--ink);margin:0}.ui-trend span{font-weight:700}
+.ui-trend[data-move=up],.ui-positive{color:var(--gain)}.ui-trend[data-move=down],.ui-negative{color:var(--loss)}
+.ui-chips span{background:var(--wash);padding:4px 9px;border-radius:7px;font-weight:650;font-size:13px}
+.ui-scroll{overflow:auto;max-width:100%;scrollbar-gutter:stable}
+.ui-tools table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.ui-tools :is(th,td){padding:9px;text-align:right;border-bottom:1px solid var(--line)}
+.ui-tools th{color:var(--quiet);background:var(--wash)}
+.ui-tools tr>:first-child{position:sticky;left:0;text-align:left;background:var(--paper);z-index:1}
+html[data-ui] [hidden]{display:none!important}
+html[data-ui][data-night]{color-scheme:dark;--ink:#e6f1fc;--quiet:#b4c7db;--line:#354c62;--paper:#16283b;--wash:#223b53;--canvas:#0b1928;--accent:#88c5ff;--gain:#ff9694;--loss:#86baff;--good:#75ddca}
+[data-night] body{background:var(--canvas)!important;color:var(--ink)!important}
+[data-night] body :is(article,section,aside,nav,details,header,footer,table,td,th,input,button,select,summary,.card,.panel,.top,.head,.metrics>div,.evidence-grid>div,.stock,.ui-box,#risk-queue li,#watch-navigation a,#sa-reader,#review-route,.wrap,.mobile-shell,.page,.flow-steps,.node,.results,.links a){background-color:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+[data-night] body :is(p,h1,h2,h3,h4,label,small,strong,b,output,.muted,.change,.action,.badge){color:var(--ink)!important}
+[data-night] body :is(.badge,.ui-chips span,.edition-warning,.round-change,.compare-dock,.note,.ui-trend,.ui-controls){background:var(--wash)!important}
+[data-night] body :is(a,button,summary){color:var(--accent)!important}
+[data-night] body :is([aria-current],[aria-pressed=true]){background:#255f93!important;color:white!important}
+@media(prefers-reduced-motion:reduce){html[data-ui],html[data-ui] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{.ui-bar,.ui-controls,.ui-act,.ui-progress,.ui-no-print,.compare-dock{display:none!important}
+ html[data-ui] body :is(section,td,th,article,header,div,p,b,small,h2,span){background:white!important;color:#111!important;box-shadow:none!important}
+ html[data-ui] :is(tr,figure,svg,.ui-trend){break-inside:avoid}html[data-ui] thead{display:table-header-group}
+ html[data-ui] .ui-scroll{overflow:visible;max-height:none}}
+.ui-loading:after{content:'';display:block;height:100px;border-radius:12px;margin:10px 0;background:linear-gradient(100deg,var(--wash),var(--line),var(--wash));background-size:200% 100%}
+@media(prefers-reduced-motion:no-preference){.ui-loading:after{animation:loading-band 1.4s infinite linear}}
+@keyframes loading-band{to{background-position:200% 0}}
+.ui-load-error{border-left:4px solid #ba5e20;background:var(--wash);padding:12px}
+.ui-scores meter{display:block;width:100%;height:12px}
+.stock[data-changed="1"] .change{border-left:3px solid var(--accent);background:var(--wash);padding:10px}
+[data-ui=reader] body>.ui-box{max-width:960px;margin:10px auto;padding:10px 14px}
+[data-ui=reader][data-night] body :is(.tp-muted,.mobile-eyebrow,.tp-grade,.tp-session,.tp-badge,.tp-chips span,.mobile-change,.mobile-price,.tp-price-sub,.tprice,span[style*="color:#6b7684"]){color:var(--ink)!important;background-color:var(--paper)!important}
+[data-ui=reader][data-night] body :is(.market-down,span[style*="color:#2563eb"]){color:var(--loss)!important}
+[data-ui=reader][data-night] body :is(.market-up,span[style*="color:#dc2626"]){color:var(--gain)!important}
+@media(max-width:760px){
+ [data-ui=home] .mast>div:first-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;flex:1 0 100%;gap:4px}
+ [data-ui=home] .mast .journal-entry{font-size:14px;white-space:nowrap}
+ [data-ui=home] .mast .stat{font-size:12px}
+ [data-ui=home] .mast .ui-bar{margin-left:auto}
+ [data-ui=home] .mast{gap:2px}
+}
+.ui-drawdowns{padding:12px 14px;background:var(--wash);border-radius:12px;font-size:14px;color:var(--ink)}
+.ui-drawdowns>div>div{height:7px;background:var(--quiet);border-radius:10px;margin:3px 0 8px}
+.ui-drawdowns>div:first-child>div{background:var(--loss)}
+.ui-observations{list-style:none;padding:0;font-size:15px}
+.ui-box select{min-height:44px;max-width:100%;padding:6px 10px;background:var(--paper);color:var(--ink);border-radius:8px;border:1px solid var(--line)}
+.ui-funnel-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.ui-funnel-steps button{display:block;text-align:left;padding:10px}
+.ui-funnel-steps meter,[data-ui=reader] meter,[aria-busy=true] progress{display:block;width:100%;height:12px}
+.ui-graph-map{position:relative;height:195px;margin:20px 25px}
+.ui-graph-map svg{width:100%;height:100%}
+.ui-graph-map button{position:absolute;transform:translate(-50%,-50%);min-width:44px;border-radius:20px}
+#ui-funnel button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+#ui-funnel details{padding:6px 0}
+[data-ui=node] #stock-list button:focus-visible{outline-offset:-3px}
+@media(max-width:960px){.ui-graph-map{display:none}.ui-funnel-steps{grid-template-columns:1fr}}
+[data-ui=reader] .ui-delta,.detail-sheet [data-role]{background:var(--wash);padding:12px;border-left:4px solid var(--accent);border-radius:7px}
+.detail-sheet [data-role=risk]{border-color:#c47521}.detail-sheet [data-role=check]{border-color:#9562cf}
+.ui-grid p.ui-estimate{border-left:3px dashed #c47521;padding-left:8px}
+[data-ui=reader] #review-route button[data-role=fact]{border-left-color:var(--good)}
+[data-ui=reader] .ui-scroll{scrollbar-color:var(--quiet) var(--wash)}
+[data-ui=reader] .ui-tools a{overflow-wrap:anywhere}
+[data-ui=reader] .ui-bar{justify-content:center}
+@media(max-width:420px){[data-ui=reader] .ui-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-ui=reader] .ui-bar :is(button,select){padding:4px;width:100%}
+[data-ui=reader] .ui-bar small{grid-column:1/-1}}
+.ui-signal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ui-signal-grid>div{background:var(--wash);padding:12px;border-radius:12px}
+.ui-strip,.ui-map>.ui-group{grid-column:1/-1}
+.ui-strip small{display:block}.ui-strip summary{min-height:44px}
+.ui-desk input[type=range]{height:44px;max-width:100%;accent-color:var(--accent)}
+.ui-map>.ui-group{margin-top:8px;font-size:15px;color:var(--quiet)}
+.comparison-panel details .ui-controls select{min-height:44px;color:var(--ink);background:var(--paper)}
+.comparison-panel details .ui-controls label{min-width:110px}
+@media(min-width:1000px){.ui-box.ui-desk{grid-template-columns:minmax(0,var(--chart-size)) minmax(0,1fr)}}
+@media(min-width:1000px) and (max-height:810px){
+ .layout .top{padding:10px;margin-bottom:8px}.ui-desk.ui-box{margin:6px 0;gap:8px;padding:12px}
+ .ui-desk svg{max-height:175px}.ui-desk p,.layout .top p{margin:4px 0}
+}
+@media(min-width:1750px){
+ [data-ui=board] .layout,[data-ui=board] .ui-bar{max-width:min(94vw,2260px)}
+ [data-ui=board] .cards{grid-template-columns:repeat(auto-fit,minmax(365px,1fr))}
+ [data-ui=board] .ui-desk svg{max-height:360px}
+}
+html[data-type-size=large]{--reading:17px}
+html[data-type-size=larger]{--reading:19px}
+html[data-type-size]:not([data-type-size=normal]) body :is(p,li,td,th,small,.action,summary,.ui-box,.ui-trend span,.ui-chips span,.muted){font-size:var(--reading)!important;line-height:1.6!important}
+html[data-ui] :is(button,summary,.ui-quick){touch-action:manipulation}
+html[data-ui] :is(button,summary,.ui-quick):active{filter:brightness(.89)}
+@media(prefers-reduced-motion:no-preference){
+ .detail-sheet[open]{animation:reveal-sheet .17s ease-out}
+ html[data-ui] button{transition:background-color .14s}
+ @keyframes reveal-sheet{from{transform:translateY(14px);opacity:.4}}
+}
+.detail-sheet{box-sizing:border-box;width:min(96%,620px);max-height:80dvh;overflow:auto;padding:0 18px 22px;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:var(--paper);line-height:1.65}
+.detail-sheet::backdrop{background:#081e3690}
+.detail-sheet>.ui-controls{position:sticky;top:0;background:var(--paper);justify-content:space-between;padding:10px 0}
+.detail-sheet a,.ui-quick{display:inline-flex;min-height:44px;align-items:center;color:var(--accent);font-weight:650}
+.detail-sheet small{display:block;margin:8px 0}
+#risk-queue li[data-changed="1"]{border-inline-start:4px solid var(--accent)}
+#risk-queue li[data-gap="1"]{border-inline-start:4px dashed #c77a16}
+#risk-queue li.is-held{box-shadow:inset 0 0 0 2px var(--good)}
+.ui-compact{display:none}
+[data-night] body :is(.ui-map button,.market-reading,.coverage,.rq-tools,.stat,.tile,.workspace,.metrics,.compare-table caption,.ui-history,.gn,.notice,.stamp,.index-strip article,.ui-compact,.detail-sheet){background:var(--paper)!important;color:var(--ink)!important}
+[data-night] body :is(.ui-box small,.rq-title span,.ui-trend b,#risk-queue small,.ui-chips span,.ui-history summary,.ui-levels small){color:var(--ink)!important}
+@media(max-width:760px){
+ .detail-sheet{margin:auto auto 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ .ui-compact.pinned{display:block;position:sticky;top:0;z-index:5;margin:0 -8px;padding:9px;background:var(--paper);border-bottom:1px solid var(--line);color:var(--ink);font-weight:700;font-size:14px}
+ [data-ui=home] .mast .ui-bar{flex-wrap:nowrap;gap:4px}
+ [data-ui=home] .mast .ui-bar select{width:82px}
+ [data-ui=reader] .ui-bar{gap:4px}
+ [data-ui=reader] .ui-bar select{max-width:96px}
+}
+@media print{.ui-compact,.detail-sheet,.ui-quick{display:none!important}html[data-ui] table{width:100%!important;min-width:0!important;table-layout:fixed}html[data-ui] :is(td,th){overflow-wrap:anywhere;white-space:normal!important}html[data-ui] :is(h2,h3,summary){break-after:avoid}}
+</style><script>(()=>{const surface="board";const doc=document, html=doc.documentElement;
+html.dataset.ui=surface;
+const one=(s,r=doc)=>r.querySelector(s), all=(s,r=doc)=>Array.from(r.querySelectorAll(s));
+function el(tag,text,cls){
+  const n=doc.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  if(cls)n.className=cls;
+  return n;
+}
+function act(label,fn){
+  const b=el('button',label,'ui-act');b.type='button';b.onclick=fn;return b;
+}
+function choice(label,items){
+  const s=el('select');s.setAttribute('aria-label',label);
+  for(const [key,name] of items)s.add(new Option(name,key));
+  return s;
+}
+function read(key,fallback){try{return localStorage.getItem('ui7.'+key)||fallback;}catch{return fallback;}}
+function store(key,value){try{localStorage.setItem('ui7.'+key,value);}catch{}}
+const theme=choice('화면 테마',[['auto','기기 설정'],['light','밝게'],['dark','어둡게']]);
+theme.value=read('theme','auto');
+const system=matchMedia('(prefers-color-scheme:dark)');
+function applyTheme(){
+  html.toggleAttribute('data-night',theme.value==='dark'||theme.value==='auto'&&system.matches);
+}
+theme.onchange=()=>{store('theme',theme.value);applyTheme();};
+system.addEventListener('change',applyTheme);applyTheme();
+const bar=el('div',undefined,'ui-bar ui-tools');
+bar.append(el('span',({home:'시장과 보유 종목',board:'종목 비교',reader:'원문 읽기',node:'분석 작업실',watch:'회복 경로',candidate:'관찰 보고서'})[surface]),theme);
+doc.body.prepend(bar);
+const typeSize=choice('글자 크기',[['normal','기본 글자'],['large','큰 글자'],['larger','더 크게']]);
+typeSize.value=read('size','normal');
+typeSize.onchange=()=>{html.dataset.typeSize=typeSize.value;store('size',typeSize.value);};
+typeSize.onchange();bar.append(typeSize);
+function openSheet(title,content){
+  const sheet=el('dialog',undefined,'detail-sheet');
+  sheet.setAttribute('aria-label',title);
+  const header=el('div',undefined,'ui-controls');
+  header.append(el('strong',title),act('닫기',()=>sheet.close()));
+  sheet.append(header,content);
+  sheet.onclose=()=>sheet.remove();
+  sheet.onclick=e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close();};
+  doc.body.append(sheet);sheet.showModal();
+}
+const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});
+const pct=n=>(n>0?'+':'')+n.toFixed(2)+'%';
+function lineChart(values,label,second=[]){
+  const ns='http://www.w3.org/2000/svg';
+  const node=tag=>doc.createElementNS(ns,tag);
+  const svg=node('svg');svg.setAttribute('viewBox','0 0 340 110');
+  svg.setAttribute('role','img');svg.setAttribute('aria-label',label);svg.style.width='100%';
+  const low=Math.min(...values,...second),high=Math.max(...values,...second);
+  for(const [i,row] of [values,second].entries()){
+    if(!row.length)continue;
+    const p=node('path');p.setAttribute('fill','none');p.setAttribute('stroke-width','2.5');
+    p.setAttribute('stroke',i?'var(--good)':'var(--accent)');
+    if(i)p.setAttribute('stroke-dasharray','5 4');
+    p.setAttribute('d',row.map((v,j)=>(j?'L':'M')+(6+j*328/Math.max(1,row.length-1))+','+(100-90*(v-low)/(high-low||1))).join(' '));
+    svg.append(p);
+  }
+  return svg;
+}
+
+const cards=all('.stock'),panel=one('.comparison-panel'),table=one('.compare-table');
+const density=choice('카드 간격',[['normal','기본 간격'],['tight','좁은 간격']]);
+density.value=read('density','normal');
+density.onchange=()=>{html.dataset.density=density.value;store('density',density.value);};
+density.onchange();bar.append(density);
+const desk=el('div',undefined,'ui-desk ui-box');
+if(cards.length)one('.cards').before(desk);
+const split=el('input');split.type='range';split.min=42;split.max=74;
+split.setAttribute('aria-label','차트 영역 너비');split.value=read('split','61');
+split.oninput=()=>{desk.style.setProperty('--chart-size',split.value+'%');store('split',split.value);};
+split.oninput();
+function inspect(card){
+  store('focus',card.id);
+  const chart=el('div'),facts=el('div'),series=JSON.parse(card.dataset.prices);
+  const dates=Object.keys(series).filter(d=>series[d]>0).sort().slice(-60);
+  const label=el('p');
+  chart.append(el('strong',card.dataset.name+' · 최근 저장 종가'),label);
+  function show(i){label.textContent=dates[i]+' · '+fmt(series[dates[i]])+'원';}
+  if(dates.length>1){
+    const svg=lineChart(dates.map(d=>series[d]),card.dataset.name+' 종가 추이');
+    const marker=doc.createElementNS(svg.namespaceURI,'path');
+    marker.setAttribute('stroke','var(--quiet)');marker.setAttribute('stroke-dasharray','3 3');
+    marker.setAttribute('stroke-width','0.8');svg.append(marker);
+    const path=one('path',svg);
+    svg.onpointermove=e=>{
+      const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      const index=Math.min(dates.length-1,Math.max(0,Math.round((pt.x-6)/328*(dates.length-1))));
+      const [x,y]=path.getAttribute('d').split(/[ML]/)[index+1].split(',');
+      marker.setAttribute('d','M'+x+' 0V110M0 '+y+'H340');show(index);
+    };
+    svg.onpointerleave=()=>{marker.removeAttribute('d');show(dates.length-1);};
+    chart.append(svg);show(dates.length-1);
+  }else label.textContent='종가 흐름 자료 부족';
+  facts.append(el('strong','당일 판정 · '+one('.metrics strong',card).textContent),
+    el('p',one('.action',card).textContent),el('p',one('p.muted',card).textContent),
+    el('p','외국인 '+card.dataset.foreign+' · 기관 '+card.dataset.institution+' (백만원)'),
+    el('small',card.dataset.flowAt),act('상세 카드',()=>card.scrollIntoView({block:'center'})));
+  const trends=el('details',undefined,'ui-strip');
+  trends.append(el('summary','판정과 장중 누적 순매수 추이'));
+  const charts=el('div',undefined,'ui-signal-grid');
+  for(const [name,points] of Object.entries(JSON.parse(card.dataset.series||'{}'))){
+    const tile=el('div',name+(name==='판정'?' · 회차별 점수':' · 백만원'));
+    if(points.length<2)tile.append(el('small','비교 자료 부족'));
+    else{
+      tile.append(lineChart(points.map(p=>p[1]),name+' 관측 순서'),
+        el('small',points[0][0]+' → '+points.at(-1)[0]+' · '+fmt(points.at(-1)[1])));
+    }
+    charts.append(tile);
+  }
+  trends.append(charts);
+  chart.append(split);
+  desk.replaceChildren(chart,facts,trends);
+}
+if(cards.length)inspect(cards.find(c=>c.id===read('focus',''))||cards[0]);
+if(cards.length){
+  const map=el('details',undefined,'ui-box'),tiles=el('div',undefined,'ui-map');
+  const counts={up:0,down:0,flat:0,unknown:0};
+  for(const card of cards){
+    const series=JSON.parse(card.dataset.prices);
+    const dates=Object.keys(series).filter(d=>series[d]>0).sort();
+    const end=dates.at(-1),prior=dates.at(-2);
+    const change=prior?100*(series[end]/series[prior]-1):null;
+    const direction=change===null?'unknown':change>0?'up':change<0?'down':'flat';
+    counts[direction]++;
+    const tile=act(card.dataset.name,()=>{
+      if(desk.offsetWidth){inspect(card);desk.scrollIntoView({block:'center'});}
+      else one('aside nav a[href="#'+CSS.escape(card.id)+'"]')?.click();
+    });
+    tile.dataset.direction=direction;
+    tile.append(el('strong',prior?pct(change):'비교 불가'),el('small',end||'종가 없음'));
+    if(change)tile.style.setProperty('--intensity',Math.min(30,7+Math.abs(change)*3)+'%');
+    tile.dataset.group=card.dataset.industry||'업종 미확인';
+    tiles.append(tile);
+  }
+  const summary='등록 전체 · 직전 저장 종가 대비 상승 '+counts.up+' · 하락 '+counts.down+
+    ' · 보합 '+counts.flat+' · 미확인 '+counts.unknown;
+  const groups=new Map();
+  for(const tile of Array.from(tiles.children)){
+    const key=tile.dataset.group;
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(tile);
+  }
+  for(const [key,items] of groups)tiles.append(el('strong',key+' · '+items.length,'ui-group'),...items);
+  map.append(el('summary',summary),tiles);
+  desk.before(map);
+}
+for(const link of all('aside nav a')){
+  link.addEventListener('keydown',e=>{
+    if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+    const links=all('aside nav a').filter(a=>a.offsetWidth);
+    const next=links[links.indexOf(link)+(e.key==='ArrowDown'?1:-1)];
+    if(next){e.preventDefault();next.focus();next.click();}
+  });
+  link.addEventListener('click',e=>{
+  const card=doc.getElementById(link.hash.slice(1));
+  if(!card||!card.matches('.stock')||!desk.offsetWidth)return;
+  e.preventDefault();inspect(card);desk.scrollIntoView({block:'center'});
+  });
+}
+if(panel&&table){
+  const tools=el('div',undefined,'ui-controls'),grid=el('div',undefined,'ui-grid');
+  const columns=el('details'),heads=Array.from(table.tHead.rows[0].cells);
+  columns.append(el('summary','표시할 열'));
+  let sort=-1,ascending=true;
+  const keys=heads.map((_,i)=>i);
+  let order=read('columnOrder',keys.join(',')).split(',').map(Number);
+  if(order[0]!==0||order.length!==keys.length||!keys.every(i=>order.includes(i)))order=keys;
+  const identify=cell=>Number(cell.dataset.column);
+  function reorder(row){
+    const cells=Array.from(row.cells);
+    cells.forEach((c,i)=>{if(!c.dataset.column)c.dataset.column=String(i);});
+    const byKey=new Map(cells.map(c=>[identify(c),c]));
+    for(const key of order){
+      const cell=byKey.get(key);
+      cell.hidden=key!==0&&read('col'+key,'1')==='0';
+      row.append(cell);
+    }
+  }
+  function shift(key,offset){
+    const i=order.indexOf(key),j=i+offset;
+    if(j<=0||j>=order.length)return;
+    [order[i],order[j]]=[order[j],order[i]];
+    store('columnOrder',order.join(','));arrange();
+    heads[key].scrollIntoView({block:'nearest',inline:'center'});
+  }
+  function arrange(){
+    const body=table.tBodies[0];
+    for(const row of table.rows)reorder(row);
+    if(sort>=0){
+      const value=r=>r.cells[order.indexOf(sort)].textContent.trim().replaceAll(',','');
+      const rows=Array.from(body.rows).sort((a,b)=>{
+        const x=value(a),y=value(b);
+        return (ascending?1:-1)*(x&&y&&Number.isFinite(+x)&&Number.isFinite(+y)?x-y:x.localeCompare(y,'ko',{numeric:true}));
+      });
+      body.append(...rows);
+    }
+  }
+  heads.forEach((th,i)=>{
+    const title=th.textContent;
+    th.replaceChildren(act(title+' ↕',()=>{
+      ascending=i!==sort||!ascending;sort=i;
+      heads.forEach(h=>h.removeAttribute('aria-sort'));th.setAttribute('aria-sort',ascending?'ascending':'descending');arrange();
+    }));
+    if(!i)return;
+    const width=choice(title+' 열 너비',[['0','자동'],['120','120px'],['180','180px'],['260','260px']]);
+    width.value=read('width'+i,'0');
+    width.onchange=()=>{
+      th.style.minWidth=Number(width.value)?width.value+'px':'';
+      store('width'+i,width.value);
+    };
+    width.onchange();
+    const label=el('label'),check=el('input');check.type='checkbox';check.checked=read('col'+i,'1')==='1';
+    check.onchange=()=>{store('col'+i,check.checked?'1':'0');arrange();};
+    label.append(check,title);
+    const tools=el('div',undefined,'ui-controls');
+    const left=act('←',()=>shift(i,-1)),right=act('→',()=>shift(i,1));
+    left.setAttribute('aria-label',title+' 왼쪽으로');right.setAttribute('aria-label',title+' 오른쪽으로');
+    tools.append(label,width,left,right);columns.append(tools);
+  });
+  const expand=act('확대',()=>{
+    const open=panel.classList.toggle('ui-large');
+    expand.textContent=open?'축소':'확대';panel.scrollTop=0;
+  });
+  doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('ui-large'))expand.click();});
+  tools.append(expand,columns);panel.prepend(tools);one('.table-wrap',panel).before(grid);
+  table.addEventListener('compare-series',({detail:{selected,dates,rows}})=>{
+    arrange();grid.replaceChildren();
+    if(dates.length<2)return;
+    selected.forEach((card,i)=>{
+      const values=dates.map(d=>100*(rows[i][d]/rows[i][dates[0]]-1)),end=values.at(-1);
+      const tile=el('div',card.dataset.name+' · '+pct(end));
+      tile.dataset.direction=end>0?'up':end<0?'down':'flat';
+      tile.append(lineChart(values,'공통 첫날 대비 등락률'));grid.append(tile);
+    });
+  });
+  one('select[aria-label="차트 기간"]',panel).dispatchEvent(new Event('change'));
+}
+
+})();</script>
 </body></html>

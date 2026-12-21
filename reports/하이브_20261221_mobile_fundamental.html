@@ -1,0 +1,858 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하이브 펀더멘털 리포트</title>
+<style>
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef2f7;color:#1e293b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.6}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 12px}
+.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar h1{font-size:15px;margin:0;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{font-size:12.5px;padding:7px 12px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;cursor:pointer;font-weight:700}
+.btn.pri{background:#2563eb;color:#fff;border-color:#2563eb}
+.btn:active{transform:translateY(1px)}
+.wrap{max-width:560px;margin:0 auto;padding:14px 10px 60px}
+.page{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px 16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+
+@media (min-width:1100px){
+body:not([data-view="toss"]) .wrap,body:not([data-view="toss"]) .bar .in{max-width:1360px}
+body:not([data-view="toss"]) .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+body:not([data-view="toss"]) .wrap>:not(section.page){grid-column:1/-1}
+body:not([data-view="toss"]) .wrap>section.page{margin:0}
+}
+
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid #e2e8f0;padding-bottom:11px;margin-bottom:14px}
+.eyebrow{font-size:10.5px;font-weight:800;color:#2563eb;letter-spacing:.06em;margin-bottom:3px}
+.phead h2{font-size:17px;margin:0;font-weight:800;line-height:1.35}
+.badge{font-size:11px;font-weight:800;border-radius:999px;padding:4px 11px;white-space:nowrap;border:1px solid}
+.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:12px 14px;margin-bottom:11px}
+.rows .rw{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px}
+.rows .k{color:#64748b} .rows .v{font-weight:800;text-align:right}
+.note{border-radius:13px;padding:13px 15px;margin-bottom:11px;font-size:13px;border:1px solid}
+.note p{margin:0 0 6px} .note p:last-child{margin:0}
+.note .nt-t{font-weight:800;font-size:12.5px;margin-bottom:7px}
+.note.plain{background:#f8fafc;border-color:#e2e8f0} .note.plain .nt-t{color:#64748b}
+.note.info{background:#eff6ff;border-color:#bfdbfe} .note.info .nt-t{color:#2563eb}
+.note.warn{background:#fef2f2;border-color:#fecaca} .note.warn .nt-t{color:#dc2626}
+.note.yel{background:#fffbeb;border-color:#fde68a} .note.yel .nt-t{color:#ea580c}
+.note.ok{background:#ecfdf5;border-color:#a7f3d0} .note.ok .nt-t{color:#059669}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}
+.kv{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}
+.kv .k{font-size:11px;color:#64748b} .kv .v{font-size:17px;font-weight:800;margin:2px 0;color:#2563eb}
+.tbl{padding:4px 6px} table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{color:#64748b;font-weight:600;font-size:11px;padding:9px 7px;text-align:right;border-bottom:1px solid #e2e8f0}
+th:first-child,td:first-child{text-align:left}
+td{padding:9px 7px;text-align:right;border-bottom:1px solid #f1f5f9;font-weight:600}
+tbody tr:last-child td{border-bottom:none}
+.bul{display:flex;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:11px 13px;margin-bottom:9px;font-size:13px}
+.bul.warn{background:#fef2f2;border-color:#fecaca}
+.bul i{flex:none;width:7px;height:7px;border-radius:50%;background:#2563eb;margin-top:8px}
+.bul.warn i{background:#dc2626}
+.chart{border:1px solid #e2e8f0;border-radius:13px;padding:6px;margin-bottom:11px;overflow:hidden}
+.chart svg{width:100%;height:auto;display:block}
+.pfoot{display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:10px;margin-top:4px}
+.mini{color:#2563eb;font-weight:700;text-decoration:none}
+@media print{.bar{display:none} body{background:#fff} .page{break-after:page;box-shadow:none;border:none}}
+@keyframes pulse-r{0%,100%{opacity:1}50%{opacity:.7}}
+</style></head><body>
+<style>
+#sa-reader{box-sizing:border-box;max-width:960px;margin:8px auto;padding:0 12px;font:14px/1.55 system-ui;color:#163653;background:#f0f6fc;border:1px solid #ccdded;border-radius:12px;text-align:left;overflow-wrap:anywhere}
+#sa-reader summary{cursor:pointer;min-height:44px;padding:10px 0;box-sizing:border-box;font-weight:700}
+#sa-reader input,#sa-reader button{box-sizing:border-box;font:inherit;font-size:16px;padding:9px 12px;border:1px solid #95aec6;background:white;color:#143955;border-radius:9px;min-height:44px;width:100%;margin:3px 0;text-align:left;white-space:normal}
+#sa-reader div{max-height:42vh;overflow:auto;padding:4px}
+#sa-reader output{display:block;padding:4px}
+#sa-reader :focus-visible,body :is(a,button,summary):focus-visible{outline:3px solid #0962b5;outline-offset:2px}
+@media(pointer:coarse),(max-width:760px){
+body :is(button,summary,select,.btn){min-height:44px}
+body button{min-width:44px}
+body :is(.wrap,.card,.page,.mobile-shell,.grid)>*{min-width:0;overflow-wrap:anywhere}
+body :is(.card,.page) table{max-width:100%}
+}
+@media print{#sa-reader{display:none}}
+</style>
+<details id="sa-reader"><summary>하이브 · 기업 DR · 20261221 · 저장본 · 목차와 검색</summary>
+<p>가격은 각 자료에 적힌 시각 기준입니다. 거래소가 표시되지 않은 가격은 거래소 미확인입니다. 당일 대응과 일봉 보유 점수는 별도로 읽으세요.</p>
+<input type="search" placeholder="제목 또는 본문에서 찾기" aria-label="보고서 검색">
+<output aria-live="polite"></output><div></div></details>
+
+<div class="bar"><div class="in">
+  <h1>하이브 <span style="color:#94a3b8;font-weight:600">352820</span>&nbsp;&nbsp;<span style="font-size:13px;background:#2563eb22;color:#2563eb;padding:3px 10px;border-radius:12px;font-weight:700">B+ 71점</span></h1>
+  <button class="btn" onclick="window.print()">인쇄/PDF</button>
+</div></div>
+<div class="wrap">
+<section class="page" id="pg1">
+<div class="phead"><div>
+  <div class="eyebrow">FUNDAMENTAL REPORT · PAGE 1/7</div>
+  <h2>기업 개요 & 투자 포인트</h2>
+</div><span class="badge" style="background:#2563eb22;border-color:#2563eb;color:#2563eb">섹터·피어·전략</span></div>
+
+<div style="font-size:10.5px;color:#94a3b8;margin-bottom:8px">기준일: 2026년 12월 21일 · 섹터: 엔터</div>
+<div class="kpi-row"><div class="kpi-item"><div class="kpi-label">매출액 (2026.09)</div><div class="kpi-value">1.5조</div></div><div class="kpi-item"><div class="kpi-label">영업이익 (2026.09)</div><div class="kpi-value">1,885억</div></div><div class="kpi-item"><div class="kpi-label">순이익 (2026.09)</div><div class="kpi-value">113억</div></div><div class="kpi-item"><div class="kpi-label">자본총계</div><div class="kpi-value">3.5조</div></div></div>
+<div class="note plain" style="margin-bottom:10px"><div class="nt-t">🏰 비즈니스 모델 & 경쟁 우위</div><p style="font-size:12.5px;margin:0">문체부의 '2026 K-컬처 외신 보도 분석'을 다룬 기사에 따르면, 2026년 해외 언론에서 가장 많이 언급된 한국 기업·브랜드 순위에서 하이브가 1위, 위버스가 2위였습니다. 또 증권사 리포트 제목에는 BTS와 캣츠아이가 함께 언급됩니다. 기존 아티스트와 신규 아티스트를 함께 보유하고 있다는 점이 강조된 것으로 보이나, 구체적 근거는 리포트 본문을 확인해야 합니다.</p></div>
+<div class="card rows" style="margin-bottom:10px"><div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:6px">🏭 섹터 유사 종목 (엔터)</div><div class="rw"><span class="k">JYP Ent.</span><span class="v" style="font-size:11px;color:#475569">035900</span></div><div class="rw"><span class="k">에스엠</span><span class="v" style="font-size:11px;color:#475569">041510</span></div><div class="rw"><span class="k">와이지엔터테인먼트</span><span class="v" style="font-size:11px;color:#475569">122870</span></div><div class="rw"><span class="k">펄어비스</span><span class="v" style="font-size:11px;color:#475569">263750</span></div></div>
+<div class="note ok" style="margin-top:8px"><div class="nt-t">💡 핵심 투자 포인트</div></div>
+<div class="bul"><i style="background:#059669"></i><div style="font-size:12.5px">2026년 1분기에는 영업이익 -1,966억, 당기순이익 -1,567억으로 적자였습니다. 2분기(영업이익 1,709억)와 3분기(영업이익 1,885억)에는 연속으로 흑자를 냈습니다.</div></div><div class="bul"><i style="background:#059669"></i><div style="font-size:12.5px">3분기 매출액은 15,257억으로 2분기 14,500억보다 5.2% 늘었습니다. 같은 기간 영업이익은 10.3% 늘어 매출보다 더 빠르게 증가했습니다.</div></div><div class="bul"><i style="background:#059669"></i><div style="font-size:12.5px">증권사 리포트 제목들은 실적에 긍정적인 시각을 보입니다. 예를 들어 '커지는 체급, 높아지는 이익 체력'(메리츠), '또 한번 사상 최대 실적'(하나증권) 등이 있습니다. 다만 이는 리포트 제목만 본 것이며, 본문 내용은 자료에 없습니다.</div></div>
+<div class="card rows" style="margin-top:8px"><div class="rw"><span class="k">투자의견</span><span class="v" style="color:#2563eb">매수</span></div></div>
+
+<div class="pfoot">
+  <span>하이브(352820) 펀더멘털 리포트</span>
+  <span>Page 1 / 7</span>
+</div>
+</section>
+<section class="page" id="pg2">
+<div class="phead"><div>
+  <div class="eyebrow">FUNDAMENTAL REPORT · PAGE 2/7</div>
+  <h2>종합 개요</h2>
+</div><span class="badge" style="background:#2563eb22;border-color:#2563eb;color:#2563eb">펀더멘털 점수</span></div>
+
+<div style="background:#0891b2;color:#fff;border:2px solid #164e63;border-radius:12px;padding:13px 15px;margin-bottom:12px;"><div style="font-size:13px;font-weight:900;margin-bottom:6px">⭐ 오늘 주목 뉴스 발생</div><div style="font-size:11.5px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.2)"><span style="opacity:.7;font-size:10px">[2026-12-21]</span> ‘붉은사막’, 2026 외신 보도 K-게임 1위…글로벌 존재감 입증</div><div style="font-size:11.5px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.2)"><span style="opacity:.7;font-size:10px">[2026-12-21]</span> 콘서트장 밖에서도 빛나네…하이브 '응원봉 팝업' 가보니 - 지디넷코리아</div><div style="font-size:11.5px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.2)"><span style="opacity:.7;font-size:10px">[2026-12-21]</span> SM 떠난 74세 이수만, 두 달 만에 일냈다…하이브 시대에 던진 새로운 도전장 - 데일리25</div></div><div style="font-size:10.5px;color:#94a3b8;margin-bottom:4px">기준일: 2026년 12월 21일 · Telegram (0건)</div>
+<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px"><span style="font-size:24px;font-weight:900;color:#1e293b">170,100원</span><span style="font-size:13px;font-weight:700;color:#dc2626">+0.18%</span><span style="font-size:11px;color:#94a3b8">전일대비</span></div>
+<div style="display:flex;gap:6px;margin-bottom:12px"><div style="flex:1;text-align:center;padding:8px 4px;background:#6b728011;border:1.5px solid #6b728044;border-radius:10px"><div style="font-size:10px;color:#64748b;margin-bottom:2px">KOSPI 매크로</div><div style="font-size:20px;font-weight:900;color:#6b7280">B-</div><div style="font-size:11px;color:#6b7280;font-weight:700">67/100</div></div><div style="flex:1;text-align:center;padding:8px 4px;background:#0891b211;border:1.5px solid #0891b244;border-radius:10px"><div style="font-size:10px;color:#64748b;margin-bottom:2px">엔터</div><div style="font-size:20px;font-weight:900;color:#0891b2">B</div><div style="font-size:11px;color:#0891b2;font-weight:700">60/100</div></div><div style="flex:1;text-align:center;padding:8px 4px;background:#2563eb11;border:1.5px solid #2563eb44;border-radius:10px"><div style="font-size:10px;color:#64748b;margin-bottom:2px">종목 펀더멘털</div><div style="font-size:20px;font-weight:900;color:#2563eb">B+</div><div style="font-size:11px;color:#2563eb;font-weight:700">71/100</div></div></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px"><div><div style="font-size:10px;color:#64748b">현재주가</div><div style="font-size:18px;font-weight:900;color:#1e293b">170,100원</div></div><div><div style="font-size:10px;color:#64748b">전일대비</div><div style="font-size:15px;font-weight:700;color:#dc2626">+300 (+0.18%)</div></div></div><div style="background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:10px;padding:12px 14px;margin-bottom:12px"><div style="font-size:11px;color:#64748b;margin-bottom:4px">■ 재무 조건 판정 — 대응 근거 미측정</div><div style="font-size:16px;font-weight:900;color:#059669">재무 조건 충족도 높음</div><div style="font-size:11.5px;color:#475569;margin-top:6px;padding:6px 8px;background:#f8fafc;border-radius:6px">애널리스트 컨센서스 목표주가 265,250원 (12/18 기준 네이버)</div></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:12.5px"><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1f5f9"><span style="color:#64748b">단기(1~4주)</span><span style="font-weight:700">재무 점수는 단기 가격 방향을 말하지 않음</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1f5f9"><span style="color:#64748b">중기(1~3개월)</span><span style="font-weight:700">다음 실적 발표에서 개선이 이어지는지 확인</span></div><div style="display:flex;justify-content:space-between;padding:5px 0"><span style="color:#64748b">장기(6~12개월)</span><span style="font-weight:700">펀더멘털 개선 사이클 국면</span></div></div>
+<div class="chart" style="margin:10px 0"><svg viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:80px;background:#1e3a5f20;border-radius:6px"><polyline points="0,55 5,48 10,52 16,55 21,56 27,57 32,54 37,41 43,45 48,55 54,46 59,45 65,44 70,28 75,13 81,18 86,20 92,28 97,29 103,32 108,38 113,40 119,53 124,54 130,57 135,56 141,80 146,65 151,68 157,73 162,72 168,67 173,56 178,56 184,53 189,57 195,42 200,12 206,19 211,35 216,34 222,28 227,17 233,13 238,10 244,17 249,17 254,21 260,28 265,32 271,38 276,32 282,28 287,29 292,10 298,12 303,27 309,35 314,38 320,37" fill="none" stroke="#dc2626" stroke-width="2"/><text x="316" y="14" text-anchor="end" font-size="13" fill="#dc2626" font-weight="bold">170,100원 (+8.5%)</text></svg></div>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:12px 14px;margin-bottom:11px">
+<div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:6px">📊 펀더멘털 점수 상세</div>
+<div style="padding:5px 0 8px;font-size:11.5px;color:#64748b">📍 코스피 중형주 (자산 5.7조)</div><div style="padding:7px 0;border-bottom:1px solid #f1f5f9"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">이익모멘텀</span><span style="font-size:12px;font-weight:800;color:#2563eb">19/20</span></div><div style="background:#e2e8f0;border-radius:3px;height:5px;margin-top:3px"><div style="background:#2563eb;width:95%;height:5px;border-radius:3px"></div></div><div style="font-size:11.5px;color:#64748b;margin-top:3px">영업이익 전년 동기(3분기) -422.0억원 → 1,885.0억원 · 흑자 전환 · QoQ(Q3 vs Q2 2026, 3개월) +10% (2026년 3분기(3개월, DART) 1,885억원)</div></div><div style="padding:7px 0;border-bottom:1px solid #f1f5f9"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">FCF창출력</span><span style="font-size:12px;font-weight:800;color:#2563eb">8/20</span></div><div style="background:#e2e8f0;border-radius:3px;height:5px;margin-top:3px"><div style="background:#2563eb;width:39%;height:5px;border-radius:3px"></div></div><div style="font-size:11.5px;color:#64748b;margin-top:3px">영업현금흐름 (2026 3분기 누적) 500억원 (같은 기간 매출 대비 1.4%)</div></div><div style="padding:7px 0;border-bottom:1px solid #f1f5f9"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">재무구조</span><span style="font-size:12px;font-weight:800;color:#2563eb">19/20</span></div><div style="background:#e2e8f0;border-radius:3px;height:5px;margin-top:3px"><div style="background:#2563eb;width:93%;height:5px;border-radius:3px"></div></div><div style="font-size:11.5px;color:#64748b;margin-top:3px">부채비율 63% (부채 22,238억 / 자본 35,245억)</div></div><div style="padding:7px 0;border-bottom:1px solid #f1f5f9"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">수익성·성장</span><span style="font-size:12px;font-weight:800;color:#2563eb">14/20</span></div><div style="background:#e2e8f0;border-radius:3px;height:5px;margin-top:3px"><div style="background:#2563eb;width:70%;height:5px;border-radius:3px"></div></div><div style="font-size:11.5px;color:#64748b;margin-top:3px">영업이익률 12.4% (3분기) · 매출 YoY(3분기) +109.8%</div></div><div style="padding:7px 0;border-bottom:1px solid #f1f5f9"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">해자·확장성</span><span style="font-size:12px;font-weight:800;color:#2563eb">13/20</span></div><div style="background:#e2e8f0;border-radius:3px;height:5px;margin-top:3px"><div style="background:#2563eb;width:64%;height:5px;border-radius:3px"></div></div><div style="font-size:11.5px;color:#64748b;margin-top:3px">애널 리포트 12건 커버리지 (마진 추세: -5.8%→12.4%, 3분기 전년 동기)</div></div><div style="padding:7px 0;border-bottom:1px solid #f1f5f9"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">정보모멘텀</span><span style="font-size:12px;font-weight:800;color:#2563eb">13/20</span></div><div style="background:#e2e8f0;border-radius:3px;height:5px;margin-top:3px"><div style="background:#2563eb;width:65%;height:5px;border-radius:3px"></div></div><div style="font-size:11.5px;color:#64748b;margin-top:3px">뉴스 22건 · 애널 12건 · Telegram 0건 · PDF 0건</div></div>
+</div>
+<div class="card rows" style="margin-top:8px">
+  <div class="rw"><span class="k">공시</span><span class="v">30건</span></div>
+  <div class="rw"><span class="k">뉴스</span><span class="v">22건</span></div>
+  <div class="rw"><span class="k">애널 리포트</span><span class="v">12건</span></div>
+</div>
+<div class="pfoot">
+  <span>하이브(352820) 펀더멘털 리포트</span>
+  <span>Page 2 / 7</span>
+</div>
+</section>
+<section class="page" id="pg3">
+<div class="phead"><div>
+  <div class="eyebrow">FUNDAMENTAL REPORT · PAGE 3/7</div>
+  <h2>재무제표 핵심</h2>
+</div><span class="badge" style="background:#2563eb22;border-color:#2563eb;color:#2563eb">억원 기준</span></div>
+
+<div style="font-size:11.5px;color:#64748b;margin-bottom:4px">📈 일봉 캔들차트 (최근 40일)</div><svg viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:160px;background:#f8fafc;border-radius:8px"><line x1="4.2" y1="48.8" x2="4.2" y2="66.8" stroke="#1d4ed8" stroke-width="1"/><rect x="1.7" y="52.1" width="5.1" height="11.8" fill="#1d4ed8"/><rect x="1.7" y="152.7" width="5.1" height="5.3" fill="#1d4ed8" opacity="0.4"/><line x1="12.8" y1="52.3" x2="12.8" y2="68.7" stroke="#1d4ed8" stroke-width="1"/><rect x="10.2" y="66.0" width="5.1" height="1.5" fill="#1d4ed8"/><rect x="10.2" y="150.8" width="5.1" height="7.2" fill="#1d4ed8" opacity="0.4"/><line x1="21.2" y1="58.8" x2="21.2" y2="91.4" stroke="#1d4ed8" stroke-width="1"/><rect x="18.7" y="65.8" width="5.1" height="22.1" fill="#1d4ed8"/><rect x="18.7" y="149.7" width="5.1" height="8.3" fill="#1d4ed8" opacity="0.4"/><line x1="29.8" y1="85.5" x2="29.8" y2="95.8" stroke="#dc2626" stroke-width="1"/><rect x="27.2" y="89.9" width="5.1" height="2.7" fill="#dc2626"/><rect x="27.2" y="153.3" width="5.1" height="4.7" fill="#dc2626" opacity="0.4"/><line x1="38.2" y1="90.6" x2="38.2" y2="115.8" stroke="#dc2626" stroke-width="1"/><rect x="35.7" y="94.1" width="5.1" height="3.2" fill="#dc2626"/><rect x="35.7" y="150.6" width="5.1" height="7.4" fill="#dc2626" opacity="0.4"/><line x1="46.8" y1="85.7" x2="46.8" y2="99.0" stroke="#dc2626" stroke-width="1"/><rect x="44.2" y="92.2" width="5.1" height="4.0" fill="#dc2626"/><rect x="44.2" y="152.9" width="5.1" height="5.1" fill="#dc2626" opacity="0.4"/><line x1="55.2" y1="100.0" x2="55.2" y2="133.0" stroke="#1d4ed8" stroke-width="1"/><rect x="52.7" y="100.0" width="5.1" height="29.8" fill="#1d4ed8"/><rect x="52.7" y="137.9" width="5.1" height="20.1" fill="#1d4ed8" opacity="0.4"/><line x1="63.8" y1="102.1" x2="63.8" y2="127.1" stroke="#dc2626" stroke-width="1"/><rect x="61.2" y="106.1" width="5.1" height="21.0" fill="#dc2626"/><rect x="61.2" y="147.8" width="5.1" height="10.2" fill="#dc2626" opacity="0.4"/><line x1="72.2" y1="105.7" x2="72.2" y2="128.4" stroke="#dc2626" stroke-width="1"/><rect x="69.7" y="111.4" width="5.1" height="16.8" fill="#dc2626"/><rect x="69.7" y="152.6" width="5.1" height="5.4" fill="#dc2626" opacity="0.4"/><line x1="80.8" y1="109.7" x2="80.8" y2="122.3" stroke="#1d4ed8" stroke-width="1"/><rect x="78.2" y="111.6" width="5.1" height="7.4" fill="#1d4ed8"/><rect x="78.2" y="153.5" width="5.1" height="4.5" fill="#1d4ed8" opacity="0.4"/><line x1="89.2" y1="109.1" x2="89.2" y2="125.4" stroke="#1d4ed8" stroke-width="1"/><rect x="86.7" y="113.5" width="5.1" height="5.0" fill="#1d4ed8"/><rect x="86.7" y="153.0" width="5.1" height="5.0" fill="#1d4ed8" opacity="0.4"/><line x1="97.8" y1="94.6" x2="97.8" y2="115.4" stroke="#dc2626" stroke-width="1"/><rect x="95.2" y="109.3" width="5.1" height="6.1" fill="#dc2626"/><rect x="95.2" y="152.8" width="5.1" height="5.2" fill="#dc2626" opacity="0.4"/><line x1="106.2" y1="88.5" x2="106.2" y2="104.2" stroke="#dc2626" stroke-width="1"/><rect x="103.7" y="92.7" width="5.1" height="6.9" fill="#dc2626"/><rect x="103.7" y="147.9" width="5.1" height="10.1" fill="#dc2626" opacity="0.4"/><line x1="114.8" y1="77.7" x2="114.8" y2="94.3" stroke="#dc2626" stroke-width="1"/><rect x="112.2" y="92.7" width="5.1" height="1.5" fill="#dc2626"/><rect x="112.2" y="153.9" width="5.1" height="4.1" fill="#dc2626" opacity="0.4"/><line x1="123.2" y1="78.4" x2="123.2" y2="94.1" stroke="#dc2626" stroke-width="1"/><rect x="120.7" y="87.0" width="5.1" height="3.6" fill="#dc2626"/><rect x="120.7" y="154.2" width="5.1" height="3.8" fill="#dc2626" opacity="0.4"/><line x1="131.8" y1="88.3" x2="131.8" y2="100.2" stroke="#1d4ed8" stroke-width="1"/><rect x="129.2" y="93.5" width="5.1" height="1.5" fill="#1d4ed8"/><rect x="129.2" y="155.2" width="5.1" height="2.8" fill="#1d4ed8" opacity="0.4"/><line x1="140.2" y1="68.3" x2="140.2" y2="99.4" stroke="#dc2626" stroke-width="1"/><rect x="137.7" y="69.8" width="5.1" height="29.6" fill="#dc2626"/><rect x="137.7" y="142.9" width="5.1" height="15.1" fill="#dc2626" opacity="0.4"/><line x1="148.8" y1="20.8" x2="148.8" y2="71.7" stroke="#dc2626" stroke-width="1"/><rect x="146.2" y="21.9" width="5.1" height="28.2" fill="#dc2626"/><rect x="146.2" y="130.0" width="5.1" height="28.0" fill="#dc2626" opacity="0.4"/><line x1="157.2" y1="22.1" x2="157.2" y2="45.4" stroke="#1d4ed8" stroke-width="1"/><rect x="154.7" y="33.4" width="5.1" height="1.5" fill="#1d4ed8"/><rect x="154.7" y="146.3" width="5.1" height="11.7" fill="#1d4ed8" opacity="0.4"/><line x1="165.8" y1="34.7" x2="165.8" y2="62.6" stroke="#1d4ed8" stroke-width="1"/><rect x="163.2" y="45.6" width="5.1" height="12.8" fill="#1d4ed8"/><rect x="163.2" y="151.2" width="5.1" height="6.8" fill="#1d4ed8" opacity="0.4"/><line x1="174.2" y1="53.4" x2="174.2" y2="69.1" stroke="#dc2626" stroke-width="1"/><rect x="171.7" y="56.7" width="5.1" height="9.0" fill="#dc2626"/><rect x="171.7" y="152.5" width="5.1" height="5.5" fill="#dc2626" opacity="0.4"/><line x1="182.8" y1="38.5" x2="182.8" y2="68.7" stroke="#dc2626" stroke-width="1"/><rect x="180.2" y="48.1" width="5.1" height="13.2" fill="#dc2626"/><rect x="180.2" y="152.0" width="5.1" height="6.0" fill="#dc2626" opacity="0.4"/><line x1="191.2" y1="21.0" x2="191.2" y2="54.2" stroke="#dc2626" stroke-width="1"/><rect x="188.7" y="29.6" width="5.1" height="21.2" fill="#dc2626"/><rect x="188.7" y="150.4" width="5.1" height="7.6" fill="#dc2626" opacity="0.4"/><line x1="199.8" y1="13.9" x2="199.8" y2="34.9" stroke="#dc2626" stroke-width="1"/><rect x="197.2" y="23.5" width="5.1" height="1.5" fill="#dc2626"/><rect x="197.2" y="153.0" width="5.1" height="5.0" fill="#dc2626" opacity="0.4"/><line x1="208.2" y1="17.5" x2="208.2" y2="30.9" stroke="#dc2626" stroke-width="1"/><rect x="205.7" y="19.6" width="5.1" height="6.7" fill="#dc2626"/><rect x="205.7" y="151.9" width="5.1" height="6.1" fill="#dc2626" opacity="0.4"/><line x1="216.8" y1="8.0" x2="216.8" y2="38.5" stroke="#1d4ed8" stroke-width="1"/><rect x="214.2" y="19.8" width="5.1" height="10.7" fill="#1d4ed8"/><rect x="214.2" y="151.1" width="5.1" height="6.9" fill="#1d4ed8" opacity="0.4"/><line x1="225.2" y1="26.7" x2="225.2" y2="41.6" stroke="#1d4ed8" stroke-width="1"/><rect x="222.7" y="30.5" width="5.1" height="1.5" fill="#1d4ed8"/><rect x="222.7" y="151.1" width="5.1" height="6.9" fill="#1d4ed8" opacity="0.4"/><line x1="233.8" y1="31.7" x2="233.8" y2="47.5" stroke="#1d4ed8" stroke-width="1"/><rect x="231.2" y="35.7" width="5.1" height="1.7" fill="#1d4ed8"/><rect x="231.2" y="152.1" width="5.1" height="5.9" fill="#1d4ed8" opacity="0.4"/><line x1="242.2" y1="33.6" x2="242.2" y2="51.1" stroke="#1d4ed8" stroke-width="1"/><rect x="239.7" y="38.3" width="5.1" height="9.7" fill="#1d4ed8"/><rect x="239.7" y="153.9" width="5.1" height="4.1" fill="#1d4ed8" opacity="0.4"/><line x1="250.8" y1="45.8" x2="250.8" y2="58.2" stroke="#1d4ed8" stroke-width="1"/><rect x="248.2" y="47.1" width="5.1" height="7.6" fill="#1d4ed8"/><rect x="248.2" y="154.8" width="5.1" height="3.2" fill="#1d4ed8" opacity="0.4"/><line x1="259.2" y1="52.3" x2="259.2" y2="70.8" stroke="#1d4ed8" stroke-width="1"/><rect x="256.7" y="54.8" width="5.1" height="8.4" fill="#1d4ed8"/><rect x="256.7" y="154.1" width="5.1" height="3.9" fill="#1d4ed8" opacity="0.4"/><line x1="267.8" y1="53.0" x2="267.8" y2="67.5" stroke="#dc2626" stroke-width="1"/><rect x="265.2" y="54.2" width="5.1" height="8.8" fill="#dc2626"/><rect x="265.2" y="154.8" width="5.1" height="3.2" fill="#dc2626" opacity="0.4"/><line x1="276.2" y1="43.9" x2="276.2" y2="54.6" stroke="#dc2626" stroke-width="1"/><rect x="273.7" y="47.5" width="5.1" height="5.5" fill="#dc2626"/><rect x="273.7" y="154.4" width="5.1" height="3.6" fill="#dc2626" opacity="0.4"/><line x1="284.8" y1="42.0" x2="284.8" y2="56.7" stroke="#dc2626" stroke-width="1"/><rect x="282.2" y="50.0" width="5.1" height="5.5" fill="#dc2626"/><rect x="282.2" y="154.1" width="5.1" height="3.9" fill="#dc2626" opacity="0.4"/><line x1="293.2" y1="15.8" x2="293.2" y2="48.8" stroke="#dc2626" stroke-width="1"/><rect x="290.7" y="18.3" width="5.1" height="30.5" fill="#dc2626"/><rect x="290.7" y="150.9" width="5.1" height="7.1" fill="#dc2626" opacity="0.4"/><line x1="301.8" y1="10.3" x2="301.8" y2="33.0" stroke="#1d4ed8" stroke-width="1"/><rect x="299.2" y="17.0" width="5.1" height="5.5" fill="#1d4ed8"/><rect x="299.2" y="152.5" width="5.1" height="5.5" fill="#1d4ed8" opacity="0.4"/><line x1="310.2" y1="26.3" x2="310.2" y2="50.4" stroke="#1d4ed8" stroke-width="1"/><rect x="307.7" y="26.9" width="5.1" height="18.9" fill="#1d4ed8"/><rect x="307.7" y="153.0" width="5.1" height="5.0" fill="#1d4ed8" opacity="0.4"/><line x1="318.8" y1="38.5" x2="318.8" y2="60.3" stroke="#1d4ed8" stroke-width="1"/><rect x="316.2" y="43.9" width="5.1" height="14.3" fill="#1d4ed8"/><rect x="316.2" y="154.5" width="5.1" height="3.5" fill="#1d4ed8" opacity="0.4"/><line x1="327.2" y1="55.5" x2="327.2" y2="63.5" stroke="#1d4ed8" stroke-width="1"/><rect x="324.7" y="56.9" width="5.1" height="6.1" fill="#1d4ed8"/><rect x="324.7" y="154.9" width="5.1" height="3.1" fill="#1d4ed8" opacity="0.4"/><line x1="335.8" y1="53.6" x2="335.8" y2="64.5" stroke="#1d4ed8" stroke-width="1"/><rect x="333.2" y="60.1" width="5.1" height="2.3" fill="#1d4ed8"/><rect x="333.2" y="155.5" width="5.1" height="2.5" fill="#1d4ed8" opacity="0.4"/><line x1="0" y1="62.4" x2="340" y2="62.4" stroke="#dc2626" stroke-width="0.6" stroke-dasharray="3,3" opacity="0.8"/><text x="336" y="59.4" text-anchor="end" font-size="10" fill="#dc2626" font-weight="700">170,100 (+0.4%)</text></svg>
+<div style="margin-top:12px"><div style="font-size:11px;font-weight:700;color:#2563eb;margin:10px 0 4px">연간 실적</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="background:#f1f5f9"><th style="text-align:left;padding:5px 6px">항목(억)</th><th>2024.12</th><th>2025.12</th></tr></thead><tbody><tr><td style='font-weight:600;color:#475569'>매출액</td><td>22,556</td><td style="color:#dc2626;font-weight:700">26,499</td></tr><tr><td style='font-weight:600;color:#475569'>영업이익</td><td>1,840</td><td style="color:#1d4ed8;font-weight:700">493</td></tr><tr><td style='font-weight:600;color:#475569'>순이익</td><td>-34</td><td style="color:#1d4ed8;font-weight:700">-2,544</td></tr><tr><td style='font-weight:600;color:#475569'>이익률</td><td>8.2%</td><td style="color:#1d4ed8;font-weight:700">1.9%</td></tr></tbody></table></div><div style="font-size:10px;color:#94a3b8;margin-top:3px;line-height:1.5">연간 = 사업보고서 12개월</div><div style="font-size:11px;font-weight:700;color:#2563eb;margin:10px 0 4px">분기 실적 (3개월)</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="background:#f1f5f9"><th style="text-align:left;padding:5px 6px">항목(억)</th><th>2025.06</th><th>2025.09</th><th>2025.12</th><th>2026.03</th><th>2026.06</th><th>2026.09</th></tr></thead><tbody><tr><td style='font-weight:600;color:#475569'>매출액</td><td>7,056</td><td style="color:#dc2626;font-weight:700">7,272</td><td style="color:#1d4ed8;font-weight:700">7,164</td><td style="color:#1d4ed8;font-weight:700">6,983</td><td style="color:#dc2626;font-weight:700">14,500</td><td style="color:#dc2626;font-weight:700">15,257</td></tr><tr><td style='font-weight:600;color:#475569'>영업이익</td><td>659</td><td style="color:#1d4ed8;font-weight:700">-422</td><td style="color:#dc2626;font-weight:700">40</td><td style="color:#1d4ed8;font-weight:700">-1,966</td><td style="color:#dc2626;font-weight:700">1,709</td><td style="color:#dc2626;font-weight:700">1,885</td></tr><tr><td style='font-weight:600;color:#475569'>순이익</td><td>155</td><td style="color:#1d4ed8;font-weight:700">-520</td><td style="color:#1d4ed8;font-weight:700">-2,722</td><td style="color:#dc2626;font-weight:700">-1,567</td><td style="color:#dc2626;font-weight:700">1,098</td><td style="color:#1d4ed8;font-weight:700">113</td></tr><tr><td style='font-weight:600;color:#475569'>이익률</td><td>9.3%</td><td style="color:#1d4ed8;font-weight:700">-5.8%</td><td style="color:#dc2626;font-weight:700">0.6%</td><td style="color:#1d4ed8;font-weight:700">-28.1%</td><td style="color:#dc2626;font-weight:700">11.8%</td><td style="color:#dc2626;font-weight:700">12.4%</td></tr></tbody></table></div><div style="font-size:10px;color:#94a3b8;margin-top:3px;line-height:1.5">분기 값은 모두 3개월 단독 · 원본 2025.06 DART · 2025.09 DART · 2025.12 DART 역산 · 2026.03 DART · 2026.06 DART · 2026.09 DART</div></div>
+<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;margin-top:10px"><div style="font-size:12px;font-weight:800;color:#ea580c;margin-bottom:7px">📊 실적 투자 해석</div><div style="font-size:12.5px;padding:4px 0;line-height:1.6">• 매출액 (3분기 전년 동기) <b style="background:#fef9c3;padding:0 2px;border-radius:3px">15,257억</b> — <span style="color:#dc2626;font-weight:700">+109.8% 증가</span></div><div style="font-size:12.5px;padding:4px 0;line-height:1.6">• 영업이익률 <b style="background:#fef9c3;padding:0 2px;border-radius:3px">12%</b> (2026년 3분기(3개월, DART))</div><div style="font-size:12.5px;padding:4px 0;line-height:1.6">• 순이익 <b style="background:#fef9c3;padding:0 2px;border-radius:3px">113억</b> (<span style="color:#1d4ed8">-90% QoQ</span>)</div><div style="font-size:12.5px;padding:4px 0;line-height:1.6">• 영업이익 (3분기 전년 동기) -422.0억원 → 1,885.0억원 · 흑자 전환</div><div style="font-size:12.5px;color:#475569;margin-top:6px;padding-top:6px;border-top:1px solid #fef08a">2026년 3분기 매출액(14,500억→15,257억, +5.2%)과 영업이익(1,709억→1,885억, +10.3%)은 모두 전 분기보다 늘었습니다. 반면 당기순이익은 1,098억에서 113억으로 크게 줄었으며, 그 이유는 자료에 나와 있지 않습니다.</div></div>
+
+
+<div class="note info" style="margin-top:10px">
+  <div class="nt-t">📉 QoQ 분기별 흐름 (전전전기~당기)</div>
+  <div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:12.5px'><thead><tr style='background:#f1f5f9'><th style='padding:5px 6px;text-align:left'>항목(억, 3개월)</th><th style='padding:5px 6px;text-align:right;font-size:11px'>2025.12</th><th style='padding:5px 6px;text-align:right;font-size:11px'>2026.03</th><th style='padding:5px 6px;text-align:right;font-size:11px'>2026.06</th><th style='padding:5px 6px;text-align:right;font-size:11px'>2026.09</th><th style='padding:5px 6px;text-align:center'>QoQ</th></tr></thead><tbody><tr><td style='font-weight:700;font-size:12px'>매출</td><td style='text-align:right;font-size:11.5px'>7,164</td><td style='text-align:right;font-size:11.5px'>6,983</td><td style='text-align:right;font-size:11.5px'>14,500</td><td style='text-align:right;font-size:12px;font-weight:700'>15,257</td><td style='text-align:center;padding:4px 6px'><span style="color:#dc2626;font-size:11px">▲5%</span></td></tr><tr><td style='font-weight:700;font-size:12px'>영업이익</td><td style='text-align:right;font-size:11.5px'>40</td><td style='text-align:right;font-size:11.5px'>-1,966</td><td style='text-align:right;font-size:11.5px'>1,709</td><td style='text-align:right;font-size:12px;font-weight:700'>1,885</td><td style='text-align:center;padding:4px 6px'><span style="color:#dc2626;font-size:11px">▲10%</span></td></tr><tr><td style='font-weight:700;font-size:12px'>순이익</td><td style='text-align:right;font-size:11.5px'>-2,722</td><td style='text-align:right;font-size:11.5px'>-1,567</td><td style='text-align:right;font-size:11.5px'>1,098</td><td style='text-align:right;font-size:12px;font-weight:700'>113</td><td style='text-align:center;padding:4px 6px'><span style="color:#1d4ed8;font-size:11px">▼90%</span></td></tr></tbody></table></div><div style="font-size:11.5px;color:#334155;margin-top:6px">영업현금흐름(2026 3분기 누적) <b>500억</b> · 같은 기간 매출 대비 1.4% · 전년 같은 기간 515억 (-3%)</div><div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 12px;margin-top:8px;font-size:12.5px;line-height:1.7">• 영업이익 QoQ(Q3 vs Q2 2026) <b style='color:#dc2626'>+10%</b> 점진적 개선<br>• 2분기 연속 영업이익 증가 — 상승 모멘텀 지속 확인</div>
+</div>
+<div class="pfoot">
+  <span>하이브(352820) 펀더멘털 리포트</span>
+  <span>Page 3 / 7</span>
+</div>
+</section>
+<section class="page" id="pg4">
+<div class="phead"><div>
+  <div class="eyebrow">FUNDAMENTAL REPORT · PAGE 4/7</div>
+  <h2>뉴스 · 이벤트</h2>
+</div><span class="badge" style="background:#2563eb22;border-color:#2563eb;color:#2563eb">최신</span></div>
+
+<div class="note info"><div class="nt-t">📰 최신 뉴스 (22건)</div></div>
+<div class="bul"><i></i><div><div style="font-size:10.5px;color:#94a3b8">2026-12-21 · 스포츠월드</div><div style="font-size:13px"><a href="https://n.news.naver.com/mnews/article/396/0000764274" style="color:#1e293b;text-decoration:none">‘붉은사막’, 2026 외신 보도 K-게임 1위…글로벌 존재감 입증</a></div><div style="font-size:12px;color:#6b7684">기사 본문 확인</div></div></div><div class="bul"><i></i><div><div style="font-size:10.5px;color:#94a3b8">2026-12-21 · 지디넷코리아</div><div style="font-size:13px"><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNaFZqU2xGQm9GTzRubmpVM1RuZTFtZHNPVDRJN0Fab1U0RW1DaEZkS1RNSUVxVnJMOTEtT1hmMjNzWmRlcWw4N2tuTW9veHVncWdwWk5B?oc=5" style="color:#1e293b;text-decoration:none">콘서트장 밖에서도 빛나네…하이브 '응원봉 팝업' 가보니 - 지디넷코리아</a></div><div style="font-size:12px;color:#6b7684">제목·요약만 확인</div></div></div><div class="bul"><i></i><div><div style="font-size:10.5px;color:#94a3b8">2026-12-21 · 데일리25</div><div style="font-size:13px"><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE9xelNwMEpaQUtvTElsUzNJWWtnNFVKeGxEQ2szOVVfejd1QVpiY0ZZOE1CTmZFekZLMUZJaXViVVBXby1LbklaXzZ5T2lXcGt3bTFQVmpxbnZMVGpoaENJcDQxT0RSN2ZMdWhwblNR?oc=5" style="color:#1e293b;text-decoration:none">SM 떠난 74세 이수만, 두 달 만에 일냈다…하이브 시대에 던진 새로운 도전장 - 데일리25</a></div><div style="font-size:12px;color:#6b7684">제목·요약만 확인</div></div></div><div class="bul"><i></i><div><div style="font-size:10.5px;color:#94a3b8">2026-12-21 · 아시아뉴스통신</div><div style="font-size:13px"><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5ibG55RVoxMXNMdGJpUjRPVndDdUVObmVVUS1lTVlpdEsxaExpVmZPcktES1NkWFdEWmZZX25QS1psUHAtUkJCTzRzLUVyZWRKMmN3Y1dJWGVwS0M3c1FHNUp4LXlFbmZQY19jeW90RFl3WHRp?oc=5" style="color:#1e293b;text-decoration:none">하이브 주가 300원 상승 후 장마감 - 아시아뉴스통신</a></div><div style="font-size:12px;color:#6b7684">제목·요약만 확인</div></div></div><div class="bul"><i></i><div><div style="font-size:10.5px;color:#94a3b8">2026-12-21 · 티브이데일리</div><div style="font-size:13px"><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5EWTBMTkFsMjRFRmliV0hING56SFR5TVItcmZEaDRxdWJTOURuZWFGbUJfajhTOUIzcDF3eUpFTXhUWm5GT3JLRDZqaUl2RHFhVlNkWkV1emoxSnlFZUJqLU1CUWthX2pLaE8w?oc=5" style="color:#1e293b;text-decoration:none">하이브 vs 민희진, 세 번째 겨울도 법정에서…4년 차 접어드는 전쟁 [TD법정결산 2026] - 티브이데일리</a></div><div style="font-size:12px;color:#6b7684">제목·요약만 확인</div></div></div><div class="bul"><i></i><div><div style="font-size:10.5px;color:#94a3b8">2026-12-21 · 부산일보</div><div style="font-size:13px"><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTFA2ZzJNdHlsdC12SE5TeEFHUEVFbE9XZGV3X01lb29mLXdqWXNQWjJ3OFBqVEFseUlqYjVwTmhIY2hkZGY4VWNtQ3lyWUtMSWNEWE5jcmh3LXVyNGFWWlBWTk9EdTlwVk1kakpIcEc1ejFFMTdp?oc=5" style="color:#1e293b;text-decoration:none">K팝 음반 판매량 1억↑…3년 만에 1억 장 돌파 - 부산일보</a></div><div style="font-size:12px;color:#6b7684">제목·요약만 확인</div></div></div><div class="bul"><i></i><div><div style="font-size:10.5px;color:#94a3b8">2026-12-21 · 톱스타뉴스</div><div style="font-size:13px"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE5lQS1DcklZQVppU2t2bURXbC1NaDhkMUVPc1JwV2NMU1l0aE1HN1l3OUdEVk9Xb056NlU2QXFSWFBRUE5uMTBBbGxkZnBpNkZwVWRMR2h4WmdZRTdxT1YteGdIR0pzSFRpX05nTGFzUWV3QQ?oc=5" style="color:#1e293b;text-decoration:none">“하이브 어서 빨리”…‘물어보살’ BTS 뷔X부승관 픽 받은 15세 소녀 등장 - 톱스타뉴스</a></div><div style="font-size:12px;color:#6b7684">제목·요약만 확인</div></div></div><div class="bul"><i></i><div><div style="font-size:10.5px;color:#94a3b8">2026-12-21 · 알파경제</div><div style="font-size:13px"><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE9tRmlVZjh1OWFUWW9jdWdXemVMRmRyLXlUeWlScVo5TVRJVWFXWkZOZ3VKR1VQU2JnUmNnblVoZXRwMGh4c21UVkJwWEZjS05FUHNlYzh2UDhQMXJjNWstT1VjQm9wdTBEZ1ZBZ2NR?oc=5" style="color:#1e293b;text-decoration:none">日 엔터기업 요아니, 100억엔 조달…‘일본판 하이브’ 목표로 한국 M&amp;A 확대 - 알파경제</a></div><div style="font-size:12px;color:#6b7684">제목·요약만 확인</div></div></div>
+<div class="note warn" style="margin-top:12px"><div class="nt-t">⚡ 주요 이벤트성 공시 — 투자 영향 설명</div></div>
+<div style="font-size:13px"><div style="background:#fff;border:1.5px solid #64748b44;border-left:3px solid #64748b;border-radius:10px;padding:12px 14px;margin-bottom:10px"><div style="font-size:11px;font-weight:800;color:#64748b;margin-bottom:4px">📌 기타 주요 이벤트 · 2026.11.19</div><div style="font-size:13px;font-weight:700;color:#1e293b;margin-bottom:6px">임원ㆍ주요주주특정증권등소유상황보고서</div><div style="font-size:12px;color:#475569;line-height:1.5">💡 기업 지배구조·자본구조 변화. 세부 내용 확인 권장.</div></div><div style="background:#fff;border:1.5px solid #64748b44;border-left:3px solid #64748b;border-radius:10px;padding:12px 14px;margin-bottom:10px"><div style="font-size:11px;font-weight:800;color:#64748b;margin-bottom:4px">📌 기타 주요 이벤트 · 2026.09.04</div><div style="font-size:13px;font-weight:700;color:#1e293b;margin-bottom:6px">임원ㆍ주요주주특정증권등소유상황보고서</div><div style="font-size:12px;color:#475569;line-height:1.5">💡 기업 지배구조·자본구조 변화. 세부 내용 확인 권장.</div></div><div style="background:#fff;border:1.5px solid #64748b44;border-left:3px solid #64748b;border-radius:10px;padding:12px 14px;margin-bottom:10px"><div style="font-size:11px;font-weight:800;color:#64748b;margin-bottom:4px">📌 기타 주요 이벤트 · 2026.05.21</div><div style="font-size:13px;font-weight:700;color:#1e293b;margin-bottom:6px">임원ㆍ주요주주특정증권등소유상황보고서</div><div style="font-size:12px;color:#475569;line-height:1.5">💡 기업 지배구조·자본구조 변화. 세부 내용 확인 권장.</div></div></div>
+<div class="pfoot">
+  <span>하이브(352820) 펀더멘털 리포트</span>
+  <span>Page 4 / 7</span>
+</div>
+</section>
+<section class="page" id="pg5">
+<div class="phead"><div>
+  <div class="eyebrow">FUNDAMENTAL REPORT · PAGE 5/7</div>
+  <h2>애널리스트 리포트</h2>
+</div><span class="badge" style="background:#2563eb22;border-color:#2563eb;color:#2563eb">증권사</span></div>
+
+<div class="note info"><div class="nt-t">📊 애널리스트 리포트 (12건)</div></div>
+<div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #86efac;border-left:4px solid #16a34a;border-radius:8px;padding:10px 14px;margin-bottom:10px"><div style="font-size:10px;color:#166534;font-weight:700;margin-bottom:3px">📊 애널리스트 컨센서스 (12/18 기준 · 네이버)</div><div style="font-size:15px;font-weight:800;color:#15803d">목표주가 265,250원</div><div style="font-size:11px;color:#166534;margin-top:2px"> · 컨센서스 의견: <b>매수 (4.00/5)</b></div></div>
+<div style="font-size:13px"><div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:12px 14px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#7c3aed;margin-bottom:8px">🎯 목표가 컨센서스 추이 — 리포트 27건 · 11개 증권사 누적</div><div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px"><div><div style="font-size:10px;color:#64748b">목표가 변화</div><div style="font-size:17px;font-weight:900;color:#1e293b">265,250 → 265,250 → 265,250 → 265,250 → 265,250원</div></div><div><div style="font-size:10px;color:#64748b">현재가 대비 괴리율</div><div style="font-size:20px;font-weight:900;color:#dc2626">+55.9%</div></div></div><div style="font-size:11px;color:#475569"><span style="color:#1d4ed8;font-weight:800">-59,750원</span> 57회 기록 동안 목표가 -59,750원(-18.4%) — 하향 흐름입니다.</div><div style="margin-top:9px;padding-top:9px;border-top:1px dashed #ddd6fe"><div style="font-size:11px;font-weight:800;color:#7c3aed;margin-bottom:5px">🎯 목표가 적중률 — 60거래일 기준 <span style="color:#1e293b">0/13건 (0%)</span> · 판정 대기 14건</div><table style="width:100%;font-size:10.5px;border-collapse:collapse"></table><div style="font-size:10px;color:#475569;margin-top:5px">평균 제시 +84.6% vs 실제 -6.2% — 제시가 실제보다 <b style="color:#dc2626">+90.8%p</b> 낙관적. 목표가는 선행 지표가 아니라 주가를 따라가는 경향이 있으니 절대 수준보다 <b>상향·하향 방향</b>을 보세요.</div></div></div><div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#2563eb;margin-bottom:6px">📑 최근 리포트 12건 · 증권사 9곳</div><div style="font-size:11px;color:#64748b">리포트 목표가 범위 (평균은 컨센서스 칸 참고)</div><div style="font-size:13px;font-weight:700;color:#475569">250,000~290,000원</div><div style="margin-top:8px"><div style="font-size:10px;color:#64748b;margin-bottom:3px">투자의견 분포 (리포트 12건)</div><div style="display:flex;height:10px;border-radius:5px;overflow:hidden"><div style="width:100%;background:#059669"></div><div style="width:0%;background:#f59e0b"></div><div style="width:0%;background:#dc2626"></div></div><div style="display:flex;gap:8px;font-size:10px;margin-top:2px"><span style="color:#059669">■ 매수 100%</span><span style="color:#f59e0b">■ 중립 0%</span><span style="color:#dc2626">■ 매도 0%</span></div></div></div><div style="font-size:12px;font-weight:800;color:#64748b;margin:10px 0 5px">🔗 리포트 원문</div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-12-01 · 메리츠증권 · <b style="color:#dc2626">280000원</b></div><a href="https://m.stock.naver.com/investment/research/company/98587" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">커지는 체급, 높아지는 이익 체력</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-11-04 · 키움증권 · <b style="color:#dc2626">280000원</b></div><a href="https://m.stock.naver.com/investment/research/company/97620" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">BTS는 끝나지 않았고, 캣츠아이는 시작됐다</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-11-04 · 한화투자증권 · <b style="color:#dc2626">250000원</b></div><a href="https://m.stock.naver.com/investment/research/company/97603" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">새삼스럽게 27년 신구 조화 확신</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-11-04 · 교보증권 · <b style="color:#dc2626">275000원</b></div><a href="https://m.stock.naver.com/investment/research/company/97599" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">3Q26 Review: 실적은 체포 완료, 남은 건 밸류에이션</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-11-04 · 하나증권 · <b style="color:#dc2626">270000원</b></div><a href="https://m.stock.naver.com/investment/research/company/97592" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">또 한번 사상 최대 실적에도 공모가에 근접한 저평가</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-11-04 · 유안타증권 · <b style="color:#dc2626">265000원</b></div><a href="https://m.stock.naver.com/investment/research/company/97586" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">3Q26 Review: 영업이익 컨센서스 +15% 상회</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-11-04 · SK증권 · <b style="color:#dc2626">290000원</b></div><a href="https://m.stock.naver.com/investment/research/company/97584" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">실적도 불타오르네</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-11-04 · 유진투자증권 · <b style="color:#dc2626">290000원</b></div><a href="https://m.stock.naver.com/investment/research/company/97575" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">좋았고, 좋을 예정</a></div></div>
+<div class="pfoot">
+  <span>하이브(352820) 펀더멘털 리포트</span>
+  <span>Page 5 / 7</span>
+</div>
+</section>
+<section class="page" id="pg6">
+<div class="phead"><div>
+  <div class="eyebrow">FUNDAMENTAL REPORT · PAGE 6/7</div>
+  <h2>Telegram 인사이트</h2>
+</div><span class="badge" style="background:#2563eb22;border-color:#2563eb;color:#2563eb">채널 메시지</span></div>
+
+<div class="note info"><div class="nt-t">Telegram (0건) · PDF 0건</div></div>
+<div style="font-size:13px"><div class="note plain"><div class="nt-t">Telegram 데이터 없음</div></div></div>
+<div class="pfoot">
+  <span>하이브(352820) 펀더멘털 리포트</span>
+  <span>Page 6 / 7</span>
+</div>
+</section>
+<section class="page" id="pg7">
+<div class="phead"><div>
+  <div class="eyebrow">FUNDAMENTAL REPORT · PAGE 7/7</div>
+  <h2>투자 포인트 & 최종 전략</h2>
+</div><span class="badge" style="background:#2563eb22;border-color:#2563eb;color:#2563eb">LLM 사실 요약</span></div>
+
+<div class="note ok"><div class="nt-t">💡 투자 포인트</div></div>
+<div class="bul"><i style="background:#059669"></i><div style="font-size:13px">2026년 1분기에는 영업이익 -1,966억, 당기순이익 -1,567억으로 적자였습니다. 2분기(영업이익 1,709억)와 3분기(영업이익 1,885억)에는 연속으로 흑자를 냈습니다.</div></div><div class="bul"><i style="background:#059669"></i><div style="font-size:13px">3분기 매출액은 15,257억으로 2분기 14,500억보다 5.2% 늘었습니다. 같은 기간 영업이익은 10.3% 늘어 매출보다 더 빠르게 증가했습니다.</div></div><div class="bul"><i style="background:#059669"></i><div style="font-size:13px">증권사 리포트 제목들은 실적에 긍정적인 시각을 보입니다. 예를 들어 '커지는 체급, 높아지는 이익 체력'(메리츠), '또 한번 사상 최대 실적'(하나증권) 등이 있습니다. 다만 이는 리포트 제목만 본 것이며, 본문 내용은 자료에 없습니다.</div></div>
+<div class='note warn'><div class='nt-t'>⚠️ 리스크 요인</div></div><div class="bul warn"><i></i><div style="font-size:13px">3분기 영업이익은 1,885억인데 당기순이익은 113억에 그쳐 차이가 큽니다. 2분기 순이익 1,098억보다도 크게 줄었습니다. 그 원인은 주어진 자료만으로는 알 수 없습니다.</div></div><div class="bul warn"><i></i><div style="font-size:13px">3분기 누적 영업현금흐름은 500억입니다. 2·3분기 영업이익 규모에 비해 작아 보이므로, 이익이 실제 현금으로 얼마나 들어오는지 확인이 필요합니다.</div></div><div class="bul warn"><i></i><div style="font-size:13px">뉴스 제목에 따르면 하이브와 민희진 사이의 법정 다툼이 4년 차로 이어지고 있습니다. 소송의 구체적 쟁점과 결과는 제목만으로는 알 수 없습니다.</div></div>
+<div class="note info"><div class="nt-t">🏰 해자 · 경쟁 우위</div><p style="font-size:12.5px">문체부의 '2026 K-컬처 외신 보도 분석'을 다룬 기사에 따르면, 2026년 해외 언론에서 가장 많이 언급된 한국 기업·브랜드 순위에서 하이브가 1위, 위버스가 2위였습니다. 또 증권사 리포트 제목에는 BTS와 캣츠아이가 함께 언급됩니다. 기존 아티스트와 신규 아티스트를 함께 보유하고 있다는 점이 강조된 것으로 보이나, 구체적 근거는 리포트 본문을 확인해야 합니다.</p></div>
+<div class="card rows" style="margin-bottom:11px"><div class="rw"><span class="k">추천 포트폴리오 비중</span><span class="v" style="color:#7c3aed;font-size:20px">49%</span></div></div>
+<div class="note yel" style="margin-bottom:8px"><div class="nt-t">🔔 다음 분기 체크포인트</div></div><div class="bul"><i style="background:#ea580c"></i><div style="font-size:12.5px">3분기 분기보고서에서 영업이익과 순이익 차이가 크게 난 이유를 확인하기</div></div><div class="bul"><i style="background:#ea580c"></i><div style="font-size:12.5px">자기주식처분결정 공시의 목적, 처분 규모, 처분 상대방 확인하기</div></div><div class="bul"><i style="background:#ea580c"></i><div style="font-size:12.5px">주식등의대량보유상황보고서와 임원·주요주주 소유상황보고서에서 누가 지분을 어떻게 바꿨는지 확인하기</div></div><div class="bul"><i style="background:#ea580c"></i><div style="font-size:12.5px">의결권대리행사권유참고서류에 담긴 주주총회 안건 확인하기</div></div><div class="bul"><i style="background:#ea580c"></i><div style="font-size:12.5px">민희진 관련 소송의 진행 상황과 판결 내용 확인하기</div></div><div class="bul"><i style="background:#ea580c"></i><div style="font-size:12.5px">4분기 실적과 연간 영업현금흐름이 이익 흐름과 맞게 나오는지 확인하기</div></div>
+<div class="note info" style="margin-top:4px"><div class="nt-t">📋 단기·중기·장기 투자 전략</div></div>
+<div style="background:#2563eb11;border:1.5px solid #2563eb33;border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center"><div style="font-size:14px;font-weight:900;color:#2563eb">펀더멘털 종합 판정 (대응 근거 미측정)</div><div style="font-size:16px;font-weight:900">🟢 재무 조건 충족도 높음</div></div><div style="background:#0596690a;border:1.5px solid #05966933;border-radius:10px;padding:11px 13px;margin-bottom:8px"><div style="font-size:11px;color:#059669;font-weight:800;margin-bottom:4px">단기 (1~4주)</div><div style="font-size:13px;font-weight:700;color:#1e293b">재무 점수는 단기 가격 방향을 말하지 않음</div><div style="font-size:11.5px;color:#64748b;margin-top:4px">실적 시즌 전후 수치 확인</div></div><div style="background:#0596690a;border:1.5px solid #05966933;border-radius:10px;padding:11px 13px;margin-bottom:8px"><div style="font-size:11px;color:#059669;font-weight:800;margin-bottom:4px">중기 (1~3개월)</div><div style="font-size:13px;font-weight:700;color:#1e293b">목표주가 대비 현재 위치가 확인 지점</div><div style="font-size:11.5px;color:#64748b;margin-top:4px">애널리스트 컨센서스 목표주가 265,250원 (12/18 기준 네이버)</div></div><div style="background:#0596690a;border:1.5px solid #05966933;border-radius:10px;padding:11px 13px;margin-bottom:8px"><div style="font-size:11px;color:#059669;font-weight:800;margin-bottom:4px">장기 (6개월~)</div><div style="font-size:13px;font-weight:700;color:#1e293b">펀더멘털 개선 사이클 국면</div><div style="font-size:11.5px;color:#64748b;margin-top:4px">분기 실적 + 애널 컨센서스 방향성 추적</div></div><div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.7"><div style="font-size:12px;font-weight:800;color:#ea580c;margin-bottom:5px">📝 종합 분석</div><span style="font-weight:900;color:#059669">매수</span> — 하이브 최근 실적 (2026년 3분기(3개월, DART)) 기준 매출 15,257억원, 영업이익 1,885억원 (이익률 12.4%). 강점: 매출 (3분기 전년 동기) +109.8% 성장 (15,257억원). 컨센서스 목표주가 265,250원(네이버) → 현 주가 대비 매력도 확인 권장. 종합 펀더멘털 점수 71점 기준 [매수] 판단.</div>
+<div class="pfoot">
+  <span>하이브(352820) 펀더멘털 리포트</span>
+  <span>Page 7 / 7</span>
+</div>
+</section>
+<section class="page" id="pg8">
+<div class="phead"><div>
+  <div class="eyebrow">FUNDAMENTAL REPORT · PAGE 8/7</div>
+  <h2>근거 점검</h2>
+</div><span class="badge" style="background:#2563eb22;border-color:#2563eb;color:#2563eb">데이터 교차검증</span></div>
+
+<div class="card" style="border:1.5px solid #cbd5e1">
+  <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:9px"><div style="font-size:13px;font-weight:800;color:#0f172a">📐 근거 점검</div><div style="font-size:10px;color:#94a3b8">데이터 교차검증 · 2026-12-21</div></div>
+  <div style="font-size:10.5px;color:#64748b;margin-bottom:9px;line-height:1.6">
+    앞의 판정들에 의견을 더하지 않습니다. <b>서로 엇갈리는 지점</b>과
+    <b>확인되지 않은 것</b>을 드러내 앞 페이지를 읽는 기준을 줍니다.
+  </div>
+  
+  <div style="font-size:10.5px;color:#64748b;line-height:1.65;background:#f8fafc;border-radius:8px;padding:8px 10px;margin-bottom:9px">동사는 2005년 더빅히트엔터테인먼트로 설립되어 2020년 기업공개를 실시하였으며, 2021년 주식회사 하이브로 상호를 변경함. 현재 한국, 일본, 미국 등에 걸쳐 18개의 독립적인 레이블을 운영하며 88개의 종속회사를 보유하고 있음. 음악, 플랫폼, 테크기반 미래성장 세 가지 주요 영역으로 사업을 운영하며, 매출을 음반·음원, 공연, 광고·출연료, MD 및 라이선싱, 콘텐츠, 팬클럽 등으로 구분하여 관리하고 있음.</div>
+
+  <div style="font-size:11.5px;font-weight:800;color:#b45309;margin-bottom:5px">
+    ⚠ 충돌 2건</div>
+  <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 11px;margin-bottom:7px"><div style="font-size:12px;font-weight:800;color:#b45309;margin-bottom:3px">펀더멘털 71점 <span style="opacity:.5">↔</span> 차트(일봉) 44점</div><div style="font-size:11px;color:#475569;line-height:1.55">27점 차 — 펀더멘털은 좋은데 차트가 따라오지 않습니다</div></div><div style="background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 11px;margin-bottom:7px"><div style="font-size:12px;font-weight:800;color:#b45309;margin-bottom:3px">컨센 목표가 +55.9% <span style="opacity:.5">↔</span> 적중률 0% (0/13)</div><div style="font-size:11px;color:#475569;line-height:1.55">평균 제시 +84.6% vs 실제 -6.2% — 괴리를 근거로 쓰기 어렵습니다</div></div>
+
+  <div style="font-size:11.5px;font-weight:800;color:#047857;margin:11px 0 3px">
+    ✓ 검증된 것 <span style="font-weight:500;color:#94a3b8">— 숫자 · 출처 · 시점</span></div>
+  <div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">2026년 3분기 매출 1조 5,257억원, 영업이익 1,88</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">5.2%</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">DART 2026-11-19</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">PBR(최근 분기)</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">2.25배</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">네이버 2026-12-21</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">배당수익률</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">0.29%</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">네이버 2026-12-21</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">피어 중앙값 PER(최근 4분기, 4종목)</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">17.9배</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">실측 2026-12-21</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">목표가 적중률</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">0/13 (0%)</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">60거래일 백테스트</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">외국인 보유 비중</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">17.82%</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">네이버 2026-12-21</span></div>
+
+  <div style="font-size:11.5px;font-weight:800;color:#64748b;margin:11px 0 3px">
+    ✗ 확인 못 한 것</div>
+  <div style="padding:5px 0;border-bottom:1px dashed #e2e8f0"><div style="font-size:11.5px;font-weight:700;color:#475569">✗ (주)하이브 (정정)유상증자결정(종속회사의 주요 (2026-11-25)</div><div style="font-size:10.5px;color:#94a3b8;margin-top:1px">제목만 있고 본문이 없습니다 — 지분 변동 성격을 알 수 없습니다</div></div><div style="padding:5px 0;border-bottom:1px dashed #e2e8f0"><div style="font-size:11.5px;font-weight:700;color:#475569">✗ PER 밴드 (과거 대비 위치)</div><div style="font-size:10.5px;color:#94a3b8;margin-top:1px">밸류에이션 이력이 아직 쌓이지 않아 싼지 비싼지 말할 수 없습니다</div></div>
+
+  <div style="font-size:11.5px;font-weight:800;color:#1d4ed8;margin:11px 0 3px">
+    ▸ 감지 조건 <span style="font-weight:500;color:#94a3b8">— 전환 1/4 충족</span></div>
+  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:8px 10px">
+    <div style="font-size:10px;font-weight:800;color:#047857;margin-bottom:2px">전환</div>
+    <div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">20일선 회복</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">종가 &gt; 179,240</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#047857;font-size:11px">●</span><span style="flex:1;font-size:11px;color:#334155">60일선 회복</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">종가 &gt; 168,260</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">커버리지 재개</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">analyst_history 신규 ≥ 1</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">수급 반전</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">외국인 5일 누적 순매수 &gt; 0</span></div>
+    <div style="font-size:10px;font-weight:800;color:#b91c1c;margin:7px 0 2px">악화</div>
+    <div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">52주 저점 근접</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">종가 &lt; 146,055 (52주 저점 136,500원의 107%)</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">수익성 훼손</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">분기 영업이익률이 전년 같은 분기보다 하락</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">목표가 하향</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">목표가 전기 대비 하락</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">외국인 이탈</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">외국인 보유 비중 20일 −3%p</span></div>
+  </div>
+  <div style="font-size:9.5px;color:#94a3b8;margin-top:7px;line-height:1.6">
+    조건은 alarmstock 이 회차마다 평가합니다. 이 페이지는 데이터 종합이며
+    투자 조언이 아닙니다 — 판단과 책임은 본인에게 있습니다.
+  </div>
+</div>
+<div class="pfoot">
+  <span>하이브(352820) 펀더멘털 리포트</span>
+  <span>Page 8 / 7</span>
+</div>
+</section>
+</div>
+
+<script>
+(() => {
+  const panel = document.getElementById('sa-reader');
+  if (!panel || panel.dataset.bound) return;
+  panel.dataset.bound = '1';
+  const input = panel.querySelector('input'), list = panel.querySelector('div');
+  function render() {
+    const query = input.value.trim().toLocaleLowerCase();
+    const selector = query ? 'h1,h2,h3,h4,p,li,td,summary,.phead,.ptitle,.sec-title' :
+      'h1,h2,h3,h4,summary,.phead,.ptitle,.sec-title';
+    const targets = [...document.querySelectorAll(selector)].filter(el =>
+      !panel.contains(el) && !el.closest('[hidden],script,style,template') &&
+      el.textContent.trim() && el.textContent.toLocaleLowerCase().includes(query));
+    list.replaceChildren();
+    panel.querySelector('output').textContent = targets.length+'곳'+(targets.length>100?' · 앞 100곳 표시':'');
+    for (const el of targets.slice(0,100)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = el.textContent.trim().replace(/\s+/g,' ').slice(0,110);
+      button.onclick = () => {
+        for (let p=el.parentElement; p; p=p.parentElement) if (p.tagName==='DETAILS') p.open=true;
+        if (!el.getClientRects().length) {
+          panel.querySelector('output').textContent='다른 보기의 항목입니다. 보기 전환 후 다시 선택하세요.';
+          return;
+        }
+        panel.open = false;
+        el.tabIndex = -1;
+        el.focus({preventScroll:true});
+        el.scrollIntoView({block:'center'});
+      };
+      list.append(button);
+    }
+  }
+  panel.ontoggle = () => { if (panel.open) render(); };
+  input.oninput = render;
+})();
+</script>
+
+<style>
+#review-route{box-sizing:border-box;max-width:960px;margin:8px auto;padding:10px 14px;background:#eef5fc;
+ color:#173452;font:14px/1.55 system-ui;overflow-wrap:anywhere;border-radius:12px}
+#review-route button,#review-back{font:inherit;min-width:44px;min-height:44px;text-align:left;
+ background:white;color:#17457a;border:1px solid #bdcfe0;padding:8px 12px;border-radius:10px}
+#review-route button{display:block;width:100%;margin:6px 0}
+#review-back{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));right:14px;z-index:99999;background:#163d68;color:white}
+#review-route summary{display:flex;align-items:center;cursor:pointer;color:#144c81;font-weight:600}
+#review-route summary:before{content:'＋';margin-right:6px}
+#review-route details[open]>summary:before{content:'−'}
+#review-route p{margin:5px 0;font-size:14px;color:#495e73}
+#review-route>button,#review-route details button{line-height:1.55;padding:10px 12px;background:white;border:1px solid #c8daec;border-left:4px solid #23629e;color:#1a395a;border-radius:10px;white-space:normal;overflow-wrap:anywhere}
+#review-route>button{font-size:16px;font-weight:700}
+#review-route details button[data-role="risk"]{border-left-color:#aa5119}
+#review-route details button[data-role="check"]{border-left-color:#734c9a}
+#review-route :focus-visible{outline:3px solid #1559ab;outline-offset:2px}
+#review-route .source-hint{display:block;color:#425c75;font:13px/1.6 system-ui}
+@media(min-width:960px){#review-route .reader-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#review-route details button{margin:0}}
+body:has(#sa-reader) :is(button,summary,a[href]){box-sizing:border-box;min-height:44px;min-width:44px}
+body:has(#sa-reader) a.reader-inline{display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){body :is(button,a[href].btn,.print-btn){min-width:44px!important;min-height:44px!important}}
+@media print{#review-route,#review-back{display:none}}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('sa-reader');
+  if(!panel||document.getElementById('review-route'))return;
+  for(const link of document.querySelectorAll('a[href]')){
+    if(['inline','inline-block'].includes(getComputedStyle(link).display))link.classList.add('reader-inline');
+  }
+  const route=document.createElement('section'), back=document.createElement('button');
+  route.id='review-route';back.id='review-back';back.type='button';back.hidden=true;
+  back.textContent='읽던 위치로';document.body.append(back);
+  const title=document.createElement('b');title.textContent='원문에서 확인하기';route.append(title);
+  const hint=document.createElement('small');hint.className='source-hint';
+  hint.textContent='현재 보이는 본문에서 자동 발췌 · 누르면 해당 문장으로 이동';route.append(hint);
+  const more=document.createElement('details'), summary=document.createElement('summary');
+  summary.textContent='근거·위험·재확인 조건';more.append(summary);
+  const points=document.createElement('div');points.className='reader-points';more.append(points);
+  const nodes=Array.from(document.querySelectorAll('.tp-verdict-peek>span,.tnote,.nt-t,.review-callout,.review-note,.kpi-item,p,li,h2,h3,.sec-title,div:not(:has(*)),span:not(:has(*))'))
+    .filter(el=>!el.closest('nav,#sa-reader,#edition-note,#as-clock,script,style')&&el.getClientRects().length);
+  const used=new Set();
+  for(const [label,match] of [['결론·판정',/공식 판정 |종합 판정[:：·]|종합 판단[:：]|방향 미결|종합 의견[:：]|투자 의견[:：]|최종 전략[:：]|재무 조건 판정|익일 대응 ·/],
+      ['근거·실적',/(매출액|영업이익|수급|순매수|거래량|현금흐름).{0,35}[0-9][0-9,.]* *(억|만|원|주|%|배)/],
+      ['위험·반대 근거',/위험|약세|주요 리스크|반대 근거/],['무효·재확인',/무효 조건|판단 무효|이탈하면|이탈 시|깨지면|하회하면|돌파하면/]]){
+    let target=nodes.find(el=>{
+      const text=el.textContent.trim();
+      if(used.has(el)||text.length>180||!match.test(text))return false;
+      if(label==='근거·실적'&&/이탈 시|깨지면|하회하면|돌파하면/.test(text))return false;
+      return label!=='무효·재확인'||text.length>=8;
+    });
+    if(label==='위험·반대 근거'&&target?.textContent.trim().endsWith('주요 리스크')){
+      const next=target.nextElementSibling;
+      if(next?.getClientRects().length&&next.textContent.trim().length>0&&next.textContent.trim().length<=180)target=next;
+    }
+    const line=document.createElement(target?'button':'p');
+    line.dataset.role=label.startsWith('위험')?'risk':label.startsWith('무효')?'check':'fact';
+    const excerpt=target?target.innerText.trim():'표시된 본문에서 자동 발췌 없음';
+    let basis='';
+    if(target&&label==='근거·실적'){
+      const estimated=/추정|예상|전망|컨센서스|가이던스/.test(excerpt);
+      const reported=/공시 실적|확정 실적|잠정 실적|실제 실적/.test(excerpt);
+      basis=estimated&&reported?'실적·전망 혼재':estimated?'추정·전망 문구':reported?'실적 문구':'기준 확인 필요';
+    }
+    line.textContent=[label,basis,excerpt].filter(Boolean).join(' · ');
+    if(target){
+      used.add(target);line.type='button';
+      line.onclick=()=>{
+        if(!target.getClientRects().length){
+          hint.textContent='보기 모드가 바뀌었습니다. 원래 보기에서 다시 확인하세요.';return;
+        }
+        remember(line);target.scrollIntoView({block:'center'});
+        if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+          target.animate([{outline:'3px solid #1971ca'},{outline:'3px solid transparent'}],1800);
+        }
+      };
+    }
+    (label==='결론·판정'?route:points).append(line);
+  }
+  route.append(more);
+  function remember(el){
+    const y=scrollY;back.hidden=false;
+    back.onclick=()=>{back.hidden=true;if(panel.contains(el))panel.open=true;
+      requestAnimationFrame(()=>{el.focus({preventScroll:true});window.scrollTo(0,y);});};
+  }
+  const resume=document.createElement('button');resume.type='button';
+  resume.textContent='지난번 읽던 위치로';resume.hidden=true;
+  const positionKey='reader.position.'+location.pathname+':'+panel.querySelector('summary').textContent;
+  panel.querySelector('summary').after(resume);
+  let position;
+  try{position=Number(sessionStorage.getItem(positionKey));resume.hidden=!(position>0);}catch{}
+  function savePosition(){
+    if(panel.open||scrollY<100)return;
+    try{sessionStorage.setItem(positionKey,String(scrollY));}catch{}
+  }
+  window.addEventListener('pagehide',savePosition);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)savePosition();});
+  resume.onclick=()=>{panel.open=false;requestAnimationFrame(()=>window.scrollTo(0,position));};
+  panel.addEventListener('click',e=>{if(e.target!==resume&&e.target.closest('button'))remember(panel.querySelector('input'));},true);
+  panel.after(route);
+})();
+</script>
+<style>[data-ui=reader] .ui-bar{justify-content:flex-start;gap:5px;padding:0 6px}
+[data-ui=reader] .ui-bar :is(button,select){padding:7px;font-size:13px}
+[data-ui=reader] .ui-bar small:empty{display:none}
+.ui-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:6px}
+.ui-map button.ui-act{color:var(--ink);background:color-mix(in srgb,var(--tone,var(--quiet)) var(--intensity,6%),var(--paper))}
+.ui-map [data-direction=up]{--tone:var(--gain)}.ui-map [data-direction=down]{--tone:var(--loss)}
+.ui-map strong,.ui-map small{display:block}.ui-map strong{color:var(--tone,var(--ink));font-size:18px}
+.ui-map button:hover{outline:2px solid var(--accent)}
+.ui-desk{display:none}
+@media(min-width:1000px){.ui-box.ui-desk{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:22px;align-items:center}}
+.ui-desk small,.ui-desk button{display:block;margin-top:8px}
+.ui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin:12px 0}
+.ui-grid>div{padding:12px;background:var(--wash);border-radius:12px;font-weight:650}
+.ui-grid [data-direction=up]{color:var(--gain)}.ui-grid [data-direction=down]{color:var(--loss)}
+.ui-grid svg,.ui-box svg{display:block;max-height:250px}
+.comparison-panel.ui-large:not([hidden]){position:fixed;inset:2vh 2vw;z-index:9999;overflow:auto;box-shadow:0 0 0 100vmax #0c1f38a6}
+.comparison-panel.ui-large>svg{max-height:55vh!important}
+.comparison-panel label,.ui-box summary,.comparison-panel summary{display:inline-flex;min-height:44px;align-items:center;cursor:pointer;padding:0 6px}
+.layout .comparison-panel>.ui-controls{display:flex;gap:8px}
+.comparison-panel details label{gap:5px}
+.comparison-panel details input[type=checkbox]{min-height:20px;width:20px;height:20px}
+.compare-table th{resize:horizontal;overflow:auto}
+.compare-table :is(td,th):first-child{position:sticky;left:0;background:var(--paper);z-index:1}
+.compare-table [hidden]{display:none!important}
+[data-density=tight] .cards .stock{padding:10px}[data-density=tight] .stock p{margin:3px 0}
+.ui-progress{display:block;position:fixed;bottom:0;left:0;width:100%;height:5px;z-index:10000;accent-color:var(--accent);border:0}
+#ui-funnel summary{cursor:pointer;min-height:44px;line-height:44px}
+#ui-funnel button{min-height:44px;white-space:normal}
+.ui-history .ui-controls,.ui-history .ui-box{margin:8px 0}
+.ui-scroll{max-width:100%;overflow:auto}
+.ui-box summary:before{content:'＋ ';margin-right:6px}.ui-box[open]>summary:before{content:'− '}
+.mast .ui-bar{margin:0;padding:0}.mast .ui-bar select{width:100px}
+[data-ui=home] .mast{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+[data-ui=home] .mast>div:first-child{flex:1}
+[data-ui=home] .workspace nav a{gap:8px}
+[data-ui=home] #risk-queue .ui-chips{margin:8px 0}
+[data-ui=home] #risk-queue .ui-controls button{width:auto;flex:1}
+[data-ui=home] #risk-queue summary{font-weight:650;font-size:14px;color:var(--accent);cursor:pointer;min-height:44px;line-height:44px}
+[data-ui=home] .index-strip article{background:#133759;color:white}
+@media(max-width:760px){
+[data-ui=home] .mast h1{font-size:18px}[data-ui=home] .mast h1 span{display:none}
+[data-ui=home] .mast .ui-bar select{width:88px;padding:4px;font-size:13px}
+[data-ui=home] .mast .tools summary{padding:6px;font-size:13px}
+[data-ui=home] .index-strip article{padding:10px;border-radius:12px}
+[data-ui=home] .index-strip article p{display:none}
+[data-ui=home] .index-strip article strong{font-size:18px}
+[data-ui=home] .index-strip article small{display:block;font-size:12px}
+[data-ui=home] .workspace nav a{flex-direction:column;gap:2px;font-size:13px}
+[data-ui=home] .workspace{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+html[data-ui]{--ink:#132c46;--quiet:#50657a;--line:#d8e3ec;--paper:#fff;--wash:#edf4fa;--accent:#135bac;--gain:#b33639;--loss:#1458b8;--good:#006e5e;--canvas:#f0f4f8;scroll-padding-top:12px}
+html[data-ui] body{font-variant-numeric:tabular-nums;line-height:1.55;overflow-wrap:anywhere}
+html[data-ui] :focus-visible{outline:3px solid #168bc8;outline-offset:3px}
+.ui-bar,.ui-controls,.ui-chips,.ui-trend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ui-bar{max-width:1440px;margin:8px auto;padding:0 12px;justify-content:space-between;font:600 14px/1.5 system-ui;color:var(--quiet)}
+.ui-bar select,.ui-tools :is(select,button,a,summary),button.ui-act{min-height:44px;min-width:44px;max-width:100%;font:600 14px/1.45 system-ui;padding:9px 12px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box;background:var(--paper);color:var(--accent);cursor:pointer;text-decoration:none}
+.ui-tools button:hover,button.ui-act:hover{background:var(--wash)}
+.ui-tools button[aria-pressed=true],.ui-act[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.ui-box{box-sizing:border-box;padding:16px;margin:12px 0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui;min-width:0}
+.ui-box h2,.ui-box h3{font-size:18px;line-height:1.4;margin:0 0 8px;color:var(--ink)}
+.ui-box small,.ui-missing{font-size:13px;color:var(--quiet)}
+.ui-trend{justify-content:space-between;flex-wrap:nowrap;margin:6px 0;padding:6px 0;border-bottom:1px solid var(--line);color:var(--quiet)}
+.ui-trend svg{width:min(38%,130px);height:46px}.ui-trend small{display:block;color:var(--quiet);font-size:12px}
+.ui-trend b,#risk-queue .ui-trend b{display:inline;font-size:19px;color:var(--ink);margin:0}.ui-trend span{font-weight:700}
+.ui-trend[data-move=up],.ui-positive{color:var(--gain)}.ui-trend[data-move=down],.ui-negative{color:var(--loss)}
+.ui-chips span{background:var(--wash);padding:4px 9px;border-radius:7px;font-weight:650;font-size:13px}
+.ui-scroll{overflow:auto;max-width:100%;scrollbar-gutter:stable}
+.ui-tools table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.ui-tools :is(th,td){padding:9px;text-align:right;border-bottom:1px solid var(--line)}
+.ui-tools th{color:var(--quiet);background:var(--wash)}
+.ui-tools tr>:first-child{position:sticky;left:0;text-align:left;background:var(--paper);z-index:1}
+html[data-ui] [hidden]{display:none!important}
+html[data-ui][data-night]{color-scheme:dark;--ink:#e6f1fc;--quiet:#b4c7db;--line:#354c62;--paper:#16283b;--wash:#223b53;--canvas:#0b1928;--accent:#88c5ff;--gain:#ff9694;--loss:#86baff;--good:#75ddca}
+[data-night] body{background:var(--canvas)!important;color:var(--ink)!important}
+[data-night] body :is(article,section,aside,nav,details,header,footer,table,td,th,input,button,select,summary,.card,.panel,.top,.head,.metrics>div,.evidence-grid>div,.stock,.ui-box,#risk-queue li,#watch-navigation a,#sa-reader,#review-route,.wrap,.mobile-shell,.page,.flow-steps,.node,.results,.links a){background-color:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+[data-night] body :is(p,h1,h2,h3,h4,label,small,strong,b,output,.muted,.change,.action,.badge){color:var(--ink)!important}
+[data-night] body :is(.badge,.ui-chips span,.edition-warning,.round-change,.compare-dock,.note,.ui-trend,.ui-controls){background:var(--wash)!important}
+[data-night] body :is(a,button,summary){color:var(--accent)!important}
+[data-night] body :is([aria-current],[aria-pressed=true]){background:#255f93!important;color:white!important}
+@media(prefers-reduced-motion:reduce){html[data-ui],html[data-ui] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{.ui-bar,.ui-controls,.ui-act,.ui-progress,.ui-no-print,.compare-dock{display:none!important}
+ html[data-ui] body :is(section,td,th,article,header,div,p,b,small,h2,span){background:white!important;color:#111!important;box-shadow:none!important}
+ html[data-ui] :is(tr,figure,svg,.ui-trend){break-inside:avoid}html[data-ui] thead{display:table-header-group}
+ html[data-ui] .ui-scroll{overflow:visible;max-height:none}}
+.ui-rounds a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+@media(max-width:460px){[data-ui=reader] .ui-rounds{grid-template-columns:1fr}}
+.ui-rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ui-rounds>div{background:var(--wash);border-radius:10px;padding:10px;border-top:3px solid var(--quiet)}
+.ui-rounds>div+div{border-color:var(--accent)}
+.ui-rounds :is(small,strong){display:block;overflow-wrap:anywhere}
+.ui-rounds strong{font-size:20px;color:var(--ink)}
+.ui-relative input{width:100%;min-height:44px;accent-color:var(--accent)}
+.ui-desk.ui-middle-strip>*{grid-column:1/-1}
+.ui-pane-controls{display:none}
+@media(min-width:1000px){
+ .ui-pane-controls{display:block;margin:10px 0;color:var(--accent)}
+ .ui-pane-controls summary{min-height:44px;line-height:44px;cursor:pointer}
+ .ui-pane-controls button[draggable]{cursor:grab}
+ .ui-desk.ui-box{grid-auto-flow:row dense}
+ .ui-desk.ui-box[data-leading="1"]{grid-template-columns:minmax(0,1fr) minmax(0,var(--chart-size))}
+ .ui-desk .ui-period select,.ui-period button{min-height:44px;min-width:44px;max-width:100%;padding:6px}
+ .ui-desk .ui-period{gap:5px}
+}
+@media(max-width:760px){
+ html[data-ui=home] .mast{padding-top:0;margin-bottom:4px}
+ html[data-ui=home] .mast h1{margin:0}
+ html[data-ui=home] .workspace h2{margin:8px 0;font-size:18px}
+ html[data-ui=home] #risk-queue{padding:12px;margin-bottom:8px}
+ html[data-ui=home] #risk-queue .rq-tools{gap:4px 8px}
+ html[data-ui=home] #risk-queue .ui-chips{margin:4px 0}
+ html[data-ui=home] #risk-queue li{padding:8px 12px}
+ html[data-ui=home] #risk-queue .ui-trend{margin:2px 0;padding:2px 0}
+ html[data-ui=home] #risk-queue .rq-title label{margin-inline-start:auto}
+}
+html[data-ui] .ui-tools :is(select,button,a):focus-visible,html[data-ui] [tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html[data-ui] .ui-grid svg{height:auto}
+html[data-ui] .ui-note{font-size:14px;line-height:1.55;color:var(--quiet)}
+html[data-ui] .ui-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+html[data-ui] .ui-panel{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+html[data-ui] .ui-panel h3{margin:0 0 8px}
+html[data-ui] .ui-panel [hidden]{display:none!important}
+html[data-ui] .ui-controls button{min-height:44px;min-width:44px}
+html[data-ui] .ui-controls button[aria-pressed=true]{color:var(--paper);background:var(--accent)}
+html[data-ui][data-night] .ui-controls button[aria-pressed=true]{color:white!important;background:#235582!important}
+@media print{
+ html[data-ui] :is(.ui-no-print,dialog,.ui-compact,.ui-quick){display:none!important}
+ html[data-ui] :is(table,article,section,.ui-panel,.page){max-height:none!important;overflow:visible!important}
+ html[data-ui] :is(.ui-scroll,table,article,section){break-inside:auto}
+ html[data-ui] :is(tr,figure,.ui-trend,svg){break-inside:avoid}
+ html[data-ui] :is(h1,h2,h3,caption){break-after:avoid}
+ html[data-ui] :is(img,svg){max-width:100%!important;max-height:235mm}
+}
+.ui-loading:after{content:'';display:block;height:100px;border-radius:12px;margin:10px 0;background:linear-gradient(100deg,var(--wash),var(--line),var(--wash));background-size:200% 100%}
+@media(prefers-reduced-motion:no-preference){.ui-loading:after{animation:loading-band 1.4s infinite linear}}
+@keyframes loading-band{to{background-position:200% 0}}
+.ui-load-error{border-left:4px solid #ba5e20;background:var(--wash);padding:12px}
+.ui-scores meter{display:block;width:100%;height:12px}
+.stock[data-changed="1"] .change{border-left:3px solid var(--accent);background:var(--wash);padding:10px}
+[data-ui=reader] body>.ui-box{max-width:960px;margin:10px auto;padding:10px 14px}
+[data-ui=reader][data-night] body :is(.tp-muted,.mobile-eyebrow,.tp-grade,.tp-session,.tp-badge,.tp-chips span,.mobile-change,.mobile-price,.tp-price-sub,.tprice,span[style*="color:#6b7684"]){color:var(--ink)!important;background-color:var(--paper)!important}
+[data-ui=reader][data-night] body :is(.market-down,span[style*="color:#2563eb"]){color:var(--loss)!important}
+[data-ui=reader][data-night] body :is(.market-up,span[style*="color:#dc2626"]){color:var(--gain)!important}
+@media(max-width:760px){
+ [data-ui=home] .mast>div:first-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;flex:1 0 100%;gap:4px}
+ [data-ui=home] .mast .journal-entry{font-size:14px;white-space:nowrap}
+ [data-ui=home] .mast .stat{font-size:12px}
+ [data-ui=home] .mast .ui-bar{margin-left:auto}
+ [data-ui=home] .mast{gap:2px}
+}
+.ui-drawdowns{padding:12px 14px;background:var(--wash);border-radius:12px;font-size:14px;color:var(--ink)}
+.ui-drawdowns>div>div{height:7px;background:var(--quiet);border-radius:10px;margin:3px 0 8px}
+.ui-drawdowns>div:first-child>div{background:var(--loss)}
+.ui-observations{list-style:none;padding:0;font-size:15px}
+.ui-box select{min-height:44px;max-width:100%;padding:6px 10px;background:var(--paper);color:var(--ink);border-radius:8px;border:1px solid var(--line)}
+.ui-funnel-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.ui-funnel-steps button{display:block;text-align:left;padding:10px}
+.ui-funnel-steps meter,[data-ui=reader] meter,[aria-busy=true] progress{display:block;width:100%;height:12px}
+.ui-graph-map{position:relative;height:195px;margin:20px 25px}
+.ui-graph-map svg{width:100%;height:100%}
+.ui-graph-map button{position:absolute;transform:translate(-50%,-50%);min-width:44px;border-radius:20px}
+#ui-funnel button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+#ui-funnel details{padding:6px 0}
+[data-ui=node] #stock-list button:focus-visible{outline-offset:-3px}
+@media(max-width:960px){.ui-graph-map{display:none}.ui-funnel-steps{grid-template-columns:1fr}}
+[data-ui=reader] .ui-delta,.detail-sheet [data-role]{background:var(--wash);padding:12px;border-left:4px solid var(--accent);border-radius:7px}
+.detail-sheet [data-role=risk]{border-color:#c47521}.detail-sheet [data-role=check]{border-color:#9562cf}
+.ui-grid p.ui-estimate{border-left:3px dashed #c47521;padding-left:8px}
+[data-ui=reader] #review-route button[data-role=fact]{border-left-color:var(--good)}
+[data-ui=reader] .ui-scroll{scrollbar-color:var(--quiet) var(--wash)}
+[data-ui=reader] .ui-tools a{overflow-wrap:anywhere}
+[data-ui=reader] .ui-bar{justify-content:center}
+@media(max-width:420px){[data-ui=reader] .ui-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-ui=reader] .ui-bar :is(button,select){padding:4px;width:100%}
+[data-ui=reader] .ui-bar small{grid-column:1/-1}}
+.ui-signal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ui-signal-grid>div{background:var(--wash);padding:12px;border-radius:12px}
+.ui-strip,.ui-map>.ui-group{grid-column:1/-1}
+.ui-strip small{display:block}.ui-strip summary{min-height:44px}
+.ui-desk input[type=range]{height:44px;max-width:100%;accent-color:var(--accent)}
+.ui-map>.ui-group{margin-top:8px;font-size:15px;color:var(--quiet)}
+.comparison-panel details .ui-controls select{min-height:44px;color:var(--ink);background:var(--paper)}
+.comparison-panel details .ui-controls label{min-width:110px}
+@media(min-width:1000px){.ui-box.ui-desk{grid-template-columns:minmax(0,var(--chart-size)) minmax(0,1fr)}}
+@media(min-width:1000px) and (max-height:810px){
+ .layout .top{padding:10px;margin-bottom:8px}.ui-desk.ui-box{margin:6px 0;gap:8px;padding:12px}
+ .ui-desk svg{max-height:175px}.ui-desk p,.layout .top p{margin:4px 0}
+}
+@media(min-width:1750px){
+ [data-ui=board] .layout,[data-ui=board] .ui-bar{max-width:min(94vw,2260px)}
+ [data-ui=board] .cards{grid-template-columns:repeat(auto-fit,minmax(365px,1fr))}
+ [data-ui=board] .ui-desk svg{max-height:360px}
+}
+html[data-type-size=large]{--reading:17px}
+html[data-type-size=larger]{--reading:19px}
+html[data-type-size]:not([data-type-size=normal]) body :is(p,li,td,th,small,.action,summary,.ui-box,.ui-trend span,.ui-chips span,.muted){font-size:var(--reading)!important;line-height:1.6!important}
+html[data-ui] :is(button,summary,.ui-quick){touch-action:manipulation}
+html[data-ui] :is(button,summary,.ui-quick):active{filter:brightness(.89)}
+@media(prefers-reduced-motion:no-preference){
+ .detail-sheet[open]{animation:reveal-sheet .17s ease-out}
+ html[data-ui] button{transition:background-color .14s}
+ @keyframes reveal-sheet{from{transform:translateY(14px);opacity:.4}}
+}
+.detail-sheet{box-sizing:border-box;width:min(96%,620px);max-height:80dvh;overflow:auto;padding:0 18px 22px;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:var(--paper);line-height:1.65}
+.detail-sheet::backdrop{background:#081e3690}
+.detail-sheet>.ui-controls{position:sticky;top:0;background:var(--paper);justify-content:space-between;padding:10px 0}
+.detail-sheet a,.ui-quick{display:inline-flex;min-height:44px;align-items:center;color:var(--accent);font-weight:650}
+.detail-sheet small{display:block;margin:8px 0}
+#risk-queue li[data-changed="1"]{border-inline-start:4px solid var(--accent)}
+#risk-queue li[data-gap="1"]{border-inline-start:4px dashed #c77a16}
+#risk-queue li.is-held{box-shadow:inset 0 0 0 2px var(--good)}
+.ui-compact{display:none}
+[data-night] body :is(.ui-map button,.market-reading,.coverage,.rq-tools,.stat,.tile,.workspace,.metrics,.compare-table caption,.ui-history,.gn,.notice,.stamp,.index-strip article,.ui-compact,.detail-sheet){background:var(--paper)!important;color:var(--ink)!important}
+[data-night] body :is(.ui-box small,.rq-title span,.ui-trend b,#risk-queue small,.ui-chips span,.ui-history summary,.ui-levels small){color:var(--ink)!important}
+@media(max-width:760px){
+ .detail-sheet{margin:auto auto 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ .ui-compact.pinned{display:block;position:sticky;top:0;z-index:5;margin:0 -8px;padding:9px;background:var(--paper);border-bottom:1px solid var(--line);color:var(--ink);font-weight:700;font-size:14px}
+ [data-ui=home] .mast .ui-bar{flex-wrap:nowrap;gap:4px}
+ [data-ui=home] .mast .ui-bar select{width:82px}
+ [data-ui=reader] .ui-bar{gap:4px}
+ [data-ui=reader] .ui-bar select{max-width:96px}
+}
+@media print{.ui-compact,.detail-sheet,.ui-quick{display:none!important}html[data-ui] table{width:100%!important;min-width:0!important;table-layout:fixed}html[data-ui] :is(td,th){overflow-wrap:anywhere;white-space:normal!important}html[data-ui] :is(h2,h3,summary){break-after:avoid}}
+</style><script>(()=>{const surface="reader";const doc=document, html=doc.documentElement;
+html.dataset.ui=surface;
+const one=(s,r=doc)=>r.querySelector(s), all=(s,r=doc)=>Array.from(r.querySelectorAll(s));
+function el(tag,text,cls){
+  const n=doc.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  if(cls)n.className=cls;
+  return n;
+}
+function act(label,fn){
+  const b=el('button',label,'ui-act');b.type='button';b.onclick=fn;return b;
+}
+function choice(label,items){
+  const s=el('select');s.setAttribute('aria-label',label);
+  for(const [key,name] of items)s.add(new Option(name,key));
+  return s;
+}
+function read(key,fallback){try{return localStorage.getItem('ui7.'+key)||fallback;}catch{return fallback;}}
+function store(key,value){try{localStorage.setItem('ui7.'+key,value);}catch{}}
+const theme=choice('화면 테마',[['auto','기기 설정'],['light','밝게'],['dark','어둡게']]);
+theme.value=read('theme','auto');
+const system=matchMedia('(prefers-color-scheme:dark)');
+function applyTheme(){
+  html.toggleAttribute('data-night',theme.value==='dark'||theme.value==='auto'&&system.matches);
+}
+theme.onchange=()=>{store('theme',theme.value);applyTheme();};
+system.addEventListener('change',applyTheme);applyTheme();
+const bar=el('div',undefined,'ui-bar ui-tools');
+bar.append(el('span',({home:'시장과 보유 종목',board:'종목 비교',reader:'원문 읽기',node:'분석 작업실',watch:'회복 경로',candidate:'관찰 보고서'})[surface]),theme);
+doc.body.prepend(bar);
+const typeSize=choice('글자 크기',[['normal','기본 글자'],['large','큰 글자'],['larger','더 크게']]);
+typeSize.value=read('size','normal');
+typeSize.onchange=()=>{html.dataset.typeSize=typeSize.value;store('size',typeSize.value);};
+typeSize.onchange();bar.append(typeSize);
+function openSheet(title,content){
+  const opener=doc.activeElement;
+  const sheet=el('dialog',undefined,'detail-sheet');
+  sheet.setAttribute('aria-label',title);
+  const header=el('div',undefined,'ui-controls');
+  header.append(el('strong',title),act('닫기',()=>sheet.close()));
+  sheet.append(header,content);
+  sheet.onclose=()=>{sheet.remove();if(opener?.isConnected)opener.focus({preventScroll:true});};
+  sheet.onclick=e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close();};
+  doc.body.append(sheet);sheet.showModal();
+}
+const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});
+const pct=n=>(n>0?'+':'')+n.toFixed(2)+'%';
+function lineChart(values,label,second=[]){
+  const ns='http://www.w3.org/2000/svg';
+  const node=tag=>doc.createElementNS(ns,tag);
+  const svg=node('svg');svg.setAttribute('viewBox','0 0 340 110');
+  svg.setAttribute('role','img');svg.setAttribute('aria-label',label);svg.style.width='100%';
+  const low=Math.min(...values,...second),high=Math.max(...values,...second);
+  for(const [i,row] of [values,second].entries()){
+    if(!row.length)continue;
+    const p=node('path');p.setAttribute('fill','none');p.setAttribute('stroke-width','2.5');
+    p.setAttribute('stroke',i?'var(--good)':'var(--accent)');
+    if(i)p.setAttribute('stroke-dasharray','5 4');
+    p.setAttribute('d',row.map((v,j)=>(j?'L':'M')+(6+j*328/Math.max(1,row.length-1))+','+(100-90*(v-low)/(high-low||1))).join(' '));
+    svg.append(p);
+  }
+  return svg;
+}
+
+const route=one('#review-route'),reader=one('#sa-reader');
+if(reader)reader.after(bar);
+one('span',bar).remove();
+const progress=el('progress',undefined,'ui-progress');progress.max=1;
+progress.setAttribute('aria-label','읽은 위치');bar.after(progress);
+function position(){progress.value=scrollY/Math.max(1,html.scrollHeight-innerHeight);}
+addEventListener('scroll',position,{passive:true});position();
+const note=el('small');note.setAttribute('role','status');
+const summaryText=()=>[doc.title,...all('#review-route button').map(b=>b.textContent.trim())].join('\n');
+bar.append(act('요약 복사',async()=>{
+  try{await navigator.clipboard.writeText(summaryText());note.textContent='복사 완료';}
+  catch{const t=el('textarea',summaryText());t.setAttribute('aria-label','복사할 요약');note.replaceChildren(t);t.select();}
+}),act('인쇄',()=>window.print()),note);
+if(navigator.share)bar.append(act('공유',async()=>{
+  try{await navigator.share({text:summaryText()});}catch(e){if(e.name!=='AbortError')note.textContent='공유 실패 · 요약 복사를 이용하세요.';}
+}));
+const links=all('a[href^="https://"]').filter(a=>a.textContent.trim()&&!a.closest('nav,#sa-reader'));
+if(links.length){
+  const sources=el('details',undefined,'ui-box'),list=el('div',undefined,'ui-controls');
+  const seen=new Set();
+  for(const link of links){
+    if(seen.has(link.href))continue;
+    seen.add(link.href);const a=el('a',link.textContent.trim()+' · '+link.hostname);
+    a.href=link.href;a.target='_blank';a.rel='noopener noreferrer';list.append(a);
+  }
+  sources.append(el('summary','원문 링크 '+seen.size+'개'),list);(route||bar).after(sources);
+  bar.append(act('출처',()=>openSheet('원문과 발행처',list.cloneNode(true))));
+}
+if(route){
+  const points=one('details',route);
+  if(points)bar.append(act('핵심 요약',()=>{
+    const text=el('div');
+    for(const item of all('button,[data-role]:not(button)',route)){
+      const block=el('p',item.textContent.trim());
+      block.dataset.role=item.dataset.role||'verdict';text.append(block);
+    }
+    openSheet('결론과 재확인 조건',text);
+  }));
+}
+for(const change of all('.round-change,.round-note,[data-round-change]'))change.classList.add('ui-delta');
+function drawFinancialRows(table,headers){
+  const metric=/^(매출액?|영업이익|당기순이익|순이익|영업현금흐름|잉여현금흐름|영업이익률|순이익률|ROE|EPS)(?:\((?:조원|억원|백만원|천원|원|%)\))?$/;
+  const period=value=>{
+    const m=value.match(/^(20\d\d)(?:년)?(?:(?:[./-](03|06|09|12))|(?:Q([1-4]))|(?:([1-4])분기))?(?:\(?(?:E|예상|추정|실적)\)?)?$/i);
+    if(!m)return null;
+    const quarter=m[2]?Number(m[2])/3:Number(m[3]||m[4]||0);
+    return {quarter,order:4*Number(m[1])+quarter};
+  };
+  let rows=Array.from(table.rows,r=>Array.from(r.cells,c=>c.textContent.replace(/\s+/g,'')));
+  if(rows.some(r=>!r.length))return;
+  if(rows.some(r=>r.length!==headers.length))return;
+  if(rows[0].slice(1).some(v=>metric.test(v))&&rows.slice(1).every(r=>period(r[0])))
+    rows=headers.map((_,i)=>rows.map(r=>r[i]));
+  const labels=rows[0].slice(1);
+  const periods=labels.map(period);
+  if(labels.length<2||periods.some(v=>!v))return;
+  const step=periods[1].order-periods[0].order;
+  if(![1,4].includes(Math.abs(step))||periods.some((v,i)=>!!v.quarter!==!!periods[0].quarter||
+      i&&v.order-periods[i-1].order!==step))return;
+  if(step<0)labels.reverse();
+  const chart=el('details',undefined,'ui-box');
+  chart.append(el('summary','재무 추이 · '+labels[0]+'~'+labels.at(-1)+' · 원표 단위'));
+  const plots=el('div',undefined,'ui-grid');
+  for(const [name,...raw] of rows.slice(1)){
+    if(!metric.test(name))continue;
+    if(step<0)raw.reverse();
+    const units=raw.map(v=>v.match(/(조원|억원|백만원|천원|원|%)$/)?.[1]||'');
+    if(new Set(units).size!==1)continue;
+    const nums=raw.map(v=>v.replace(/(조원|억원|백만원|천원|원|%)$/,'').replaceAll(',','').replace('−','-')
+      .replace(/^\(([\d.]+)\)$/,'-$1').replace(/^\+/,''));
+    if(!nums.every(v=>/^-?\d+(\.\d+)?$/.test(v)&&Number.isFinite(+v)))continue;
+    const block=el('div',name);
+    block.append(lineChart(nums.map(Number),name+' · '+labels.join(' ')));
+    labels.forEach((label,i)=>{
+      const row=el('p',label+' · '+raw[i]);
+      if(/E|예상|추정/i.test(label))row.className='ui-estimate';
+      block.append(row);
+    });
+    plots.append(block);
+  }
+  if(plots.childElementCount){chart.append(plots);table.parentElement.after(chart);}
+}
+for(const table of all('table')){
+  if(table.parentElement.closest('table,#sa-reader')||!table.rows.length)continue;
+  const headers=Array.from(table.rows[0].cells,c=>c.textContent.trim());
+  if(!headers.some(v=>/연도|구분|실적|20\d\d|매출|이익|점수|ROE|EPS|현금흐름/.test(v)))continue;
+  if(!['auto','scroll'].includes(getComputedStyle(table.parentElement).overflowX)){
+    const wrap=el('div',undefined,'ui-scroll');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','표 가로 이동');
+    table.before(wrap);wrap.append(table);
+  }
+  drawFinancialRows(table,headers);
+}
+for(const group of all('.lv .lvl')){
+  const container=group.parentElement.parentElement;
+  if(container.dataset.renderedLevels)continue;
+  const lines=all('.lv',container).map(box=>[one('.lvl',box)?.textContent,Number(one('.lvp',box)?.textContent.replaceAll(',','').trim())])
+    .filter(([name,n])=>name&&/지지|저항|현재|종가/.test(name)&&Number.isFinite(n)&&n>0);
+  if(lines.length<2)continue;
+  container.dataset.renderedLevels='1';
+  const legend=el('details',undefined,'ui-box');
+  legend.append(el('summary','가격선 비교 · 원문 기준'));
+  for(const [name,n] of lines.sort((a,b)=>b[1]-a[1])){
+    const row=el('div',name+' · '+fmt(n)+'원'),meter=el('meter');
+    meter.max=lines[0][1];meter.value=n;meter.setAttribute('aria-label',name);
+    row.append(meter);legend.append(row);
+  }
+  container.after(legend);
+}
+for(const cell of all('td,.score-item,.score-row')){
+  const text=cell.textContent.trim();
+  const part=text.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*점?$/);
+  const row=cell.closest('tr')||cell;
+  if(!part||+part[2]<=0||+part[1]>+part[2]||!(/배점|점수|득점/.test(row.closest('table')?.tHead?.textContent||row.textContent)))continue;
+  const meter=el('meter');meter.max=+part[2];meter.value=+part[1];
+  meter.setAttribute('aria-label','득점과 배점');cell.append(meter);
+}
+for(const item of all('#review-route button')){
+  const match=item.textContent.match(/(?:^|[^\d.,/+-])(\d{1,3}(?:\.\d+)?)\s*\/\s*100(?![\d.])/);
+  if(!match||+match[1]>100)continue;
+  const meter=el('meter');meter.max=100;meter.value=+match[1];meter.setAttribute('aria-label','점수');meter.style.cssText='display:block;width:100%;height:12px';item.append(meter);
+}
+
+// Recheck legacy inline colors only for visible text on solid backgrounds.
+function luminance(rgb){
+  const channels=rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  return channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;
+}
+const legacyInk=new Map();
+function restoreInk(){
+  for(const [node,[color,priority]] of legacyInk)node.style.setProperty('color',color,priority);
+  legacyInk.clear();
+}
+function checkInk(){
+  if(!html.hasAttribute('data-night')){restoreInk();return;}
+  const updates=[];
+  const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT);
+  const seen=new Set();
+  for(let text=walker.nextNode();text;text=walker.nextNode()){
+    const target=text.parentElement;
+    if(!text.data.trim()||!target||seen.has(target)||target.closest('svg,script,style,template,select'))continue;
+    seen.add(target);
+    const rect=target.getBoundingClientRect();
+    if(!rect.width||!rect.height||rect.bottom<0||rect.top>innerHeight)continue;
+    const fg=getComputedStyle(target).color.match(/[\d.]+/g)?.map(Number);
+    if(!fg||fg.length!==3)continue;
+    let bg=null;
+    for(let node=target;node;node=node.parentElement){
+      const css=getComputedStyle(node);
+      if(css.backgroundImage!=='none')break;
+      const rgb=css.backgroundColor.match(/[\d.]+/g)?.map(Number);
+      if(rgb?.length===3){bg=rgb;break;}
+      if(rgb?.[3]>0)break;
+    }
+    if(!bg)continue;
+    const a=luminance(fg),b=luminance(bg);
+    if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<4.5)updates.push([target,b>.179?'#000':'#fff']);
+  }
+  for(const [target,value] of updates){
+    if(!legacyInk.has(target))legacyInk.set(target,[target.style.color,target.style.getPropertyPriority('color')]);
+    target.style.setProperty('color',value,'important');
+  }
+}
+let scheduled;
+function queueInk(){
+  clearTimeout(scheduled);
+  if(!html.hasAttribute('data-night'))restoreInk();
+  else scheduled=setTimeout(checkInk,160);
+}
+new MutationObserver(queueInk).observe(html,{attributes:true,attributeFilter:['data-night']});
+doc.addEventListener('toggle',queueInk,true);
+addEventListener('scroll',queueInk,{passive:true});
+addEventListener('resize',queueInk);
+addEventListener('beforeprint',restoreInk);
+addEventListener('afterprint',queueInk);
+queueInk();
+
+})();</script></body></html>

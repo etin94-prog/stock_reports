@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-21 09:04",
+ "updated": "2026-12-21 10:04",
  "session": "장중 감시 중",
  "stocks": [
   {
    "code": "218410",
    "name": "RFHIC",
-   "price": 82800.0,
+   "price": 84100.0,
    "base": "20261218",
    "sa_at": "2026-12-16 21:00",
    "mixed": false,
@@ -19,7 +19,7 @@
      "side": "up",
      "value": 82300.0,
      "status": "충족",
-     "dist_pct": -0.6
+     "dist_pct": -2.14
     },
     {
      "key": "high",
@@ -27,7 +27,7 @@
      "side": "up",
      "value": 82000.0,
      "status": "충족",
-     "dist_pct": -0.97
+     "dist_pct": -2.5
     },
     {
      "key": "low",
@@ -35,7 +35,7 @@
      "side": "down",
      "value": 79300.0,
      "status": "대기",
-     "dist_pct": -4.23
+     "dist_pct": -5.71
     },
     {
      "key": "sa_stop",
@@ -43,7 +43,7 @@
      "side": "down",
      "value": 64303.0,
      "status": "대기",
-     "dist_pct": -22.34
+     "dist_pct": -23.54
     },
     {
      "key": "lo20",
@@ -51,7 +51,7 @@
      "side": "down",
      "value": 50300.0,
      "status": "대기",
-     "dist_pct": -39.25
+     "dist_pct": -40.19
     },
     {
      "key": "close",
@@ -59,15 +59,18 @@
      "side": "ref",
      "value": 81200.0,
      "status": "기준",
-     "dist_pct": -1.93
+     "dist_pct": -3.45
     }
    ],
-   "signals": []
+   "signals": [
+    "09:06 매수 쪽 5단계 · 3분봉 피봇 ★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 2.1배",
+    "09:06 매수 쪽 5단계 · 3분봉 윌리엄스%R ★★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(피봇) · 거래량 2.1배"
+   ]
   },
   {
    "code": "251270",
    "name": "넷마블",
-   "price": 31000.0,
+   "price": 30850.0,
    "base": "20261218",
    "sa_at": "2026-12-16 21:21",
    "mixed": false,
@@ -81,7 +84,7 @@
      "side": "up",
      "value": 30800.0,
      "status": "충족",
-     "dist_pct": -0.65
+     "dist_pct": -0.16
     },
     {
      "key": "sa_tp1",
@@ -89,7 +92,7 @@
      "side": "up",
      "value": 40000.0,
      "status": "대기",
-     "dist_pct": 29.03,
+     "dist_pct": 29.66,
      "note": "애널 목표가"
     },
     {
@@ -98,7 +101,7 @@
      "side": "up",
      "value": 33000.0,
      "status": "대기",
-     "dist_pct": 6.45
+     "dist_pct": 6.97
     },
     {
      "key": "low",
@@ -106,7 +109,7 @@
      "side": "down",
      "value": 30150.0,
      "status": "대기",
-     "dist_pct": -2.74
+     "dist_pct": -2.27
     },
     {
      "key": "sa_stop",
@@ -114,7 +117,7 @@
      "side": "down",
      "value": 29890.0,
      "status": "대기",
-     "dist_pct": -3.58
+     "dist_pct": -3.11
     },
     {
      "key": "lo20",
@@ -122,7 +125,7 @@
      "side": "down",
      "value": 29700.0,
      "status": "대기",
-     "dist_pct": -4.19
+     "dist_pct": -3.73
     },
     {
      "key": "close",
@@ -130,157 +133,18 @@
      "side": "ref",
      "value": 30600.0,
      "status": "기준",
-     "dist_pct": -1.29
+     "dist_pct": -0.81
     }
    ],
-   "signals": []
-  },
-  {
-   "code": "005290",
-   "name": "동진쎄미켐",
-   "price": 36000.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 20:43",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 35,350원 → 저녁 8시 35,300원 (-0.1%)"
-   ],
-   "lines": [
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 35950.0,
-     "status": "충족",
-     "dist_pct": -0.14
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 38800.0,
-     "status": "대기",
-     "dist_pct": 7.78
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 37800.0,
-     "status": "대기",
-     "dist_pct": 5.0,
-     "note": "대체 +8%"
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 35000.0,
-     "status": "대기",
-     "dist_pct": -2.78
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 33447.0,
-     "status": "대기",
-     "dist_pct": -7.09
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 30500.0,
-     "status": "대기",
-     "dist_pct": -15.28
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 35350.0,
-     "status": "기준",
-     "dist_pct": -1.81
-    }
-   ],
-   "signals": []
-  },
-  {
-   "code": "034020",
-   "name": "두산에너빌리티",
-   "price": 52300.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 21:03",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 50,400원 → 저녁 8시 51,200원 (+1.6%)"
-   ],
-   "lines": [
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 52000.0,
-     "status": "충족",
-     "dist_pct": -0.57
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 80000.0,
-     "status": "대기",
-     "dist_pct": 52.96,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 55900.0,
-     "status": "대기",
-     "dist_pct": 6.88
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 49400.0,
-     "status": "대기",
-     "dist_pct": -5.54
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 45620.0,
-     "status": "대기",
-     "dist_pct": -12.77
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 38400.0,
-     "status": "대기",
-     "dist_pct": -26.58
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 50400.0,
-     "status": "기준",
-     "dist_pct": -3.63
-    }
-   ],
-   "signals": []
+   "signals": [
+    "09:09 매수 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 다른 지표도 같은 방향(피봇) · 거래량 6.3배",
+    "09:33 매수 쪽 4단계 · 3분봉 피봇 ★★ · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 1.6배"
+   ]
   },
   {
    "code": "028260",
    "name": "삼성물산",
-   "price": 304500.0,
+   "price": 305500.0,
    "base": "20261218",
    "sa_at": "2026-12-16 21:12",
    "mixed": false,
@@ -294,7 +158,7 @@
      "side": "up",
      "value": 298000.0,
      "status": "충족",
-     "dist_pct": -2.13
+     "dist_pct": -2.45
     },
     {
      "key": "sa_tp1",
@@ -302,7 +166,7 @@
      "side": "up",
      "value": 420000.0,
      "status": "대기",
-     "dist_pct": 37.93,
+     "dist_pct": 37.48,
      "note": "애널 목표가"
     },
     {
@@ -311,7 +175,7 @@
      "side": "up",
      "value": 316000.0,
      "status": "대기",
-     "dist_pct": 3.78
+     "dist_pct": 3.44
     },
     {
      "key": "low",
@@ -319,7 +183,7 @@
      "side": "down",
      "value": 290500.0,
      "status": "대기",
-     "dist_pct": -4.6
+     "dist_pct": -4.91
     },
     {
      "key": "sa_stop",
@@ -327,7 +191,7 @@
      "side": "down",
      "value": 271086.0,
      "status": "대기",
-     "dist_pct": -10.97
+     "dist_pct": -11.26
     },
     {
      "key": "lo20",
@@ -335,7 +199,7 @@
      "side": "down",
      "value": 239000.0,
      "status": "대기",
-     "dist_pct": -21.51
+     "dist_pct": -21.77
     },
     {
      "key": "close",
@@ -343,875 +207,80 @@
      "side": "ref",
      "value": 295500.0,
      "status": "기준",
-     "dist_pct": -2.96
-    }
-   ],
-   "signals": []
-  },
-  {
-   "code": "000100",
-   "name": "유한양행",
-   "price": 76300.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 20:58",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 74,800원 → 저녁 8시 75,100원 (+0.4%)"
-   ],
-   "lines": [
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 76300.0,
-     "status": "충족",
-     "dist_pct": 0.0
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 100000.0,
-     "status": "대기",
-     "dist_pct": 31.06,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 84300.0,
-     "status": "대기",
-     "dist_pct": 10.48
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 74700.0,
-     "status": "대기",
-     "dist_pct": -2.1
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 74400.0,
-     "status": "대기",
-     "dist_pct": -2.49
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 72912.0,
-     "status": "대기",
-     "dist_pct": -4.44
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 74800.0,
-     "status": "기준",
-     "dist_pct": -1.97
-    }
-   ],
-   "signals": []
-  },
-  {
-   "code": "039490",
-   "name": "키움증권",
-   "price": 244500.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 20:48",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 236,500원 → 저녁 8시 240,500원 (+1.7%)"
-   ],
-   "lines": [
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 242500.0,
-     "status": "충족",
-     "dist_pct": -0.82
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 294000.0,
-     "status": "대기",
-     "dist_pct": 20.25,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 262500.0,
-     "status": "대기",
-     "dist_pct": 7.36
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 234500.0,
-     "status": "대기",
-     "dist_pct": -4.09
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 215915.0,
-     "status": "대기",
-     "dist_pct": -11.69
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 183000.0,
-     "status": "대기",
-     "dist_pct": -25.15
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 236500.0,
-     "status": "기준",
      "dist_pct": -3.27
     }
    ],
-   "signals": [
-    "09:00 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★★ · 일봉 추세와 반대 — 가산 없음 · 거래량 8.2배"
-   ]
+   "signals": []
   },
   {
-   "code": "352820",
-   "name": "하이브",
-   "price": 173400.0,
+   "code": "074600",
+   "name": "원익QnC",
+   "price": 25550.0,
    "base": "20261218",
-   "sa_at": "2026-12-16 20:36",
+   "sa_at": "2026-12-16 20:39",
    "mixed": false,
    "evening": [
-    "12/18 정규장 종가 169,800원 → 저녁 8시 170,600원 (+0.5%)"
+    "12/18 정규장 종가 25,900원 → 저녁 8시 25,950원 (+0.2%)"
    ],
    "lines": [
     {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 173400.0,
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 25650.0,
      "status": "충족",
-     "dist_pct": 0.0
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 250000.0,
-     "status": "대기",
-     "dist_pct": 44.18,
-     "note": "애널 목표가"
+     "dist_pct": 0.39
     },
     {
      "key": "hi20",
      "label": "20일 고가",
      "side": "up",
-     "value": 196000.0,
+     "value": 30050.0,
      "status": "대기",
-     "dist_pct": 13.03
+     "dist_pct": 17.61
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 26700.0,
+     "status": "대기",
+     "dist_pct": 4.5
     },
     {
      "key": "sa_stop",
      "label": "SA 손절가",
      "side": "down",
-     "value": 169955.0,
+     "value": 24272.0,
      "status": "대기",
-     "dist_pct": -1.99
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 169600.0,
-     "status": "대기",
-     "dist_pct": -2.19
+     "dist_pct": -5.0
     },
     {
      "key": "lo20",
      "label": "20일 저가",
      "side": "down",
-     "value": 166100.0,
+     "value": 22900.0,
      "status": "대기",
-     "dist_pct": -4.21
+     "dist_pct": -10.37
     },
     {
      "key": "close",
      "label": "전일 종가",
      "side": "ref",
-     "value": 169800.0,
+     "value": 25900.0,
      "status": "기준",
-     "dist_pct": -2.08
+     "dist_pct": 1.37
     }
    ],
    "signals": [
-    "09:00 매도 쪽 4단계 · 3분봉 피봇 ★★★ · 거래량 5.4배"
-   ]
-  },
-  {
-   "code": "195870",
-   "name": "해성디에스",
-   "price": 49650.0,
-   "base": "20261218",
-   "sa_at": "2026-12-19 15:57",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 48,350원 → 저녁 8시 48,400원 (+0.1%)"
-   ],
-   "lines": [
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 49550.0,
-     "status": "충족",
-     "dist_pct": -0.2
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 50000.0,
-     "status": "접근",
-     "dist_pct": 0.7,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 52500.0,
-     "status": "대기",
-     "dist_pct": 5.74
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 47900.0,
-     "status": "대기",
-     "dist_pct": -3.52
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 43407.0,
-     "status": "대기",
-     "dist_pct": -12.57
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 37000.0,
-     "status": "대기",
-     "dist_pct": -25.48
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 48350.0,
-     "status": "기준",
-     "dist_pct": -2.62
-    }
-   ],
-   "signals": []
-  },
-  {
-   "code": "267260",
-   "name": "HD현대일렉트릭",
-   "price": 561000.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 20:53",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 549,000원 → 저녁 8시 554,000원 (+0.9%)"
-   ],
-   "lines": [
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 566000.0,
-     "status": "접근",
-     "dist_pct": 0.89
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 650000.0,
-     "status": "대기",
-     "dist_pct": 15.86,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 619000.0,
-     "status": "대기",
-     "dist_pct": 10.34
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 541000.0,
-     "status": "대기",
-     "dist_pct": -3.57
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 488047.0,
-     "status": "대기",
-     "dist_pct": -13.0
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 366500.0,
-     "status": "대기",
-     "dist_pct": -34.67
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 549000.0,
-     "status": "기준",
-     "dist_pct": -2.14
-    }
-   ],
-   "signals": []
-  },
-  {
-   "code": "105560",
-   "name": "KB금융",
-   "price": 140000.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 21:09",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 137,500원 → 저녁 8시 138,200원 (+0.5%)"
-   ],
-   "lines": [
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 140800.0,
-     "status": "접근",
-     "dist_pct": 0.57
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 205000.0,
-     "status": "대기",
-     "dist_pct": 46.43,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 157500.0,
-     "status": "대기",
-     "dist_pct": 12.5
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 137100.0,
-     "status": "대기",
-     "dist_pct": -2.07
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 129200.0,
-     "status": "대기",
-     "dist_pct": -7.71
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 128100.0,
-     "status": "대기",
-     "dist_pct": -8.5
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 137500.0,
-     "status": "기준",
-     "dist_pct": -1.79
-    }
-   ],
-   "signals": []
-  },
-  {
-   "code": "096770",
-   "name": "SK이노베이션",
-   "price": 92500.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 21:10",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 92,000원 → 저녁 8시 92,600원 (+0.7%)"
-   ],
-   "lines": [
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 93100.0,
-     "status": "접근",
-     "dist_pct": 0.65
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 175000.0,
-     "status": "대기",
-     "dist_pct": 89.19,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 102200.0,
-     "status": "대기",
-     "dist_pct": 10.49
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 91200.0,
-     "status": "대기",
-     "dist_pct": -1.41
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 88600.0,
-     "status": "대기",
-     "dist_pct": -4.22
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 86828.0,
-     "status": "대기",
-     "dist_pct": -6.13
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 92000.0,
-     "status": "기준",
-     "dist_pct": -0.54
-    }
-   ],
-   "signals": []
-  },
-  {
-   "code": "004990",
-   "name": "롯데지주",
-   "price": 24900.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 21:25",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 24,850원 → 저녁 8시 24,900원 (+0.2%)"
-   ],
-   "lines": [
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 24875.0,
-     "status": "접근",
-     "dist_pct": -0.1
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 33000.0,
-     "status": "대기",
-     "dist_pct": 32.53,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 28600.0,
-     "status": "대기",
-     "dist_pct": 14.86
-    },
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 25250.0,
-     "status": "대기",
-     "dist_pct": 1.41
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 24450.0,
-     "status": "대기",
-     "dist_pct": -1.81
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 21100.0,
-     "status": "대기",
-     "dist_pct": -15.26
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 24850.0,
-     "status": "기준",
-     "dist_pct": -0.2
-    }
-   ],
-   "signals": []
-  },
-  {
-   "code": "058470",
-   "name": "리노공업",
-   "price": 56000.0,
-   "base": "20261218",
-   "sa_at": "2026-12-19 15:53",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 54,700원 → 저녁 8시 54,900원 (+0.4%)"
-   ],
-   "lines": [
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 56400.0,
-     "status": "접근",
-     "dist_pct": 0.71
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 69000.0,
-     "status": "대기",
-     "dist_pct": 23.21,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 58300.0,
-     "status": "대기",
-     "dist_pct": 4.11
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 54200.0,
-     "status": "대기",
-     "dist_pct": -3.21
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 50115.0,
-     "status": "대기",
-     "dist_pct": -10.51
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 43150.0,
-     "status": "대기",
-     "dist_pct": -22.95
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 54700.0,
-     "status": "기준",
-     "dist_pct": -2.32
-    }
-   ],
-   "signals": []
-  },
-  {
-   "code": "005930",
-   "name": "삼성전자",
-   "price": 179400.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 20:31",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 178,100원 → 저녁 8시 177,800원 (-0.2%)"
-   ],
-   "lines": [
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 180900.0,
-     "status": "접근",
-     "dist_pct": 0.84
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 270000.0,
-     "status": "대기",
-     "dist_pct": 50.5,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 210500.0,
-     "status": "대기",
-     "dist_pct": 17.34
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 175900.0,
-     "status": "대기",
-     "dist_pct": -1.95
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 166700.0,
-     "status": "대기",
-     "dist_pct": -7.08
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 166060.0,
-     "status": "대기",
-     "dist_pct": -7.44
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 178100.0,
-     "status": "기준",
-     "dist_pct": -0.72
-    }
-   ],
-   "signals": [
-    "08:30 매수 쪽 4단계 · 3분봉 피봇 ★★★ · 일봉 추세와 반대 — 가산 없음 · 거래량 1.9배"
-   ]
-  },
-  {
-   "code": "101490",
-   "name": "에스앤에스텍",
-   "price": 35150.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 21:07",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 34,450원 → 저녁 8시 34,350원 (-0.3%)"
-   ],
-   "lines": [
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 35500.0,
-     "status": "접근",
-     "dist_pct": 1.0
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 45000.0,
-     "status": "대기",
-     "dist_pct": 28.02,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 39000.0,
-     "status": "대기",
-     "dist_pct": 10.95
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 34050.0,
-     "status": "대기",
-     "dist_pct": -3.13
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 32490.0,
-     "status": "대기",
-     "dist_pct": -7.57
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 30000.0,
-     "status": "대기",
-     "dist_pct": -14.65
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 34450.0,
-     "status": "기준",
-     "dist_pct": -1.99
-    }
-   ],
-   "signals": []
-  },
-  {
-   "code": "200710",
-   "name": "에이디테크놀로지",
-   "price": 17860.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 21:17",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 17,920원 → 저녁 8시 17,870원 (-0.3%)"
-   ],
-   "lines": [
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 17720.0,
-     "status": "접근",
-     "dist_pct": -0.78
-    },
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 28000.0,
-     "status": "대기",
-     "dist_pct": 56.77,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 20200.0,
-     "status": "대기",
-     "dist_pct": 13.1
-    },
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 18270.0,
-     "status": "대기",
-     "dist_pct": 2.3
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 15830.0,
-     "status": "대기",
-     "dist_pct": -11.37
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 13300.0,
-     "status": "대기",
-     "dist_pct": -25.53
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 17920.0,
-     "status": "기준",
-     "dist_pct": 0.34
-    }
-   ],
-   "signals": [
-    "09:00 매수 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 일봉 추세와 같은 방향 · 거래량 1.5배"
+    "09:48 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★★ · 일봉 추세와 반대 — 가산 없음 · 다른 지표도 같은 방향(피봇) · 거래량 2.3배 · 일봉 역추세라 최대 4단",
+    "10:03 매도 쪽 4단계 · 3분봉 피봇 ★★ · 일봉 추세와 반대 — 가산 없음 · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 2.3배"
    ]
   },
   {
    "code": "000220",
    "name": "유유제약",
-   "price": 3785.0,
+   "price": 3805.0,
    "base": "20261218",
    "sa_at": "2026-12-16 21:27",
    "mixed": false,
@@ -1225,16 +294,8 @@
      "label": "전일 고가",
      "side": "up",
      "value": 3805.0,
-     "status": "접근",
-     "dist_pct": 0.53
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 3750.0,
-     "status": "접근",
-     "dist_pct": -0.92
+     "status": "충족",
+     "dist_pct": 0.0
     },
     {
      "key": "sa_tp1",
@@ -1242,7 +303,7 @@
      "side": "up",
      "value": 4114.0,
      "status": "대기",
-     "dist_pct": 8.69,
+     "dist_pct": 8.12,
      "note": "대체 +8%"
     },
     {
@@ -1251,7 +312,15 @@
      "side": "up",
      "value": 3890.0,
      "status": "대기",
-     "dist_pct": 2.77
+     "dist_pct": 2.23
+    },
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 3750.0,
+     "status": "대기",
+     "dist_pct": -1.45
     },
     {
      "key": "sa_stop",
@@ -1259,7 +328,7 @@
      "side": "down",
      "value": 3726.0,
      "status": "대기",
-     "dist_pct": -1.56
+     "dist_pct": -2.08
     },
     {
      "key": "lo20",
@@ -1267,7 +336,7 @@
      "side": "down",
      "value": 3625.0,
      "status": "대기",
-     "dist_pct": -4.23
+     "dist_pct": -4.73
     },
     {
      "key": "close",
@@ -1275,15 +344,967 @@
      "side": "ref",
      "value": 3780.0,
      "status": "기준",
-     "dist_pct": -0.13
+     "dist_pct": -0.66
     }
    ],
    "signals": []
   },
   {
+   "code": "007660",
+   "name": "이수페타시스",
+   "price": 77000.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 20:25",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 77,700원 → 저녁 8시 77,700원 (거의 같음)"
+   ],
+   "lines": [
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 77200.0,
+     "status": "충족",
+     "dist_pct": 0.26
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 120000.0,
+     "status": "대기",
+     "dist_pct": 55.84,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 88000.0,
+     "status": "대기",
+     "dist_pct": 14.29
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 80300.0,
+     "status": "대기",
+     "dist_pct": 4.29
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 72728.0,
+     "status": "대기",
+     "dist_pct": -5.55
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 63200.0,
+     "status": "대기",
+     "dist_pct": -17.92
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 77700.0,
+     "status": "기준",
+     "dist_pct": 0.91
+    }
+   ],
+   "signals": [
+    "10:00 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 다른 지표도 같은 방향(피봇) · 거래량 1.7배"
+   ]
+  },
+  {
+   "code": "039490",
+   "name": "키움증권",
+   "price": 245500.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 20:48",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 236,500원 → 저녁 8시 240,500원 (+1.7%)"
+   ],
+   "lines": [
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 242500.0,
+     "status": "충족",
+     "dist_pct": -1.22
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 294000.0,
+     "status": "대기",
+     "dist_pct": 19.76,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 262500.0,
+     "status": "대기",
+     "dist_pct": 6.92
+    },
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 234500.0,
+     "status": "대기",
+     "dist_pct": -4.48
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 215915.0,
+     "status": "대기",
+     "dist_pct": -12.05
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 183000.0,
+     "status": "대기",
+     "dist_pct": -25.46
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 236500.0,
+     "status": "기준",
+     "dist_pct": -3.67
+    }
+   ],
+   "signals": [
+    "09:54 매도 쪽 4단계 · 3분봉 피봇 ★★★ · 일봉 추세와 반대 — 가산 없음 · 다른 지표도 같은 방향(윌리엄스%R)",
+    "09:54 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★★ · 일봉 추세와 반대 — 가산 없음 · 다른 지표도 같은 방향(피봇)"
+   ]
+  },
+  {
+   "code": "352820",
+   "name": "하이브",
+   "price": 169900.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 20:36",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 169,800원 → 저녁 8시 170,600원 (+0.5%)"
+   ],
+   "lines": [
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 169955.0,
+     "status": "충족",
+     "dist_pct": 0.03
+    },
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 169600.0,
+     "status": "접근",
+     "dist_pct": -0.18
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 250000.0,
+     "status": "대기",
+     "dist_pct": 47.15,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 196000.0,
+     "status": "대기",
+     "dist_pct": 15.36
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 173400.0,
+     "status": "대기",
+     "dist_pct": 2.06
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 166100.0,
+     "status": "대기",
+     "dist_pct": -2.24
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 169800.0,
+     "status": "기준",
+     "dist_pct": -0.06
+    }
+   ],
+   "signals": [
+    "09:06 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 다른 지표도 같은 방향(피봇) · 거래량 4.0배",
+    "09:09 매도 쪽 5단계 · 3분봉 피봇 ★★★ · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 2.5배"
+   ]
+  },
+  {
+   "code": "010060",
+   "name": "OCI홀딩스",
+   "price": 182900.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 21:19",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 184,100원 → 저녁 8시 184,800원 (+0.4%)"
+   ],
+   "lines": [
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 182100.0,
+     "status": "접근",
+     "dist_pct": -0.44
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 300000.0,
+     "status": "대기",
+     "dist_pct": 64.02,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 212000.0,
+     "status": "대기",
+     "dist_pct": 15.91
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 195700.0,
+     "status": "대기",
+     "dist_pct": 7.0
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 172940.0,
+     "status": "대기",
+     "dist_pct": -5.45
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 143300.0,
+     "status": "대기",
+     "dist_pct": -21.65
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 184100.0,
+     "status": "기준",
+     "dist_pct": 0.66
+    }
+   ],
+   "signals": []
+  },
+  {
+   "code": "096770",
+   "name": "SK이노베이션",
+   "price": 92300.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 21:10",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 92,000원 → 저녁 8시 92,600원 (+0.7%)"
+   ],
+   "lines": [
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 93100.0,
+     "status": "접근",
+     "dist_pct": 0.87
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 175000.0,
+     "status": "대기",
+     "dist_pct": 89.6,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 102200.0,
+     "status": "대기",
+     "dist_pct": 10.73
+    },
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 91200.0,
+     "status": "대기",
+     "dist_pct": -1.19
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 88600.0,
+     "status": "대기",
+     "dist_pct": -4.01
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 86828.0,
+     "status": "대기",
+     "dist_pct": -5.93
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 92000.0,
+     "status": "기준",
+     "dist_pct": -0.33
+    }
+   ],
+   "signals": []
+  },
+  {
+   "code": "005290",
+   "name": "동진쎄미켐",
+   "price": 35150.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 20:43",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 35,350원 → 저녁 8시 35,300원 (-0.1%)"
+   ],
+   "lines": [
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 35000.0,
+     "status": "접근",
+     "dist_pct": -0.43
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 38800.0,
+     "status": "대기",
+     "dist_pct": 10.38
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 37800.0,
+     "status": "대기",
+     "dist_pct": 7.54,
+     "note": "대체 +8%"
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 35950.0,
+     "status": "대기",
+     "dist_pct": 2.28
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 33447.0,
+     "status": "대기",
+     "dist_pct": -4.84
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 30500.0,
+     "status": "대기",
+     "dist_pct": -13.23
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 35350.0,
+     "status": "기준",
+     "dist_pct": 0.57
+    }
+   ],
+   "signals": [
+    "09:09 매도 쪽 5단계 · 3분봉 피봇 ★★★ · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 3.0배"
+   ]
+  },
+  {
+   "code": "034020",
+   "name": "두산에너빌리티",
+   "price": 51800.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 21:03",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 50,400원 → 저녁 8시 51,200원 (+1.6%)"
+   ],
+   "lines": [
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 52000.0,
+     "status": "접근",
+     "dist_pct": 0.39
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 80000.0,
+     "status": "대기",
+     "dist_pct": 54.44,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 55900.0,
+     "status": "대기",
+     "dist_pct": 7.92
+    },
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 49400.0,
+     "status": "대기",
+     "dist_pct": -4.63
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 45620.0,
+     "status": "대기",
+     "dist_pct": -11.93
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 38400.0,
+     "status": "대기",
+     "dist_pct": -25.87
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 50400.0,
+     "status": "기준",
+     "dist_pct": -2.7
+    }
+   ],
+   "signals": [
+    "09:06 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 일봉 추세와 같은 방향 · 거래량 3.3배",
+    "09:48 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(피봇)"
+   ]
+  },
+  {
+   "code": "004990",
+   "name": "롯데지주",
+   "price": 25150.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 21:25",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 24,850원 → 저녁 8시 24,900원 (+0.2%)"
+   ],
+   "lines": [
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 25250.0,
+     "status": "접근",
+     "dist_pct": 0.4
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 33000.0,
+     "status": "대기",
+     "dist_pct": 31.21,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 28600.0,
+     "status": "대기",
+     "dist_pct": 13.72
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 24875.0,
+     "status": "대기",
+     "dist_pct": -1.09
+    },
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 24450.0,
+     "status": "대기",
+     "dist_pct": -2.78
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 21100.0,
+     "status": "대기",
+     "dist_pct": -16.1
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 24850.0,
+     "status": "기준",
+     "dist_pct": -1.19
+    }
+   ],
+   "signals": [
+    "09:18 매수 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 일봉 추세와 반대 — 가산 없음 · 다른 지표도 같은 방향(피봇) · 거래량 2.9배",
+    "09:30 매수 쪽 4단계 · 3분봉 피봇 ★★ · 일봉 추세와 반대 — 가산 없음 · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 2.0배"
+   ]
+  },
+  {
+   "code": "005930",
+   "name": "삼성전자",
+   "price": 177600.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 20:31",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 178,100원 → 저녁 8시 177,800원 (-0.2%)"
+   ],
+   "lines": [
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 175900.0,
+     "status": "접근",
+     "dist_pct": -0.96
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 270000.0,
+     "status": "대기",
+     "dist_pct": 52.03,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 210500.0,
+     "status": "대기",
+     "dist_pct": 18.52
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 180900.0,
+     "status": "대기",
+     "dist_pct": 1.86
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 166700.0,
+     "status": "대기",
+     "dist_pct": -6.14
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 166060.0,
+     "status": "대기",
+     "dist_pct": -6.5
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 178100.0,
+     "status": "기준",
+     "dist_pct": 0.28
+    }
+   ],
+   "signals": [
+    "10:00 매도 쪽 4단계 · 3분봉 피봇 ★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(윌리엄스%R)",
+    "10:03 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(피봇)"
+   ]
+  },
+  {
+   "code": "101490",
+   "name": "에스앤에스텍",
+   "price": 34350.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 21:07",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 34,450원 → 저녁 8시 34,350원 (-0.3%)"
+   ],
+   "lines": [
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 34050.0,
+     "status": "접근",
+     "dist_pct": -0.87
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 45000.0,
+     "status": "대기",
+     "dist_pct": 31.0,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 39000.0,
+     "status": "대기",
+     "dist_pct": 13.54
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 35500.0,
+     "status": "대기",
+     "dist_pct": 3.35
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 32490.0,
+     "status": "대기",
+     "dist_pct": -5.41
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 30000.0,
+     "status": "대기",
+     "dist_pct": -12.66
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 34450.0,
+     "status": "기준",
+     "dist_pct": 0.29
+    }
+   ],
+   "signals": [
+    "09:06 매도 쪽 5단계 · 3분봉 피봇 ★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 2.2배"
+   ]
+  },
+  {
+   "code": "200710",
+   "name": "에이디테크놀로지",
+   "price": 17770.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 21:17",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 17,920원 → 저녁 8시 17,870원 (-0.3%)"
+   ],
+   "lines": [
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 17720.0,
+     "status": "접근",
+     "dist_pct": -0.28
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 28000.0,
+     "status": "대기",
+     "dist_pct": 57.57,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 20200.0,
+     "status": "대기",
+     "dist_pct": 13.67
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 18270.0,
+     "status": "대기",
+     "dist_pct": 2.81
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 15830.0,
+     "status": "대기",
+     "dist_pct": -10.92
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 13300.0,
+     "status": "대기",
+     "dist_pct": -25.15
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 17920.0,
+     "status": "기준",
+     "dist_pct": 0.84
+    }
+   ],
+   "signals": [
+    "09:54 매도 쪽 4단계 · 3분봉 피봇 ★★ · 일봉 추세와 반대 — 가산 없음 · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 1.6배",
+    "09:54 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★★ · 일봉 추세와 반대 — 가산 없음 · 다른 지표도 같은 방향(피봇) · 거래량 1.6배 · 일봉 역추세라 최대 4단"
+   ]
+  },
+  {
+   "code": "000100",
+   "name": "유한양행",
+   "price": 75300.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 20:58",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 74,800원 → 저녁 8시 75,100원 (+0.4%)"
+   ],
+   "lines": [
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 74700.0,
+     "status": "접근",
+     "dist_pct": -0.8
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 100000.0,
+     "status": "대기",
+     "dist_pct": 32.8,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 84300.0,
+     "status": "대기",
+     "dist_pct": 11.95
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 76300.0,
+     "status": "대기",
+     "dist_pct": 1.33
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 74400.0,
+     "status": "대기",
+     "dist_pct": -1.2
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 72912.0,
+     "status": "대기",
+     "dist_pct": -3.17
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 74800.0,
+     "status": "기준",
+     "dist_pct": -0.66
+    }
+   ],
+   "signals": [
+    "09:06 매도 쪽 4단계 · 3분봉 피봇 ★★ · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 5.0배",
+    "09:09 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 다른 지표도 같은 방향(피봇) · 거래량 2.0배"
+   ]
+  },
+  {
+   "code": "267260",
+   "name": "HD현대일렉트릭",
+   "price": 556000.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 20:53",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 549,000원 → 저녁 8시 554,000원 (+0.9%)"
+   ],
+   "lines": [
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 650000.0,
+     "status": "대기",
+     "dist_pct": 16.91,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 619000.0,
+     "status": "대기",
+     "dist_pct": 11.33
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 566000.0,
+     "status": "대기",
+     "dist_pct": 1.8
+    },
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 541000.0,
+     "status": "대기",
+     "dist_pct": -2.7
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 488047.0,
+     "status": "대기",
+     "dist_pct": -12.22
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 366500.0,
+     "status": "대기",
+     "dist_pct": -34.08
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 549000.0,
+     "status": "기준",
+     "dist_pct": -1.26
+    }
+   ],
+   "signals": [
+    "09:12 매도 쪽 4단계 · 3분봉 피봇 ★★★ · 다른 지표도 같은 방향(윌리엄스%R)"
+   ]
+  },
+  {
    "code": "329180",
    "name": "HD현대중공업",
-   "price": 275000.0,
+   "price": 274000.0,
    "base": "20261218",
    "sa_at": "2026-12-16 20:33",
    "mixed": false,
@@ -1297,7 +1318,7 @@
      "side": "up",
      "value": 530000.0,
      "status": "대기",
-     "dist_pct": 92.73,
+     "dist_pct": 93.43,
      "note": "애널 목표가"
     },
     {
@@ -1306,7 +1327,7 @@
      "side": "up",
      "value": 282000.0,
      "status": "대기",
-     "dist_pct": 2.55
+     "dist_pct": 2.92
     },
     {
      "key": "high",
@@ -1314,7 +1335,7 @@
      "side": "up",
      "value": 282000.0,
      "status": "대기",
-     "dist_pct": 2.55
+     "dist_pct": 2.92
     },
     {
      "key": "low",
@@ -1322,7 +1343,7 @@
      "side": "down",
      "value": 260500.0,
      "status": "대기",
-     "dist_pct": -5.27
+     "dist_pct": -4.93
     },
     {
      "key": "sa_stop",
@@ -1330,7 +1351,7 @@
      "side": "down",
      "value": 254222.0,
      "status": "대기",
-     "dist_pct": -7.56
+     "dist_pct": -7.22
     },
     {
      "key": "lo20",
@@ -1338,7 +1359,7 @@
      "side": "down",
      "value": 235500.0,
      "status": "대기",
-     "dist_pct": -14.36
+     "dist_pct": -14.05
     },
     {
      "key": "close",
@@ -1346,17 +1367,15 @@
      "side": "ref",
      "value": 275000.0,
      "status": "기준",
-     "dist_pct": 0.0
+     "dist_pct": 0.36
     }
    ],
-   "signals": [
-    "09:00 매도 쪽 5단계 · 3분봉 피봇 ★★★ · 일봉 추세와 같은 방향 · 거래량 2.5배"
-   ]
+   "signals": []
   },
   {
    "code": "403870",
    "name": "HPSP",
-   "price": 44150.0,
+   "price": 43800.0,
    "base": "20261218",
    "sa_at": "2026-12-16 21:02",
    "mixed": false,
@@ -1370,7 +1389,7 @@
      "side": "up",
      "value": 45950.0,
      "status": "대기",
-     "dist_pct": 4.08
+     "dist_pct": 4.91
     },
     {
      "key": "high",
@@ -1378,7 +1397,7 @@
      "side": "up",
      "value": 44850.0,
      "status": "대기",
-     "dist_pct": 1.59
+     "dist_pct": 2.4
     },
     {
      "key": "low",
@@ -1386,7 +1405,7 @@
      "side": "down",
      "value": 42800.0,
      "status": "대기",
-     "dist_pct": -3.06
+     "dist_pct": -2.28
     },
     {
      "key": "sa_stop",
@@ -1394,7 +1413,7 @@
      "side": "down",
      "value": 39385.0,
      "status": "대기",
-     "dist_pct": -10.79
+     "dist_pct": -10.08
     },
     {
      "key": "lo20",
@@ -1402,7 +1421,7 @@
      "side": "down",
      "value": 36400.0,
      "status": "대기",
-     "dist_pct": -17.55
+     "dist_pct": -16.89
     },
     {
      "key": "close",
@@ -1410,15 +1429,17 @@
      "side": "ref",
      "value": 43100.0,
      "status": "기준",
-     "dist_pct": -2.38
+     "dist_pct": -1.6
     }
    ],
-   "signals": []
+   "signals": [
+    "10:00 매도 쪽 4단계 · 3분봉 피봇 ★★★ · 일봉 추세와 반대 — 가산 없음 · 다른 지표도 같은 방향(윌리엄스%R)"
+   ]
   },
   {
    "code": "095340",
    "name": "ISC",
-   "price": 121000.0,
+   "price": 120300.0,
    "base": "20261218",
    "sa_at": "2026-12-16 21:15",
    "mixed": false,
@@ -1432,7 +1453,7 @@
      "side": "up",
      "value": 147000.0,
      "status": "대기",
-     "dist_pct": 21.49,
+     "dist_pct": 22.19,
      "note": "애널 목표가"
     },
     {
@@ -1441,7 +1462,7 @@
      "side": "up",
      "value": 143000.0,
      "status": "대기",
-     "dist_pct": 18.18
+     "dist_pct": 18.87
     },
     {
      "key": "high",
@@ -1449,7 +1470,7 @@
      "side": "up",
      "value": 122900.0,
      "status": "대기",
-     "dist_pct": 1.57
+     "dist_pct": 2.16
     },
     {
      "key": "low",
@@ -1457,7 +1478,7 @@
      "side": "down",
      "value": 117600.0,
      "status": "대기",
-     "dist_pct": -2.81
+     "dist_pct": -2.24
     },
     {
      "key": "sa_stop",
@@ -1465,7 +1486,7 @@
      "side": "down",
      "value": 109630.0,
      "status": "대기",
-     "dist_pct": -9.4
+     "dist_pct": -8.87
     },
     {
      "key": "lo20",
@@ -1473,7 +1494,7 @@
      "side": "down",
      "value": 102300.0,
      "status": "대기",
-     "dist_pct": -15.45
+     "dist_pct": -14.96
     },
     {
      "key": "close",
@@ -1481,7 +1502,81 @@
      "side": "ref",
      "value": 118600.0,
      "status": "기준",
-     "dist_pct": -1.98
+     "dist_pct": -1.41
+    }
+   ],
+   "signals": [
+    "10:00 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(피봇)",
+    "10:03 매도 쪽 4단계 · 3분봉 피봇 ★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(윌리엄스%R)"
+   ]
+  },
+  {
+   "code": "105560",
+   "name": "KB금융",
+   "price": 139300.0,
+   "base": "20261218",
+   "sa_at": "2026-12-16 21:09",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 137,500원 → 저녁 8시 138,200원 (+0.5%)"
+   ],
+   "lines": [
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 205000.0,
+     "status": "대기",
+     "dist_pct": 47.16,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 157500.0,
+     "status": "대기",
+     "dist_pct": 13.07
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 140800.0,
+     "status": "대기",
+     "dist_pct": 1.08
+    },
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 137100.0,
+     "status": "대기",
+     "dist_pct": -1.58
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 129200.0,
+     "status": "대기",
+     "dist_pct": -7.25
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 128100.0,
+     "status": "대기",
+     "dist_pct": -8.04
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 137500.0,
+     "status": "기준",
+     "dist_pct": -1.29
     }
    ],
    "signals": []
@@ -1489,7 +1584,7 @@
   {
    "code": "373220",
    "name": "LG에너지솔루션",
-   "price": 354500.0,
+   "price": 356500.0,
    "base": "20261218",
    "sa_at": "2026-12-16 20:51",
    "mixed": false,
@@ -1503,7 +1598,7 @@
      "side": "up",
      "value": 480000.0,
      "status": "대기",
-     "dist_pct": 35.4,
+     "dist_pct": 34.64,
      "note": "애널 목표가"
     },
     {
@@ -1512,7 +1607,7 @@
      "side": "up",
      "value": 364500.0,
      "status": "대기",
-     "dist_pct": 2.82
+     "dist_pct": 2.24
     },
     {
      "key": "high",
@@ -1520,7 +1615,7 @@
      "side": "up",
      "value": 362000.0,
      "status": "대기",
-     "dist_pct": 2.12
+     "dist_pct": 1.54
     },
     {
      "key": "low",
@@ -1528,7 +1623,7 @@
      "side": "down",
      "value": 349500.0,
      "status": "대기",
-     "dist_pct": -1.41
+     "dist_pct": -1.96
     },
     {
      "key": "sa_stop",
@@ -1536,7 +1631,7 @@
      "side": "down",
      "value": 326857.0,
      "status": "대기",
-     "dist_pct": -7.8
+     "dist_pct": -8.32
     },
     {
      "key": "lo20",
@@ -1544,7 +1639,7 @@
      "side": "down",
      "value": 286000.0,
      "status": "대기",
-     "dist_pct": -19.32
+     "dist_pct": -19.78
     },
     {
      "key": "close",
@@ -1552,81 +1647,7 @@
      "side": "ref",
      "value": 352500.0,
      "status": "기준",
-     "dist_pct": -0.56
-    }
-   ],
-   "signals": [
-    "09:00 매도 쪽 5단계 · 3분봉 윌리엄스%R ★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(피봇) · 거래량 19.8배",
-    "09:03 매도 쪽 5단계 · 3분봉 피봇 ★★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 4.4배"
-   ]
-  },
-  {
-   "code": "010060",
-   "name": "OCI홀딩스",
-   "price": 184800.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 21:19",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 184,100원 → 저녁 8시 184,800원 (+0.4%)"
-   ],
-   "lines": [
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 300000.0,
-     "status": "대기",
-     "dist_pct": 62.34,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 212000.0,
-     "status": "대기",
-     "dist_pct": 14.72
-    },
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 195700.0,
-     "status": "대기",
-     "dist_pct": 5.9
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 182100.0,
-     "status": "대기",
-     "dist_pct": -1.46
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 172940.0,
-     "status": "대기",
-     "dist_pct": -6.42
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 143300.0,
-     "status": "대기",
-     "dist_pct": -22.46
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 184100.0,
-     "status": "기준",
-     "dist_pct": -0.38
+     "dist_pct": -1.12
     }
    ],
    "signals": []
@@ -1634,7 +1655,7 @@
   {
    "code": "327260",
    "name": "RF머트리얼즈",
-   "price": 35800.0,
+   "price": 36500.0,
    "base": "20261218",
    "sa_at": "2026-12-16 20:56",
    "mixed": false,
@@ -1648,7 +1669,7 @@
      "side": "up",
      "value": 37200.0,
      "status": "대기",
-     "dist_pct": 3.91
+     "dist_pct": 1.92
     },
     {
      "key": "high",
@@ -1656,7 +1677,7 @@
      "side": "up",
      "value": 37200.0,
      "status": "대기",
-     "dist_pct": 3.91
+     "dist_pct": 1.92
     },
     {
      "key": "low",
@@ -1664,7 +1685,7 @@
      "side": "down",
      "value": 34250.0,
      "status": "대기",
-     "dist_pct": -4.33
+     "dist_pct": -6.16
     },
     {
      "key": "sa_stop",
@@ -1672,7 +1693,7 @@
      "side": "down",
      "value": 27919.0,
      "status": "대기",
-     "dist_pct": -22.01
+     "dist_pct": -23.51
     },
     {
      "key": "lo20",
@@ -1680,7 +1701,7 @@
      "side": "down",
      "value": 24600.0,
      "status": "대기",
-     "dist_pct": -31.28
+     "dist_pct": -32.6
     },
     {
      "key": "close",
@@ -1688,7 +1709,7 @@
      "side": "ref",
      "value": 35900.0,
      "status": "기준",
-     "dist_pct": 0.28
+     "dist_pct": -1.64
     }
    ],
    "signals": []
@@ -1696,7 +1717,7 @@
   {
    "code": "000660",
    "name": "SK하이닉스",
-   "price": 1233000.0,
+   "price": 1208000.0,
    "base": "20261218",
    "sa_at": "2026-12-16 20:46",
    "mixed": false,
@@ -1710,7 +1731,7 @@
      "side": "up",
      "value": 2300000.0,
      "status": "대기",
-     "dist_pct": 86.54,
+     "dist_pct": 90.4,
      "note": "애널 목표가"
     },
     {
@@ -1719,7 +1740,7 @@
      "side": "up",
      "value": 1431000.0,
      "status": "대기",
-     "dist_pct": 16.06
+     "dist_pct": 18.46
     },
     {
      "key": "high",
@@ -1727,7 +1748,7 @@
      "side": "up",
      "value": 1267000.0,
      "status": "대기",
-     "dist_pct": 2.76
+     "dist_pct": 4.88
     },
     {
      "key": "low",
@@ -1735,7 +1756,7 @@
      "side": "down",
      "value": 1194000.0,
      "status": "대기",
-     "dist_pct": -3.16
+     "dist_pct": -1.16
     },
     {
      "key": "sa_stop",
@@ -1743,7 +1764,7 @@
      "side": "down",
      "value": 1120050.0,
      "status": "대기",
-     "dist_pct": -9.16
+     "dist_pct": -7.28
     },
     {
      "key": "lo20",
@@ -1751,7 +1772,7 @@
      "side": "down",
      "value": 1022000.0,
      "status": "대기",
-     "dist_pct": -17.11
+     "dist_pct": -15.4
     },
     {
      "key": "close",
@@ -1759,17 +1780,88 @@
      "side": "ref",
      "value": 1225000.0,
      "status": "기준",
-     "dist_pct": -0.65
+     "dist_pct": 1.41
+    }
+   ],
+   "signals": []
+  },
+  {
+   "code": "058470",
+   "name": "리노공업",
+   "price": 55000.0,
+   "base": "20261218",
+   "sa_at": "2026-12-19 15:53",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 54,700원 → 저녁 8시 54,900원 (+0.4%)"
+   ],
+   "lines": [
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 69000.0,
+     "status": "대기",
+     "dist_pct": 25.45,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 58300.0,
+     "status": "대기",
+     "dist_pct": 6.0
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 56400.0,
+     "status": "대기",
+     "dist_pct": 2.55
+    },
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 54200.0,
+     "status": "대기",
+     "dist_pct": -1.45
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 50115.0,
+     "status": "대기",
+     "dist_pct": -8.88
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 43150.0,
+     "status": "대기",
+     "dist_pct": -21.55
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 54700.0,
+     "status": "기준",
+     "dist_pct": -0.55
     }
    ],
    "signals": [
-    "09:00 매도 쪽 4단계 · 3분봉 피봇 ★★★ · 거래량 4.9배"
+    "09:09 매도 쪽 4단계 · 3분봉 피봇 ★★ · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 1.9배"
    ]
   },
   {
    "code": "354320",
    "name": "알멕",
-   "price": 54500.0,
+   "price": 52900.0,
    "base": "20261218",
    "sa_at": "2026-12-16 21:23",
    "mixed": false,
@@ -1783,7 +1875,7 @@
      "side": "up",
      "value": 58200.0,
      "status": "대기",
-     "dist_pct": 6.79
+     "dist_pct": 10.02
     },
     {
      "key": "sa_tp1",
@@ -1791,7 +1883,7 @@
      "side": "up",
      "value": 57240.0,
      "status": "대기",
-     "dist_pct": 5.03,
+     "dist_pct": 8.2,
      "note": "대체 +8%"
     },
     {
@@ -1800,7 +1892,7 @@
      "side": "up",
      "value": 56100.0,
      "status": "대기",
-     "dist_pct": 2.94
+     "dist_pct": 6.05
     },
     {
      "key": "low",
@@ -1808,7 +1900,7 @@
      "side": "down",
      "value": 51800.0,
      "status": "대기",
-     "dist_pct": -4.95
+     "dist_pct": -2.08
     },
     {
      "key": "sa_stop",
@@ -1816,7 +1908,7 @@
      "side": "down",
      "value": 45521.0,
      "status": "대기",
-     "dist_pct": -16.48
+     "dist_pct": -13.95
     },
     {
      "key": "lo20",
@@ -1824,7 +1916,7 @@
      "side": "down",
      "value": 26500.0,
      "status": "대기",
-     "dist_pct": -51.38
+     "dist_pct": -49.91
     },
     {
      "key": "close",
@@ -1832,151 +1924,18 @@
      "side": "ref",
      "value": 52500.0,
      "status": "기준",
-     "dist_pct": -3.67
-    }
-   ],
-   "signals": []
-  },
-  {
-   "code": "074600",
-   "name": "원익QnC",
-   "price": 26400.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 20:39",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 25,900원 → 저녁 8시 25,950원 (+0.2%)"
-   ],
-   "lines": [
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 30050.0,
-     "status": "대기",
-     "dist_pct": 13.83
-    },
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 26700.0,
-     "status": "대기",
-     "dist_pct": 1.14
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 25650.0,
-     "status": "대기",
-     "dist_pct": -2.84
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 24272.0,
-     "status": "대기",
-     "dist_pct": -8.06
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 22900.0,
-     "status": "대기",
-     "dist_pct": -13.26
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 25900.0,
-     "status": "기준",
-     "dist_pct": -1.89
+     "dist_pct": -0.76
     }
    ],
    "signals": [
-    "08:06 매수 쪽 4단계 · 3분봉 피봇 ★★★ · 일봉 추세와 같은 방향",
-    "08:30 매수 쪽 4단계 · 3분봉 피봇 ★★★ · 일봉 추세와 같은 방향"
+    "09:57 매도 쪽 4단계 · 3분봉 피봇 ★★ · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 1.6배",
+    "09:57 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 다른 지표도 같은 방향(피봇) · 거래량 1.6배"
    ]
-  },
-  {
-   "code": "007660",
-   "name": "이수페타시스",
-   "price": 79300.0,
-   "base": "20261218",
-   "sa_at": "2026-12-16 20:25",
-   "mixed": false,
-   "evening": [
-    "12/18 정규장 종가 77,700원 → 저녁 8시 77,700원 (거의 같음)"
-   ],
-   "lines": [
-    {
-     "key": "sa_tp1",
-     "label": "SA 1차 목표",
-     "side": "up",
-     "value": 120000.0,
-     "status": "대기",
-     "dist_pct": 51.32,
-     "note": "애널 목표가"
-    },
-    {
-     "key": "hi20",
-     "label": "20일 고가",
-     "side": "up",
-     "value": 88000.0,
-     "status": "대기",
-     "dist_pct": 10.97
-    },
-    {
-     "key": "high",
-     "label": "전일 고가",
-     "side": "up",
-     "value": 80300.0,
-     "status": "대기",
-     "dist_pct": 1.26
-    },
-    {
-     "key": "low",
-     "label": "전일 저가",
-     "side": "down",
-     "value": 77200.0,
-     "status": "대기",
-     "dist_pct": -2.65
-    },
-    {
-     "key": "sa_stop",
-     "label": "SA 손절가",
-     "side": "down",
-     "value": 72728.0,
-     "status": "대기",
-     "dist_pct": -8.29
-    },
-    {
-     "key": "lo20",
-     "label": "20일 저가",
-     "side": "down",
-     "value": 63200.0,
-     "status": "대기",
-     "dist_pct": -20.3
-    },
-    {
-     "key": "close",
-     "label": "전일 종가",
-     "side": "ref",
-     "value": 77700.0,
-     "status": "기준",
-     "dist_pct": -2.02
-    }
-   ],
-   "signals": []
   },
   {
    "code": "067310",
    "name": "하나마이크론",
-   "price": 24900.0,
+   "price": 24200.0,
    "base": "20261218",
    "sa_at": "2026-12-16 20:37",
    "mixed": false,
@@ -1990,7 +1949,7 @@
      "side": "up",
      "value": 27000.0,
      "status": "대기",
-     "dist_pct": 8.43
+     "dist_pct": 11.57
     },
     {
      "key": "high",
@@ -1998,7 +1957,7 @@
      "side": "up",
      "value": 25250.0,
      "status": "대기",
-     "dist_pct": 1.41
+     "dist_pct": 4.34
     },
     {
      "key": "low",
@@ -2006,7 +1965,7 @@
      "side": "down",
      "value": 23850.0,
      "status": "대기",
-     "dist_pct": -4.22
+     "dist_pct": -1.45
     },
     {
      "key": "sa_stop",
@@ -2014,7 +1973,7 @@
      "side": "down",
      "value": 22270.0,
      "status": "대기",
-     "dist_pct": -10.56
+     "dist_pct": -7.98
     },
     {
      "key": "lo20",
@@ -2022,7 +1981,7 @@
      "side": "down",
      "value": 20150.0,
      "status": "대기",
-     "dist_pct": -19.08
+     "dist_pct": -16.74
     },
     {
      "key": "close",
@@ -2030,10 +1989,87 @@
      "side": "ref",
      "value": 24250.0,
      "status": "기준",
-     "dist_pct": -2.61
+     "dist_pct": 0.21
     }
    ],
-   "signals": []
+   "signals": [
+    "10:00 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(피봇)",
+    "10:03 매도 쪽 4단계 · 3분봉 피봇 ★★ · 일봉 추세와 같은 방향 · 다른 지표도 같은 방향(윌리엄스%R)"
+   ]
+  },
+  {
+   "code": "195870",
+   "name": "해성디에스",
+   "price": 48550.0,
+   "base": "20261218",
+   "sa_at": "2026-12-19 15:57",
+   "mixed": false,
+   "evening": [
+    "12/18 정규장 종가 48,350원 → 저녁 8시 48,400원 (+0.1%)"
+   ],
+   "lines": [
+    {
+     "key": "hi20",
+     "label": "20일 고가",
+     "side": "up",
+     "value": 52500.0,
+     "status": "대기",
+     "dist_pct": 8.14
+    },
+    {
+     "key": "sa_tp1",
+     "label": "SA 1차 목표",
+     "side": "up",
+     "value": 50000.0,
+     "status": "대기",
+     "dist_pct": 2.99,
+     "note": "애널 목표가"
+    },
+    {
+     "key": "high",
+     "label": "전일 고가",
+     "side": "up",
+     "value": 49550.0,
+     "status": "대기",
+     "dist_pct": 2.06
+    },
+    {
+     "key": "low",
+     "label": "전일 저가",
+     "side": "down",
+     "value": 47900.0,
+     "status": "대기",
+     "dist_pct": -1.34
+    },
+    {
+     "key": "sa_stop",
+     "label": "SA 손절가",
+     "side": "down",
+     "value": 43407.0,
+     "status": "대기",
+     "dist_pct": -10.59
+    },
+    {
+     "key": "lo20",
+     "label": "20일 저가",
+     "side": "down",
+     "value": 37000.0,
+     "status": "대기",
+     "dist_pct": -23.79
+    },
+    {
+     "key": "close",
+     "label": "전일 종가",
+     "side": "ref",
+     "value": 48350.0,
+     "status": "기준",
+     "dist_pct": -0.41
+    }
+   ],
+   "signals": [
+    "10:00 매도 쪽 4단계 · 3분봉 피봇 ★★★ · 일봉 추세와 반대 — 가산 없음 · 다른 지표도 같은 방향(윌리엄스%R) · 거래량 2.0배 · 일봉 역추세라 최대 4단",
+    "10:00 매도 쪽 4단계 · 3분봉 윌리엄스%R ★★ · 일봉 추세와 반대 — 가산 없음 · 다른 지표도 같은 방향(피봇) · 거래량 2.0배"
+   ]
   }
  ],
  "events_today": [
@@ -2126,6 +2162,42 @@
    "side": "up",
    "value": 30800.0,
    "price": 31000.0
+  },
+  {
+   "at": "20261221 1004",
+   "code": "007660",
+   "name": "이수페타시스",
+   "line": "전일 저가",
+   "side": "down",
+   "value": 77200.0,
+   "price": 77000.0
+  },
+  {
+   "at": "20261221 1004",
+   "code": "352820",
+   "name": "하이브",
+   "line": "SA 손절가",
+   "side": "down",
+   "value": 169955.0,
+   "price": 169900.0
+  },
+  {
+   "at": "20261221 1004",
+   "code": "074600",
+   "name": "원익QnC",
+   "line": "전일 저가",
+   "side": "down",
+   "value": 25650.0,
+   "price": 25550.0
+  },
+  {
+   "at": "20261221 1004",
+   "code": "000220",
+   "name": "유유제약",
+   "line": "전일 고가",
+   "side": "up",
+   "value": 3805.0,
+   "price": 3805.0
   }
  ]
 }

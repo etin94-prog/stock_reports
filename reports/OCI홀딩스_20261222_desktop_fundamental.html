@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCI홀딩스 펀더멘털 리포트</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','Segoe UI',sans-serif;
+       background:#eef2f7;color:#1e293b;font-size:14px;line-height:1.6}
+  .hero{background:linear-gradient(135deg,#1e3a5f,#2563eb);color:#fff;border-radius:14px;padding:28px 32px;margin-bottom:16px}
+  .hero h1{font-size:26px;margin-bottom:4px}
+  .hero .meta{font-size:13px;color:#93c5fd}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+  .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .card h2{font-size:14px;color:#475569;font-weight:700;border-bottom:1px solid #e2e8f0;
+            padding-bottom:8px;margin-bottom:14px}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .kpi-item{background:#fff;border-radius:10px;padding:16px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .kpi-label{font-size:11px;color:#94a3b8;margin-bottom:4px}
+  .kpi-value{font-size:18px;font-weight:700;color:#2563eb}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{background:#f1f5f9;padding:8px 12px;text-align:right;color:#475569;font-weight:600}
+  th:first-child{text-align:left}
+  td{padding:8px 12px;border-bottom:1px solid #f8fafc;text-align:right}
+  td:first-child{text-align:left;font-weight:500}
+  .news-item{padding:10px 0;border-bottom:1px solid #f1f5f9;display:flex;gap:12px}
+  .news-date{font-size:11px;color:#94a3b8;min-width:80px;padding-top:2px}
+  .news-title{font-size:13px;color:#1e293b}
+  .news-title a{color:inherit;text-decoration:none}
+  .news-title a:hover{color:#2563eb}
+  .analyst-item{background:#f8fafc;border-radius:8px;padding:14px;margin-bottom:10px}
+  .analyst-header{font-size:11px;color:#94a3b8;margin-bottom:4px}
+  .analyst-title{font-size:14px;font-weight:600;margin-bottom:4px}
+  .analyst-title a{color:#1e293b;text-decoration:none}
+  .analyst-tp{font-size:12px;color:#059669;font-weight:600}
+  .tg-item{border-left:3px solid #3b82f6;padding:8px 12px;margin-bottom:10px;background:#eff6ff;border-radius:0 6px 6px 0}
+  .tg-header{font-size:11px;color:#64748b;margin-bottom:4px}
+  .tg-body{font-size:13px;line-height:1.6;white-space:pre-wrap}
+  ul{padding-left:18px;margin:4px 0}
+  li{padding:4px 0}
+  a{color:#2563eb;text-decoration:none}
+  .source-note{font-size:11px;color:#94a3b8;margin-top:8px}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:20px}
+  .score-panel{padding:20px;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+</style></head>
+<body>
+<style>
+#sa-reader{box-sizing:border-box;max-width:960px;margin:8px auto;padding:0 12px;font:14px/1.55 system-ui;color:#163653;background:#f0f6fc;border:1px solid #ccdded;border-radius:12px;text-align:left;overflow-wrap:anywhere}
+#sa-reader summary{cursor:pointer;min-height:44px;padding:10px 0;box-sizing:border-box;font-weight:700}
+#sa-reader input,#sa-reader button{box-sizing:border-box;font:inherit;font-size:16px;padding:9px 12px;border:1px solid #95aec6;background:white;color:#143955;border-radius:9px;min-height:44px;width:100%;margin:3px 0;text-align:left;white-space:normal}
+#sa-reader div{max-height:42vh;overflow:auto;padding:4px}
+#sa-reader output{display:block;padding:4px}
+#sa-reader :focus-visible,body :is(a,button,summary):focus-visible{outline:3px solid #0962b5;outline-offset:2px}
+@media(pointer:coarse),(max-width:760px){
+body :is(button,summary,select,.btn){min-height:44px}
+body button{min-width:44px}
+body :is(.wrap,.card,.page,.mobile-shell,.grid)>*{min-width:0;overflow-wrap:anywhere}
+body :is(.card,.page) table{max-width:100%}
+}
+@media print{#sa-reader{display:none}}
+</style>
+<details id="sa-reader"><summary>OCI홀딩스 · 기업 DR · 20261222 · 저장본 · 목차와 검색</summary>
+<p>가격은 각 자료에 적힌 시각 기준입니다. 거래소가 표시되지 않은 가격은 거래소 미확인입니다. 당일 대응과 일봉 보유 점수는 별도로 읽으세요.</p>
+<input type="search" placeholder="제목 또는 본문에서 찾기" aria-label="보고서 검색">
+<output aria-live="polite"></output><div></div></details>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>OCI홀딩스 <span style="font-size:16px;opacity:.7">(010060)</span>
+      &nbsp;<span style="display:inline-flex;align-items:center;gap:6px;background:#0891b222;border:1.5px solid #0891b2;border-radius:8px;padding:4px 12px;font-size:13px;font-weight:700;color:#0891b2"><span style="font-size:18px">B</span> 52점</span>
+    </h1>
+    <div class="meta">펀더멘털 분석 · 2026년 12월 22일 · DART + Naver + Telegram (0건)</div>
+    <div style="margin-top:14px"><svg viewBox="0 0 680 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:80px;background:#1e3a5f20;border-radius:6px"><polyline points="0,21 11,30 23,25 34,27 46,15 57,10 69,13 80,17 92,23 103,26 115,28 126,51 138,43 149,29 161,42 172,35 184,41 195,47 207,55 218,57 230,57 242,57 253,67 265,53 276,56 288,42 299,39 311,42 322,45 334,44 345,37 357,44 368,46 380,52 391,63 403,65 414,64 426,73 437,80 449,69 461,74 472,68 484,57 495,53 507,47 518,44 530,35 541,46 553,57 564,53 576,55 587,54 599,63 610,53 622,51 633,50 645,48 656,54 668,53 680,55" fill="none" stroke="#1d4ed8" stroke-width="2"/><text x="676" y="14" text-anchor="end" font-size="13" fill="#1d4ed8" font-weight="bold">182,400원 (-20.2%)</text></svg></div>
+  </div>
+
+  <div class="kpi"><div class="kpi-item"><div class="kpi-label">매출액 (2026.09)</div><div class="kpi-value">1.1조</div></div><div class="kpi-item"><div class="kpi-label">영업이익 (2026.09)</div><div class="kpi-value">680억</div></div><div class="kpi-item"><div class="kpi-label">순이익 (2026.09)</div><div class="kpi-value">-271억</div></div><div class="kpi-item"><div class="kpi-label">자본총계</div><div class="kpi-value">4.7조</div></div></div>
+
+  <div class="grid3">
+    <div class="card" style="grid-column:span 2">
+      <h2>재무제표 (억원)</h2>
+      <table><thead><tr><th>계정</th><th>최근</th><th>전기</th><th>전전기</th></tr></thead>
+      <tbody><tr><td>매출액</td><td>10,622</td><td>8,924</td><td>10,232</td></tr>
+<tr><td>영업이익</td><td>109</td><td>1,081</td><td style='color:#dc2626'>-533</td></tr>
+<tr><td>자산총계</td><td>81,428</td><td>82,002</td><td>85,215</td></tr>
+<tr><td>부채총계</td><td>34,582</td><td>33,046</td><td>35,488</td></tr>
+<tr><td>자본총계</td><td>46,846</td><td>46,846</td><td>8,524</td></tr>
+</tbody></table>
+      <div class="source-note">출처: DART 전자공시시스템</div>
+    </div>
+    <div class="score-panel">
+      <div style="font-size:14px;font-weight:700;color:#475569;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:14px">펀더멘털 점수</div>
+      <div style="text-align:center;margin-bottom:16px"><div style="font-size:48px;font-weight:900;color:#0891b2">B</div><div style="font-size:24px;font-weight:700;color:#0891b2">52<span style="font-size:14px;color:#64748b">/100</span></div></div><div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>이익모멘텀</span><span style="font-weight:600">15.0/20</span></div><div style="background:#e2e8f0;border-radius:4px;height:8px"><div style="background:#0891b2;width:75%;height:8px;border-radius:4px;transition:width .3s"></div></div></div><div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>FCF창출력</span><span style="font-weight:600">5.2/20</span></div><div style="background:#e2e8f0;border-radius:4px;height:8px"><div style="background:#0891b2;width:25%;height:8px;border-radius:4px;transition:width .3s"></div></div></div><div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>재무구조</span><span style="font-weight:600">17.6/20</span></div><div style="background:#e2e8f0;border-radius:4px;height:8px"><div style="background:#0891b2;width:88%;height:8px;border-radius:4px;transition:width .3s"></div></div></div><div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>수익성·성장</span><span style="font-weight:600">2.4/20</span></div><div style="background:#e2e8f0;border-radius:4px;height:8px"><div style="background:#0891b2;width:12%;height:8px;border-radius:4px;transition:width .3s"></div></div></div><div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>해자·확장성</span><span style="font-weight:600">9.8/20</span></div><div style="background:#e2e8f0;border-radius:4px;height:8px"><div style="background:#0891b2;width:49%;height:8px;border-radius:4px;transition:width .3s"></div></div></div><div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>정보모멘텀</span><span style="font-weight:600">13.0/20</span></div><div style="background:#e2e8f0;border-radius:4px;height:8px"><div style="background:#0891b2;width:65%;height:8px;border-radius:4px;transition:width .3s"></div></div></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>QoQ 흐름 분석</h2>
+      <div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:12.5px'><thead><tr style='background:#f1f5f9'><th style='padding:5px 6px;text-align:left'>항목(억, 3개월)</th><th style='padding:5px 6px;text-align:right;font-size:11px'>2025.12</th><th style='padding:5px 6px;text-align:right;font-size:11px'>2026.03</th><th style='padding:5px 6px;text-align:right;font-size:11px'>2026.06</th><th style='padding:5px 6px;text-align:right;font-size:11px'>2026.09</th><th style='padding:5px 6px;text-align:center'>QoQ</th></tr></thead><tbody><tr><td style='font-weight:700;font-size:12px'>매출</td><td style='text-align:right;font-size:11.5px'>-</td><td style='text-align:right;font-size:11.5px'>8,924</td><td style='text-align:right;font-size:11.5px'>10,232</td><td style='text-align:right;font-size:12px;font-weight:700'>10,622</td><td style='text-align:center;padding:4px 6px'><span style="color:#dc2626;font-size:11px">▲4%</span></td></tr><tr><td style='font-weight:700;font-size:12px'>영업이익</td><td style='text-align:right;font-size:11.5px'>273</td><td style='text-align:right;font-size:11.5px'>109</td><td style='text-align:right;font-size:11.5px'>1,081</td><td style='text-align:right;font-size:12px;font-weight:700'>680</td><td style='text-align:center;padding:4px 6px'><span style="color:#1d4ed8;font-size:11px">▼37%</span></td></tr><tr><td style='font-weight:700;font-size:12px'>순이익</td><td style='text-align:right;font-size:11.5px'>245</td><td style='text-align:right;font-size:11.5px'>89</td><td style='text-align:right;font-size:11.5px'>597</td><td style='text-align:right;font-size:12px;font-weight:700'>-271</td><td style='text-align:center;padding:4px 6px'><span style="color:#1d4ed8;font-size:11px">▼145%</span></td></tr></tbody></table></div><div style="font-size:11.5px;color:#334155;margin-top:6px">영업현금흐름(2026 3분기 누적) <b>-204억</b> · 같은 기간 매출 대비 -0.7% · 전년 같은 기간 5,722억 (-104%)</div><div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 12px;margin-top:8px;font-size:12.5px;line-height:1.7">• 영업이익 QoQ(Q3 vs Q2 2026) <b style='color:#1d4ed8'>-37%</b> 급감 — 부진 사이클 진입</div>
+      <p style="font-size:12px;color:#64748b;margin-top:10px;padding:8px;background:#f8fafc;border-radius:6px">2026년 3분기 매출은 10,622억으로 2분기보다 3.8% 늘었습니다. 반면 영업이익은 1,081억에서 680억으로 37.1% 줄었고, 당기순이익은 597억에서 -271억으로 적자 전환해 이익이 크게 나빠졌습니다.</p>
+    </div>
+    <div class="card">
+      <h2>해자 · 2030 확장 가능성</h2>
+      <p style="font-size:13px;line-height:1.7;color:#1e293b">OCI홀딩스는 말레이시아(폴리실리콘)와 베트남(웨이퍼)에 중국 밖 생산기지를 갖추고 있습니다. 그래서 미국의 수입 규제 강화 속에서 탈중국 공급망을 가진 업체로 평가받습니다. iM증권은 리포트 제목에서 이 회사를 '미국 고객사의 폴리실리콘 초기 수요 대부분을 흡수할 수 있는 유일한 업체'로 표현했고, 교보증권은 '나 홀로 생존'이라는 제목을 달았습니다.</p>
+      <div style="margin-top:12px;padding:10px 14px;background:#7c3aed11;border:1px solid #7c3aed33;border-radius:8px"><span style="font-size:12px;color:#64748b">추천 포트폴리오 비중</span><br><span style="font-size:22px;font-weight:900;color:#7c3aed">36%</span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h2>최신 뉴스 · 이벤트</h2><div class="news-item"><div class="news-date">2026-12-22</div><div class="news-title"><a href="https://n.news.naver.com/mnews/article/003/0014398029" target="_blank">"미·중 리스크 최악은 지나…반도체 소부장·태양광 눈여겨볼 때"</a><div style="font-size:12px;color:#6b7684">기사 본문 확인</div></div></div>
+<div class="news-item"><div class="news-date">2026-12-17</div><div class="news-title"><a href="https://n.news.naver.com/mnews/article/015/0005367014" target="_blank">OCI, 한달새 28% 껑충…태양광·반도체 쌍끌이</a><div style="font-size:12px;color:#6b7684">기사 본문 확인</div></div></div>
+<div class="news-item"><div class="news-date">2026-12-17</div><div class="news-title"><a href="https://n.news.naver.com/mnews/article/011/0004693848" target="_blank">하이닉스 순매도 1위…‘상위 1%’는 삼전·두산 담았다[주식초고수는...</a><div style="font-size:12px;color:#6b7684">기사 본문 확인</div></div></div>
+<div class="news-item"><div class="news-date">2026-12-17</div><div class="news-title"><a href="https://n.news.naver.com/mnews/article/008/0005456457" target="_blank">美 태양광 모듈값 들썩 "오히려 좋아"…탈중국 밭 일군 '한화·OCI' 미소</a><div style="font-size:12px;color:#6b7684">기사 본문 확인</div></div></div>
+<div class="news-item"><div class="news-date">2026-12-17</div><div class="news-title"><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ZSHdkVlEzcHVIVzlDeFVGV0ctU0U3cWJBYXB1Vkh5cWZCVjFVQ0dxcWpOdzR3LWdWaHVqXzAzRGtJcmVpSld1enpFUktWWFlCQ1JhMnlFVXdVQQ?oc=5" target="_blank">태양광에 반도체까지…폴리실리콘 부활에 웃는 OCI홀딩스 - 한국경제</a><div style="font-size:12px;color:#6b7684">제목·요약만 확인</div></div></div>
+<div class="news-item"><div class="news-date">2026-12-17</div><div class="news-title"><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQU1dMN3k4MHdLbjlGSnozbXMtQUVVUkM3MU1uV2g0aUdWQ3kwSURtbXdoQ0E0VGZZNVFxRTI4U2U1UVYtdE14ZTFFWDFqZ1VQYU01OWM5MVhFYU5CX241ZkdPZmp1all1eHRlcW9ONHB5UzFrUng5NEVwMk83ZnV6ZTRlR2JGXzJTQXd0TmNGT21EMW1QbUNr?oc=5" target="_blank">OCI홀딩스 분석 - 네이버 프리미엄콘텐츠</a><div style="font-size:12px;color:#6b7684">제목·요약만 확인</div></div></div>
+<div class="news-item"><div class="news-date">2026-12-16</div><div class="news-title"><a href="https://n.news.naver.com/mnews/article/016/0002737786" target="_blank">‘K-인버터’로 저가 중국산 공세 맞선다</a><div style="font-size:12px;color:#6b7684">기사 본문 확인</div></div></div>
+<div class="news-item"><div class="news-date">2026-12-15</div><div class="news-title"><a href="https://n.news.naver.com/mnews/article/138/0002252220" target="_blank">OCI홀딩스, 지역 아동 크리스마스 선물부터 헌혈까지…연말 나눔 실천</a><div style="font-size:12px;color:#6b7684">기사 본문 확인</div></div></div>
+<div class="news-item"><div class="news-date">2026-12-14</div><div class="news-title"><a href="https://n.news.naver.com/mnews/article/421/0009343996" target="_blank">"LG엔솔 사태 재발 막자"…재계 '화이트해커·보안' 인재 영입 총력</a><div style="font-size:12px;color:#6b7684">기사 본문 확인</div></div></div>
+<div class="news-item"><div class="news-date">2026-12-14</div><div class="news-title"><a href="https://n.news.naver.com/mnews/article/366/0001211379" target="_blank">한화證 “OCI홀딩스, 비중국 태양광 소재 성장 본격화… 목표가 27만원...</a><div style="font-size:12px;color:#6b7684">기사 본문 확인</div></div></div></div>
+    <div class="card"><h2>DART 공시 · 재무 분석</h2><div style="background:#fff;border:1.5px solid #64748b44;border-left:3px solid #64748b;border-radius:10px;padding:12px 14px;margin-bottom:10px"><div style="font-size:11px;font-weight:800;color:#64748b;margin-bottom:4px">📌 기타 주요 이벤트 · 2026.10.06</div><div style="font-size:13px;font-weight:700;color:#1e293b;margin-bottom:6px">임원ㆍ주요주주특정증권등소유상황보고서</div><div style="font-size:12px;color:#475569;line-height:1.5">💡 기업 지배구조·자본구조 변화. 세부 내용 확인 권장.</div></div><div style="background:#fff;border:1.5px solid #64748b44;border-left:3px solid #64748b;border-radius:10px;padding:12px 14px;margin-bottom:10px"><div style="font-size:11px;font-weight:800;color:#64748b;margin-bottom:4px">📌 기타 주요 이벤트 · 2026.07.02</div><div style="font-size:13px;font-weight:700;color:#1e293b;margin-bottom:6px">임원ㆍ주요주주특정증권등소유상황보고서</div><div style="font-size:12px;color:#475569;line-height:1.5">💡 기업 지배구조·자본구조 변화. 세부 내용 확인 권장.</div></div><div style="background:#fff;border:1.5px solid #64748b44;border-left:3px solid #64748b;border-radius:10px;padding:12px 14px;margin-bottom:10px"><div style="font-size:11px;font-weight:800;color:#64748b;margin-bottom:4px">📌 기타 주요 이벤트 · 2026.07.02</div><div style="font-size:13px;font-weight:700;color:#1e293b;margin-bottom:6px">임원ㆍ주요주주특정증권등소유상황보고서</div><div style="font-size:12px;color:#475569;line-height:1.5">💡 기업 지배구조·자본구조 변화. 세부 내용 확인 권장.</div></div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h2>애널리스트 리포트</h2><div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #86efac;border-left:4px solid #16a34a;border-radius:8px;padding:10px 14px;margin-bottom:10px"><div style="font-size:10px;color:#166534;font-weight:700;margin-bottom:3px">📊 애널리스트 컨센서스 (12/21 기준 · 네이버)</div><div style="font-size:15px;font-weight:800;color:#15803d">목표주가 351,818원</div><div style="font-size:11px;color:#166534;margin-top:2px"> · 컨센서스 의견: <b>매수 (4.00/5)</b></div></div><div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:12px 14px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#7c3aed;margin-bottom:8px">🎯 목표가 컨센서스 추이 — 리포트 19건 · 7개 증권사 누적</div><div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px"><div><div style="font-size:10px;color:#64748b">목표가 변화</div><div style="font-size:17px;font-weight:900;color:#1e293b">351,818 → 351,818 → 351,818 → 351,818 → 351,818원</div></div><div><div style="font-size:10px;color:#64748b">현재가 대비 괴리율</div><div style="font-size:20px;font-weight:900;color:#dc2626">+92.9%</div></div></div><div style="font-size:11px;color:#475569"><span style="color:#1d4ed8;font-weight:800">-78,182원</span> 52회 기록 동안 목표가 -78,182원(-18.2%) — 하향 흐름입니다.</div><div style="margin-top:9px;padding-top:9px;border-top:1px dashed #ddd6fe"><div style="font-size:11px;font-weight:800;color:#7c3aed;margin-bottom:5px">🎯 목표가 적중률 — 60거래일 기준 <span style="color:#1e293b">0/10건 (0%)</span> · 판정 대기 6건</div><table style="width:100%;font-size:10.5px;border-collapse:collapse"></table><div style="font-size:10px;color:#475569;margin-top:5px">평균 제시 +73.3% vs 실제 -14.7% — 제시가 실제보다 <b style="color:#dc2626">+88.0%p</b> 낙관적. 목표가는 선행 지표가 아니라 주가를 따라가는 경향이 있으니 절대 수준보다 <b>상향·하향 방향</b>을 보세요.</div></div></div><div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#2563eb;margin-bottom:6px">📑 최근 리포트 12건 · 증권사 7곳</div><div style="font-size:11px;color:#64748b">리포트 목표가 범위 (평균은 컨센서스 칸 참고)</div><div style="font-size:13px;font-weight:700;color:#475569">300,000~550,000원</div><div style="margin-top:8px"><div style="font-size:10px;color:#64748b;margin-bottom:3px">투자의견 분포 (리포트 12건)</div><div style="display:flex;height:10px;border-radius:5px;overflow:hidden"><div style="width:83%;background:#059669"></div><div style="width:16%;background:#f59e0b"></div><div style="width:1%;background:#dc2626"></div></div><div style="display:flex;gap:8px;font-size:10px;margin-top:2px"><span style="color:#059669">■ 매수 83%</span><span style="color:#f59e0b">■ 중립 16%</span><span style="color:#dc2626">■ 매도 1%</span></div></div></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:6px">💡 주요 투자 포인트 (리포트 제목 분석)</div><div style="font-size:12px;padding:5px 0;border-bottom:1px solid #f1f5f9"><span style="color:#059669;font-weight:700">▲</span> <b style="color:#1e293b">유진투자증권</b> · 목표가 400000원 — 여전히 긍정적, 2027년 본격 성장 전망</div></div><div style="font-size:12px;font-weight:800;color:#64748b;margin:10px 0 5px">🔗 리포트 원문</div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-11-05 · iM증권 · <b style="color:#dc2626">300000원</b></div><a href="https://m.stock.naver.com/investment/research/company/97642" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">미국 고객사의 폴리실리콘 초기 수요 대부분을 흡수할 수 있는 유일한 업체</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-10-30 · 교보증권 · <b style="color:#dc2626">430000원</b></div><a href="https://m.stock.naver.com/investment/research/company/97381" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">3Q26 Review: 나 홀로 생존</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-10-30 · 하나증권 · <b style="color:#dc2626">550000원</b></div><a href="https://m.stock.naver.com/investment/research/company/97368" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">2H26 실적보다 중요한 12월 초 이후 판가 방향성</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-10-30 · 유진투자증권 · <b style="color:#dc2626">400000원</b></div><a href="https://m.stock.naver.com/investment/research/company/97315" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">여전히 긍정적, 2027년 본격 성장 전망</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-10-30 · 미래에셋증권</div><a href="https://m.stock.naver.com/investment/research/company/97271" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">판가 상승은 이제 시작</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-10-15 · 키움증권 · <b style="color:#dc2626">370000원</b></div><a href="https://m.stock.naver.com/investment/research/company/96721" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">고개를 돌려 우주를 바라볼 때</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-07-30 · 삼성증권 · <b style="color:#dc2626">350000원</b></div><a href="https://m.stock.naver.com/investment/research/company/94707" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">2Q26 review - 더 빨리, 더 크게 찾아온 장기 공급 계약</a></div><div style="border-bottom:1px solid #f1f5f9;padding:7px 0"><div style="font-size:10.5px;color:#94a3b8">2026-07-24 · 교보증권 · <b style="color:#dc2626">430000원</b></div><a href="https://m.stock.naver.com/investment/research/company/94473" target="_blank" style="font-size:12.5px;font-weight:600;color:#1e293b;text-decoration:none">2Q26 Review: LTA, 품절입니다</a></div></div>
+    
+<div class="card" style="border:1.5px solid #cbd5e1">
+  <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:9px"><div style="font-size:13px;font-weight:800;color:#0f172a">📐 근거 점검</div><div style="font-size:10px;color:#94a3b8">데이터 교차검증 · 2026-12-22</div></div>
+  <div style="font-size:10.5px;color:#64748b;margin-bottom:9px;line-height:1.6">
+    앞의 판정들에 의견을 더하지 않습니다. <b>서로 엇갈리는 지점</b>과
+    <b>확인되지 않은 것</b>을 드러내 앞 페이지를 읽는 기준을 줍니다.
+  </div>
+  
+  <div style="font-size:10.5px;color:#64748b;line-height:1.65;background:#f8fafc;border-radius:8px;padding:8px 10px;margin-bottom:9px">동사는 1959년 설립, 1976년 상장 후 2023년 베이직케미컬 사업부문을 인적분할하며 OCI 홀딩스를 지주회사로 전환함. 현재 134개 종속회사를 보유하며, 주요 자회사로는 OCI, OCI TerraSus, OCI Enterprises, 디씨알이, 부광약품 등이 있음. 동사는 신재생에너지, 에너지솔루션 등 사업을 영위하며, 안정적인 현금 흐름을 바탕으로 투자 및 신규 사업 발굴을 진행하고 있음.</div>
+
+  <div style="font-size:11.5px;font-weight:800;color:#b45309;margin-bottom:5px">
+    ⚠ 충돌 4건</div>
+  <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 11px;margin-bottom:7px"><div style="font-size:12px;font-weight:800;color:#b45309;margin-bottom:3px">펀더멘털 52점 <span style="opacity:.5">↔</span> 차트(일봉) 27점</div><div style="font-size:11px;color:#475569;line-height:1.55">26점 차 — 펀더멘털은 좋은데 차트가 따라오지 않습니다</div></div><div style="background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 11px;margin-bottom:7px"><div style="font-size:12px;font-weight:800;color:#b45309;margin-bottom:3px">컨센 목표가 +92.9% <span style="opacity:.5">↔</span> 적중률 0% (0/10)</div><div style="font-size:11px;color:#475569;line-height:1.55">평균 제시 +73.3% vs 실제 -14.7% — 괴리를 근거로 쓰기 어렵습니다</div></div><div style="background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 11px;margin-bottom:7px"><div style="font-size:12px;font-weight:800;color:#b45309;margin-bottom:3px">PER 61.3배(최근 4분기) <span style="opacity:.5">↔</span> 피어 중앙값 3.8배(최근 4분기)</div><div style="font-size:11px;color:#475569;line-height:1.55">종목 PER은 피어 중앙값의 16.31배입니다</div></div><div style="background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 11px;margin-bottom:7px"><div style="font-size:12px;font-weight:800;color:#b45309;margin-bottom:3px">52주 고점 대비 -55.9% <span style="opacity:.5">↔</span> PER 61.3배(최근 4분기) 여전히</div><div style="font-size:11px;color:#475569;line-height:1.55">주가가 빠진 만큼 이익 전망도 함께 내려왔다는 뜻입니다</div></div>
+
+  <div style="font-size:11.5px;font-weight:800;color:#047857;margin:11px 0 3px">
+    ✓ 검증된 것 <span style="font-weight:500;color:#94a3b8">— 숫자 · 출처 · 시점</span></div>
+  <div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">PER(최근 4분기)</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">61.32배</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">네이버 2026-12-22</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">PBR(최근 분기)</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">0.87배</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">네이버 2026-12-22</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">배당수익률</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">0.54%</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">네이버 2026-12-22</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">피어 중앙값 PER(최근 4분기, 3종목)</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">3.8배</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">실측 2026-12-22</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">목표가 적중률</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">0/10 (0%)</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">60거래일 백테스트</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid #f1f5f9"><span style="flex:1;font-size:11px;color:#334155">외국인 보유 비중</span><span style="font-size:11.5px;font-weight:800;color:#0f172a;white-space:nowrap">14.98%</span><span style="font-size:9.5px;color:#94a3b8;white-space:nowrap">네이버 2026-12-22</span></div>
+
+  <div style="font-size:11.5px;font-weight:800;color:#64748b;margin:11px 0 3px">
+    ✗ 확인 못 한 것</div>
+  <div style="padding:5px 0;border-bottom:1px dashed #e2e8f0"><div style="font-size:11.5px;font-weight:700;color:#475569">✗ 임원ㆍ주요주주특정증권등소유상황보고서 (2026-10-06)</div><div style="font-size:10.5px;color:#94a3b8;margin-top:1px">제목만 있고 본문이 없습니다 — 지분 변동 성격을 알 수 없습니다</div></div>
+
+  <div style="font-size:11.5px;font-weight:800;color:#1d4ed8;margin:11px 0 3px">
+    ▸ 감지 조건 <span style="font-weight:500;color:#94a3b8">— 전환 0/4 충족</span></div>
+  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:8px 10px">
+    <div style="font-size:10px;font-weight:800;color:#047857;margin-bottom:2px">전환</div>
+    <div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">20일선 회복</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">종가 &gt; 184,665</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">60일선 회복</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">종가 &gt; 194,010</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">커버리지 재개</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">analyst_history 신규 ≥ 1</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">수급 반전</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">외국인 5일 누적 순매수 &gt; 0</span></div>
+    <div style="font-size:10px;font-weight:800;color:#b91c1c;margin:7px 0 2px">악화</div>
+    <div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">52주 저점 근접</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">종가 &lt; 107,321 (52주 저점 100,300원의 107%)</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">수익성 훼손</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">분기 영업이익률이 전년 같은 분기보다 하락</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">목표가 하향</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">목표가 전기 대비 하락</span></div><div style="display:flex;gap:7px;align-items:baseline;padding:3px 0"><span style="color:#cbd5e1;font-size:11px">○</span><span style="flex:1;font-size:11px;color:#334155">외국인 이탈</span><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#64748b;white-space:nowrap">외국인 보유 비중 20일 −3%p</span></div>
+  </div>
+  <div style="font-size:9.5px;color:#94a3b8;margin-top:7px;line-height:1.6">
+    조건은 alarmstock 이 회차마다 평가합니다. 이 페이지는 데이터 종합이며
+    투자 조언이 아닙니다 — 판단과 책임은 본인에게 있습니다.
+  </div>
+</div>
+    <div class="card"><h2>Telegram (0건)</h2><p style='color:#999'>Telegram 데이터 없음</p></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h2>투자 포인트 & 리스크</h2><p style='font-size:12px;font-weight:700;color:#059669;margin-bottom:6px'>투자 포인트</p><ul><li style='color:#059669;padding:4px 0;border-bottom:1px solid #f1f5f9'>미국이 이달 4일부터 무역확장법 232조에 따라 수입 폴리실리콘에 최저수입가격제를 시행하고 있습니다. kg당 21달러보다 싸게 들어오면 그 차액만큼 관세를 매기는 방식입니다. 기사에 따르면 중국산의 가격 경쟁력이 약해져, 말레이시아에 생산기지를 둔 OCI홀딩스가 반사이익을 볼 것이라는 전망이 나옵니다.</li><li style='color:#059669;padding:4px 0;border-bottom:1px solid #f1f5f9'>한국경제 기사에 따르면 회사는 말레이시아 공장의 폴리실리콘 연간 생산능력을 3만5000t에서 2029년까지 7만t으로 늘릴 계획입니다. 베트남 공장의 웨이퍼 생산능력도 올해 2.7GW에서 2029년 11.5GW로 키울 계획입니다. 또 미국 고객사와 맺은 장기공급계약에 따라 내년부터 판매량이 본격적으로 늘어날 것으로 예상된다고 보도되었습니다.</li><li style='color:#059669;padding:4px 0;border-bottom:1px solid #f1f5f9'>분기 매출은 2026년 1분기 8,924억, 2분기 10,232억, 3분기 10,622억으로 계속 늘었습니다. 기사에는 반도체용 폴리실리콘 대규모 공급 계약을 따냈다는 내용도 있습니다. 다만 계약 금액과 상대방은 자료에 나오지 않습니다. 애널리스트 리포트 제목들도 '판가 상승은 이제 시작', '2027년 본격 성장 전망' 등 긍정적인 방향입니다.</li></ul><p style='font-size:12px;font-weight:700;color:#dc2626;margin:10px 0 6px'>리스크 요인</p><ul><li style='color:#dc2626;padding:4px 0;border-bottom:1px solid #f1f5f9'>3분기 영업이익은 680억으로 2분기 1,081억보다 37.1% 줄었습니다. 당기순이익은 2분기 597억에서 3분기 -271억으로 적자로 돌아섰습니다. 적자의 원인은 자료에 나와 있지 않습니다.</li><li style='color:#dc2626;padding:4px 0;border-bottom:1px solid #f1f5f9'>2026년 3분기까지 누적 영업현금흐름이 -204억으로, 영업활동에서 현금이 빠져나간 상태입니다.</li><li style='color:#dc2626;padding:4px 0;border-bottom:1px solid #f1f5f9'>하나증권 리포트 제목('2H26 실적보다 중요한 12월 초 이후 판가 방향성')처럼, 앞으로 판매가격이 어떻게 움직이는지가 핵심 변수로 꼽힙니다. 미국 정책 변화에 영향을 크게 받는 구조라는 점도 고려해야 합니다.</li><li style='color:#dc2626;padding:4px 0;border-bottom:1px solid #f1f5f9'>미국 태양광 모듈 가격이 오르면서 수요가 위축될 수 있다는 우려가 기사에서 언급되었습니다. 다만 같은 기사는 미국태양광산업협회(SEIA)가 설치량 전망을 올렸다고도 전했습니다.</li></ul><p style='font-size:12px;color:#475569;margin-top:10px;padding:8px;background:#f8fafc;border-radius:6px'>애널리스트 컨센서스 목표주가 351,818원 (12/21 기준 네이버)</p>
+  </div>
+
+  <div class="card" style="margin-bottom:16px"><h2>다음 분기 체크포인트</h2><ul><li style="padding:6px 0;border-bottom:1px solid #f1f5f9;color:#334155">4분기 실적에서 당기순이익이 흑자로 돌아오는지, 3분기 순손실의 원인이 무엇이었는지</li><li style="padding:6px 0;border-bottom:1px solid #f1f5f9;color:#334155">누적 영업현금흐름(-204억)이 플러스로 개선되는지</li><li style="padding:6px 0;border-bottom:1px solid #f1f5f9;color:#334155">12월 이후 폴리실리콘 판매가격의 방향과 최저수입가격제 시행 효과가 실제 숫자로 나타나는지</li><li style="padding:6px 0;border-bottom:1px solid #f1f5f9;color:#334155">미국 장기공급계약 물량과 반도체용 폴리실리콘 공급 계약의 구체적인 내용(공시 기준)</li><li style="padding:6px 0;border-bottom:1px solid #f1f5f9;color:#334155">말레이시아·베트남 증설 진행 상황</li><li style="padding:6px 0;border-bottom:1px solid #f1f5f9;color:#334155">자기주식취득신탁계약 해지 결정과 대량보유상황보고서의 세부 내용</li></ul></div>
+
+  <div class="card" style="margin-bottom:24px">
+    <h2>최종 투자 전략</h2><div style="background:#fffbeb;border-left:4px solid #f59e0b;padding:16px;border-radius:0 8px 8px 0"><span style="font-weight:700;color:#f59e0b">중립</span> — OCI홀딩스 최근 실적 (2026년 3분기(3개월, DART)) 기준 매출 10,622억원, 영업이익 680억원 (이익률 6.4%). 강점: 영업이익 전년 동기 (3분기 기준) +227.4% — 이익 개선 사이클 진입. 주요 리스크: 마이너스 영업현금흐름 (2026 3분기 누적) -204억원 (같은 기간 매출 대비 -1%) — 순이익(89억. 컨센서스 목표주가 351,818원(네이버) → 현 주가 대비 매력도 확인 권장. 종합 펀더멘털 점수 52점 기준 [중립] 판단.</div>
+  </div>
+
+</div>
+<script>
+(() => {
+  const panel = document.getElementById('sa-reader');
+  if (!panel || panel.dataset.bound) return;
+  panel.dataset.bound = '1';
+  const input = panel.querySelector('input'), list = panel.querySelector('div');
+  function render() {
+    const query = input.value.trim().toLocaleLowerCase();
+    const selector = query ? 'h1,h2,h3,h4,p,li,td,summary,.phead,.ptitle,.sec-title' :
+      'h1,h2,h3,h4,summary,.phead,.ptitle,.sec-title';
+    const targets = [...document.querySelectorAll(selector)].filter(el =>
+      !panel.contains(el) && !el.closest('[hidden],script,style,template') &&
+      el.textContent.trim() && el.textContent.toLocaleLowerCase().includes(query));
+    list.replaceChildren();
+    panel.querySelector('output').textContent = targets.length+'곳'+(targets.length>100?' · 앞 100곳 표시':'');
+    for (const el of targets.slice(0,100)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = el.textContent.trim().replace(/\s+/g,' ').slice(0,110);
+      button.onclick = () => {
+        for (let p=el.parentElement; p; p=p.parentElement) if (p.tagName==='DETAILS') p.open=true;
+        if (!el.getClientRects().length) {
+          panel.querySelector('output').textContent='다른 보기의 항목입니다. 보기 전환 후 다시 선택하세요.';
+          return;
+        }
+        panel.open = false;
+        el.tabIndex = -1;
+        el.focus({preventScroll:true});
+        el.scrollIntoView({block:'center'});
+      };
+      list.append(button);
+    }
+  }
+  panel.ontoggle = () => { if (panel.open) render(); };
+  input.oninput = render;
+})();
+</script>
+
+<style>
+#review-route{box-sizing:border-box;max-width:960px;margin:8px auto;padding:10px 14px;background:#eef5fc;
+ color:#173452;font:14px/1.55 system-ui;overflow-wrap:anywhere;border-radius:12px}
+#review-route button,#review-back{font:inherit;min-width:44px;min-height:44px;text-align:left;
+ background:white;color:#17457a;border:1px solid #bdcfe0;padding:8px 12px;border-radius:10px}
+#review-route button{display:block;width:100%;margin:6px 0}
+#review-back{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));right:14px;z-index:99999;background:#163d68;color:white}
+#review-route summary{display:flex;align-items:center;cursor:pointer;color:#144c81;font-weight:600}
+#review-route summary:before{content:'＋';margin-right:6px}
+#review-route details[open]>summary:before{content:'−'}
+#review-route p{margin:5px 0;font-size:14px;color:#495e73}
+#review-route>button,#review-route details button{line-height:1.55;padding:10px 12px;background:white;border:1px solid #c8daec;border-left:4px solid #23629e;color:#1a395a;border-radius:10px;white-space:normal;overflow-wrap:anywhere}
+#review-route>button{font-size:16px;font-weight:700}
+#review-route details button[data-role="risk"]{border-left-color:#aa5119}
+#review-route details button[data-role="check"]{border-left-color:#734c9a}
+#review-route :focus-visible{outline:3px solid #1559ab;outline-offset:2px}
+#review-route .source-hint{display:block;color:#425c75;font:13px/1.6 system-ui}
+@media(min-width:960px){#review-route .reader-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#review-route details button{margin:0}}
+body:has(#sa-reader) :is(button,summary,a[href]){box-sizing:border-box;min-height:44px;min-width:44px}
+body:has(#sa-reader) a.reader-inline{display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){body :is(button,a[href].btn,.print-btn){min-width:44px!important;min-height:44px!important}}
+@media print{#review-route,#review-back{display:none}}
+</style>
+<script>
+(()=>{
+  const panel=document.getElementById('sa-reader');
+  if(!panel||document.getElementById('review-route'))return;
+  for(const link of document.querySelectorAll('a[href]')){
+    if(['inline','inline-block'].includes(getComputedStyle(link).display))link.classList.add('reader-inline');
+  }
+  const route=document.createElement('section'), back=document.createElement('button');
+  route.id='review-route';back.id='review-back';back.type='button';back.hidden=true;
+  back.textContent='읽던 위치로';document.body.append(back);
+  const title=document.createElement('b');title.textContent='원문에서 확인하기';route.append(title);
+  const hint=document.createElement('small');hint.className='source-hint';
+  hint.textContent='현재 보이는 본문에서 자동 발췌 · 누르면 해당 문장으로 이동';route.append(hint);
+  const more=document.createElement('details'), summary=document.createElement('summary');
+  summary.textContent='근거·위험·재확인 조건';more.append(summary);
+  const points=document.createElement('div');points.className='reader-points';more.append(points);
+  const nodes=Array.from(document.querySelectorAll('.tp-verdict-peek>span,.tnote,.nt-t,.review-callout,.review-note,.kpi-item,p,li,h2,h3,.sec-title,div:not(:has(*)),span:not(:has(*))'))
+    .filter(el=>!el.closest('nav,#sa-reader,#edition-note,#as-clock,script,style')&&el.getClientRects().length);
+  const used=new Set();
+  for(const [label,match] of [['결론·판정',/공식 판정 |종합 판정[:：·]|종합 판단[:：]|방향 미결|종합 의견[:：]|투자 의견[:：]|최종 전략[:：]|재무 조건 판정|익일 대응 ·/],
+      ['근거·실적',/(매출액|영업이익|수급|순매수|거래량|현금흐름).{0,35}[0-9][0-9,.]* *(억|만|원|주|%|배)/],
+      ['위험·반대 근거',/위험|약세|주요 리스크|반대 근거/],['무효·재확인',/무효 조건|판단 무효|이탈하면|이탈 시|깨지면|하회하면|돌파하면/]]){
+    let target=nodes.find(el=>{
+      const text=el.textContent.trim();
+      if(used.has(el)||text.length>180||!match.test(text))return false;
+      if(label==='근거·실적'&&/이탈 시|깨지면|하회하면|돌파하면/.test(text))return false;
+      return label!=='무효·재확인'||text.length>=8;
+    });
+    if(label==='위험·반대 근거'&&target?.textContent.trim().endsWith('주요 리스크')){
+      const next=target.nextElementSibling;
+      if(next?.getClientRects().length&&next.textContent.trim().length>0&&next.textContent.trim().length<=180)target=next;
+    }
+    const line=document.createElement(target?'button':'p');
+    line.dataset.role=label.startsWith('위험')?'risk':label.startsWith('무효')?'check':'fact';
+    const excerpt=target?target.innerText.trim():'표시된 본문에서 자동 발췌 없음';
+    let basis='';
+    if(target&&label==='근거·실적'){
+      const estimated=/추정|예상|전망|컨센서스|가이던스/.test(excerpt);
+      const reported=/공시 실적|확정 실적|잠정 실적|실제 실적/.test(excerpt);
+      basis=estimated&&reported?'실적·전망 혼재':estimated?'추정·전망 문구':reported?'실적 문구':'기준 확인 필요';
+    }
+    line.textContent=[label,basis,excerpt].filter(Boolean).join(' · ');
+    if(target){
+      used.add(target);line.type='button';
+      line.onclick=()=>{
+        if(!target.getClientRects().length){
+          hint.textContent='보기 모드가 바뀌었습니다. 원래 보기에서 다시 확인하세요.';return;
+        }
+        remember(line);target.scrollIntoView({block:'center'});
+        if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+          target.animate([{outline:'3px solid #1971ca'},{outline:'3px solid transparent'}],1800);
+        }
+      };
+    }
+    (label==='결론·판정'?route:points).append(line);
+  }
+  route.append(more);
+  function remember(el){
+    const y=scrollY;back.hidden=false;
+    back.onclick=()=>{back.hidden=true;if(panel.contains(el))panel.open=true;
+      requestAnimationFrame(()=>{el.focus({preventScroll:true});window.scrollTo(0,y);});};
+  }
+  const resume=document.createElement('button');resume.type='button';
+  resume.textContent='지난번 읽던 위치로';resume.hidden=true;
+  const positionKey='reader.position.'+location.pathname+':'+panel.querySelector('summary').textContent;
+  panel.querySelector('summary').after(resume);
+  let position;
+  try{position=Number(sessionStorage.getItem(positionKey));resume.hidden=!(position>0);}catch{}
+  function savePosition(){
+    if(panel.open||scrollY<100)return;
+    try{sessionStorage.setItem(positionKey,String(scrollY));}catch{}
+  }
+  window.addEventListener('pagehide',savePosition);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)savePosition();});
+  resume.onclick=()=>{panel.open=false;requestAnimationFrame(()=>window.scrollTo(0,position));};
+  panel.addEventListener('click',e=>{if(e.target!==resume&&e.target.closest('button'))remember(panel.querySelector('input'));},true);
+  panel.after(route);
+})();
+</script>
+<style>[data-ui=reader] .ui-bar{justify-content:flex-start;gap:5px;padding:0 6px}
+[data-ui=reader] .ui-bar :is(button,select){padding:7px;font-size:13px}
+[data-ui=reader] .ui-bar small:empty{display:none}
+.ui-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:6px}
+.ui-map button.ui-act{color:var(--ink);background:color-mix(in srgb,var(--tone,var(--quiet)) var(--intensity,6%),var(--paper))}
+.ui-map [data-direction=up]{--tone:var(--gain)}.ui-map [data-direction=down]{--tone:var(--loss)}
+.ui-map strong,.ui-map small{display:block}.ui-map strong{color:var(--tone,var(--ink));font-size:18px}
+.ui-map button:hover{outline:2px solid var(--accent)}
+.ui-desk{display:none}
+@media(min-width:1000px){.ui-box.ui-desk{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:22px;align-items:center}}
+.ui-desk small,.ui-desk button{display:block;margin-top:8px}
+.ui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin:12px 0}
+.ui-grid>div{padding:12px;background:var(--wash);border-radius:12px;font-weight:650}
+.ui-grid [data-direction=up]{color:var(--gain)}.ui-grid [data-direction=down]{color:var(--loss)}
+.ui-grid svg,.ui-box svg{display:block;max-height:250px}
+.comparison-panel.ui-large:not([hidden]){position:fixed;inset:2vh 2vw;z-index:9999;overflow:auto;box-shadow:0 0 0 100vmax #0c1f38a6}
+.comparison-panel.ui-large>svg{max-height:55vh!important}
+.comparison-panel label,.ui-box summary,.comparison-panel summary{display:inline-flex;min-height:44px;align-items:center;cursor:pointer;padding:0 6px}
+.layout .comparison-panel>.ui-controls{display:flex;gap:8px}
+.comparison-panel details label{gap:5px}
+.comparison-panel details input[type=checkbox]{min-height:20px;width:20px;height:20px}
+.compare-table th{resize:horizontal;overflow:auto}
+.compare-table :is(td,th):first-child{position:sticky;left:0;background:var(--paper);z-index:1}
+.compare-table [hidden]{display:none!important}
+[data-density=tight] .cards .stock{padding:10px}[data-density=tight] .stock p{margin:3px 0}
+.ui-progress{display:block;position:fixed;bottom:0;left:0;width:100%;height:5px;z-index:10000;accent-color:var(--accent);border:0}
+#ui-funnel summary{cursor:pointer;min-height:44px;line-height:44px}
+#ui-funnel button{min-height:44px;white-space:normal}
+.ui-history .ui-controls,.ui-history .ui-box{margin:8px 0}
+.ui-scroll{max-width:100%;overflow:auto}
+.ui-box summary:before{content:'＋ ';margin-right:6px}.ui-box[open]>summary:before{content:'− '}
+.mast .ui-bar{margin:0;padding:0}.mast .ui-bar select{width:100px}
+[data-ui=home] .mast{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+[data-ui=home] .mast>div:first-child{flex:1}
+[data-ui=home] .workspace nav a{gap:8px}
+[data-ui=home] #risk-queue .ui-chips{margin:8px 0}
+[data-ui=home] #risk-queue .ui-controls button{width:auto;flex:1}
+[data-ui=home] #risk-queue summary{font-weight:650;font-size:14px;color:var(--accent);cursor:pointer;min-height:44px;line-height:44px}
+[data-ui=home] .index-strip article{background:#133759;color:white}
+@media(max-width:760px){
+[data-ui=home] .mast h1{font-size:18px}[data-ui=home] .mast h1 span{display:none}
+[data-ui=home] .mast .ui-bar select{width:88px;padding:4px;font-size:13px}
+[data-ui=home] .mast .tools summary{padding:6px;font-size:13px}
+[data-ui=home] .index-strip article{padding:10px;border-radius:12px}
+[data-ui=home] .index-strip article p{display:none}
+[data-ui=home] .index-strip article strong{font-size:18px}
+[data-ui=home] .index-strip article small{display:block;font-size:12px}
+[data-ui=home] .workspace nav a{flex-direction:column;gap:2px;font-size:13px}
+[data-ui=home] .workspace{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+html[data-ui]{--ink:#132c46;--quiet:#50657a;--line:#d8e3ec;--paper:#fff;--wash:#edf4fa;--accent:#135bac;--gain:#b33639;--loss:#1458b8;--good:#006e5e;--canvas:#f0f4f8;scroll-padding-top:12px}
+html[data-ui] body{font-variant-numeric:tabular-nums;line-height:1.55;overflow-wrap:anywhere}
+html[data-ui] :focus-visible{outline:3px solid #168bc8;outline-offset:3px}
+.ui-bar,.ui-controls,.ui-chips,.ui-trend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ui-bar{max-width:1440px;margin:8px auto;padding:0 12px;justify-content:space-between;font:600 14px/1.5 system-ui;color:var(--quiet)}
+.ui-bar select,.ui-tools :is(select,button,a,summary),button.ui-act{min-height:44px;min-width:44px;max-width:100%;font:600 14px/1.45 system-ui;padding:9px 12px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box;background:var(--paper);color:var(--accent);cursor:pointer;text-decoration:none}
+.ui-tools button:hover,button.ui-act:hover{background:var(--wash)}
+.ui-tools button[aria-pressed=true],.ui-act[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.ui-box{box-sizing:border-box;padding:16px;margin:12px 0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui;min-width:0}
+.ui-box h2,.ui-box h3{font-size:18px;line-height:1.4;margin:0 0 8px;color:var(--ink)}
+.ui-box small,.ui-missing{font-size:13px;color:var(--quiet)}
+.ui-trend{justify-content:space-between;flex-wrap:nowrap;margin:6px 0;padding:6px 0;border-bottom:1px solid var(--line);color:var(--quiet)}
+.ui-trend svg{width:min(38%,130px);height:46px}.ui-trend small{display:block;color:var(--quiet);font-size:12px}
+.ui-trend b,#risk-queue .ui-trend b{display:inline;font-size:19px;color:var(--ink);margin:0}.ui-trend span{font-weight:700}
+.ui-trend[data-move=up],.ui-positive{color:var(--gain)}.ui-trend[data-move=down],.ui-negative{color:var(--loss)}
+.ui-chips span{background:var(--wash);padding:4px 9px;border-radius:7px;font-weight:650;font-size:13px}
+.ui-scroll{overflow:auto;max-width:100%;scrollbar-gutter:stable}
+.ui-tools table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.ui-tools :is(th,td){padding:9px;text-align:right;border-bottom:1px solid var(--line)}
+.ui-tools th{color:var(--quiet);background:var(--wash)}
+.ui-tools tr>:first-child{position:sticky;left:0;text-align:left;background:var(--paper);z-index:1}
+html[data-ui] [hidden]{display:none!important}
+html[data-ui][data-night]{color-scheme:dark;--ink:#e6f1fc;--quiet:#b4c7db;--line:#354c62;--paper:#16283b;--wash:#223b53;--canvas:#0b1928;--accent:#88c5ff;--gain:#ff9694;--loss:#86baff;--good:#75ddca}
+[data-night] body{background:var(--canvas)!important;color:var(--ink)!important}
+[data-night] body :is(article,section,aside,nav,details,header,footer,table,td,th,input,button,select,summary,.card,.panel,.top,.head,.metrics>div,.evidence-grid>div,.stock,.ui-box,#risk-queue li,#watch-navigation a,#sa-reader,#review-route,.wrap,.mobile-shell,.page,.flow-steps,.node,.results,.links a){background-color:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+[data-night] body :is(p,h1,h2,h3,h4,label,small,strong,b,output,.muted,.change,.action,.badge){color:var(--ink)!important}
+[data-night] body :is(.badge,.ui-chips span,.edition-warning,.round-change,.compare-dock,.note,.ui-trend,.ui-controls){background:var(--wash)!important}
+[data-night] body :is(a,button,summary){color:var(--accent)!important}
+[data-night] body :is([aria-current],[aria-pressed=true]){background:#255f93!important;color:white!important}
+@media(prefers-reduced-motion:reduce){html[data-ui],html[data-ui] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{.ui-bar,.ui-controls,.ui-act,.ui-progress,.ui-no-print,.compare-dock{display:none!important}
+ html[data-ui] body :is(section,td,th,article,header,div,p,b,small,h2,span){background:white!important;color:#111!important;box-shadow:none!important}
+ html[data-ui] :is(tr,figure,svg,.ui-trend){break-inside:avoid}html[data-ui] thead{display:table-header-group}
+ html[data-ui] .ui-scroll{overflow:visible;max-height:none}}
+.ui-rounds a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+@media(max-width:460px){[data-ui=reader] .ui-rounds{grid-template-columns:1fr}}
+.ui-rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ui-rounds>div{background:var(--wash);border-radius:10px;padding:10px;border-top:3px solid var(--quiet)}
+.ui-rounds>div+div{border-color:var(--accent)}
+.ui-rounds :is(small,strong){display:block;overflow-wrap:anywhere}
+.ui-rounds strong{font-size:20px;color:var(--ink)}
+.ui-relative input{width:100%;min-height:44px;accent-color:var(--accent)}
+.ui-desk.ui-middle-strip>*{grid-column:1/-1}
+.ui-pane-controls{display:none}
+@media(min-width:1000px){
+ .ui-pane-controls{display:block;margin:10px 0;color:var(--accent)}
+ .ui-pane-controls summary{min-height:44px;line-height:44px;cursor:pointer}
+ .ui-pane-controls button[draggable]{cursor:grab}
+ .ui-desk.ui-box{grid-auto-flow:row dense}
+ .ui-desk.ui-box[data-leading="1"]{grid-template-columns:minmax(0,1fr) minmax(0,var(--chart-size))}
+ .ui-desk .ui-period select,.ui-period button{min-height:44px;min-width:44px;max-width:100%;padding:6px}
+ .ui-desk .ui-period{gap:5px}
+}
+@media(max-width:760px){
+ html[data-ui=home] .mast{padding-top:0;margin-bottom:4px}
+ html[data-ui=home] .mast h1{margin:0}
+ html[data-ui=home] .workspace h2{margin:8px 0;font-size:18px}
+ html[data-ui=home] #risk-queue{padding:12px;margin-bottom:8px}
+ html[data-ui=home] #risk-queue .rq-tools{gap:4px 8px}
+ html[data-ui=home] #risk-queue .ui-chips{margin:4px 0}
+ html[data-ui=home] #risk-queue li{padding:8px 12px}
+ html[data-ui=home] #risk-queue .ui-trend{margin:2px 0;padding:2px 0}
+ html[data-ui=home] #risk-queue .rq-title label{margin-inline-start:auto}
+}
+html[data-ui] .ui-tools :is(select,button,a):focus-visible,html[data-ui] [tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html[data-ui] .ui-grid svg{height:auto}
+html[data-ui] .ui-note{font-size:14px;line-height:1.55;color:var(--quiet)}
+html[data-ui] .ui-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+html[data-ui] .ui-panel{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+html[data-ui] .ui-panel h3{margin:0 0 8px}
+html[data-ui] .ui-panel [hidden]{display:none!important}
+html[data-ui] .ui-controls button{min-height:44px;min-width:44px}
+html[data-ui] .ui-controls button[aria-pressed=true]{color:var(--paper);background:var(--accent)}
+html[data-ui][data-night] .ui-controls button[aria-pressed=true]{color:white!important;background:#235582!important}
+@media print{
+ html[data-ui] :is(.ui-no-print,dialog,.ui-compact,.ui-quick){display:none!important}
+ html[data-ui] :is(table,article,section,.ui-panel,.page){max-height:none!important;overflow:visible!important}
+ html[data-ui] :is(.ui-scroll,table,article,section){break-inside:auto}
+ html[data-ui] :is(tr,figure,.ui-trend,svg){break-inside:avoid}
+ html[data-ui] :is(h1,h2,h3,caption){break-after:avoid}
+ html[data-ui] :is(img,svg){max-width:100%!important;max-height:235mm}
+}
+.ui-loading:after{content:'';display:block;height:100px;border-radius:12px;margin:10px 0;background:linear-gradient(100deg,var(--wash),var(--line),var(--wash));background-size:200% 100%}
+@media(prefers-reduced-motion:no-preference){.ui-loading:after{animation:loading-band 1.4s infinite linear}}
+@keyframes loading-band{to{background-position:200% 0}}
+.ui-load-error{border-left:4px solid #ba5e20;background:var(--wash);padding:12px}
+.ui-scores meter{display:block;width:100%;height:12px}
+.stock[data-changed="1"] .change{border-left:3px solid var(--accent);background:var(--wash);padding:10px}
+[data-ui=reader] body>.ui-box{max-width:960px;margin:10px auto;padding:10px 14px}
+[data-ui=reader][data-night] body :is(.tp-muted,.mobile-eyebrow,.tp-grade,.tp-session,.tp-badge,.tp-chips span,.mobile-change,.mobile-price,.tp-price-sub,.tprice,span[style*="color:#6b7684"]){color:var(--ink)!important;background-color:var(--paper)!important}
+[data-ui=reader][data-night] body :is(.market-down,span[style*="color:#2563eb"]){color:var(--loss)!important}
+[data-ui=reader][data-night] body :is(.market-up,span[style*="color:#dc2626"]){color:var(--gain)!important}
+@media(max-width:760px){
+ [data-ui=home] .mast>div:first-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;flex:1 0 100%;gap:4px}
+ [data-ui=home] .mast .journal-entry{font-size:14px;white-space:nowrap}
+ [data-ui=home] .mast .stat{font-size:12px}
+ [data-ui=home] .mast .ui-bar{margin-left:auto}
+ [data-ui=home] .mast{gap:2px}
+}
+.ui-drawdowns{padding:12px 14px;background:var(--wash);border-radius:12px;font-size:14px;color:var(--ink)}
+.ui-drawdowns>div>div{height:7px;background:var(--quiet);border-radius:10px;margin:3px 0 8px}
+.ui-drawdowns>div:first-child>div{background:var(--loss)}
+.ui-observations{list-style:none;padding:0;font-size:15px}
+.ui-box select{min-height:44px;max-width:100%;padding:6px 10px;background:var(--paper);color:var(--ink);border-radius:8px;border:1px solid var(--line)}
+.ui-funnel-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.ui-funnel-steps button{display:block;text-align:left;padding:10px}
+.ui-funnel-steps meter,[data-ui=reader] meter,[aria-busy=true] progress{display:block;width:100%;height:12px}
+.ui-graph-map{position:relative;height:195px;margin:20px 25px}
+.ui-graph-map svg{width:100%;height:100%}
+.ui-graph-map button{position:absolute;transform:translate(-50%,-50%);min-width:44px;border-radius:20px}
+#ui-funnel button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+#ui-funnel details{padding:6px 0}
+[data-ui=node] #stock-list button:focus-visible{outline-offset:-3px}
+@media(max-width:960px){.ui-graph-map{display:none}.ui-funnel-steps{grid-template-columns:1fr}}
+[data-ui=reader] .ui-delta,.detail-sheet [data-role]{background:var(--wash);padding:12px;border-left:4px solid var(--accent);border-radius:7px}
+.detail-sheet [data-role=risk]{border-color:#c47521}.detail-sheet [data-role=check]{border-color:#9562cf}
+.ui-grid p.ui-estimate{border-left:3px dashed #c47521;padding-left:8px}
+[data-ui=reader] #review-route button[data-role=fact]{border-left-color:var(--good)}
+[data-ui=reader] .ui-scroll{scrollbar-color:var(--quiet) var(--wash)}
+[data-ui=reader] .ui-tools a{overflow-wrap:anywhere}
+[data-ui=reader] .ui-bar{justify-content:center}
+@media(max-width:420px){[data-ui=reader] .ui-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-ui=reader] .ui-bar :is(button,select){padding:4px;width:100%}
+[data-ui=reader] .ui-bar small{grid-column:1/-1}}
+.ui-signal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ui-signal-grid>div{background:var(--wash);padding:12px;border-radius:12px}
+.ui-strip,.ui-map>.ui-group{grid-column:1/-1}
+.ui-strip small{display:block}.ui-strip summary{min-height:44px}
+.ui-desk input[type=range]{height:44px;max-width:100%;accent-color:var(--accent)}
+.ui-map>.ui-group{margin-top:8px;font-size:15px;color:var(--quiet)}
+.comparison-panel details .ui-controls select{min-height:44px;color:var(--ink);background:var(--paper)}
+.comparison-panel details .ui-controls label{min-width:110px}
+@media(min-width:1000px){.ui-box.ui-desk{grid-template-columns:minmax(0,var(--chart-size)) minmax(0,1fr)}}
+@media(min-width:1000px) and (max-height:810px){
+ .layout .top{padding:10px;margin-bottom:8px}.ui-desk.ui-box{margin:6px 0;gap:8px;padding:12px}
+ .ui-desk svg{max-height:175px}.ui-desk p,.layout .top p{margin:4px 0}
+}
+@media(min-width:1750px){
+ [data-ui=board] .layout,[data-ui=board] .ui-bar{max-width:min(94vw,2260px)}
+ [data-ui=board] .cards{grid-template-columns:repeat(auto-fit,minmax(365px,1fr))}
+ [data-ui=board] .ui-desk svg{max-height:360px}
+}
+html[data-type-size=large]{--reading:17px}
+html[data-type-size=larger]{--reading:19px}
+html[data-type-size]:not([data-type-size=normal]) body :is(p,li,td,th,small,.action,summary,.ui-box,.ui-trend span,.ui-chips span,.muted){font-size:var(--reading)!important;line-height:1.6!important}
+html[data-ui] :is(button,summary,.ui-quick){touch-action:manipulation}
+html[data-ui] :is(button,summary,.ui-quick):active{filter:brightness(.89)}
+@media(prefers-reduced-motion:no-preference){
+ .detail-sheet[open]{animation:reveal-sheet .17s ease-out}
+ html[data-ui] button{transition:background-color .14s}
+ @keyframes reveal-sheet{from{transform:translateY(14px);opacity:.4}}
+}
+.detail-sheet{box-sizing:border-box;width:min(96%,620px);max-height:80dvh;overflow:auto;padding:0 18px 22px;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:var(--paper);line-height:1.65}
+.detail-sheet::backdrop{background:#081e3690}
+.detail-sheet>.ui-controls{position:sticky;top:0;background:var(--paper);justify-content:space-between;padding:10px 0}
+.detail-sheet a,.ui-quick{display:inline-flex;min-height:44px;align-items:center;color:var(--accent);font-weight:650}
+.detail-sheet small{display:block;margin:8px 0}
+#risk-queue li[data-changed="1"]{border-inline-start:4px solid var(--accent)}
+#risk-queue li[data-gap="1"]{border-inline-start:4px dashed #c77a16}
+#risk-queue li.is-held{box-shadow:inset 0 0 0 2px var(--good)}
+.ui-compact{display:none}
+[data-night] body :is(.ui-map button,.market-reading,.coverage,.rq-tools,.stat,.tile,.workspace,.metrics,.compare-table caption,.ui-history,.gn,.notice,.stamp,.index-strip article,.ui-compact,.detail-sheet){background:var(--paper)!important;color:var(--ink)!important}
+[data-night] body :is(.ui-box small,.rq-title span,.ui-trend b,#risk-queue small,.ui-chips span,.ui-history summary,.ui-levels small){color:var(--ink)!important}
+@media(max-width:760px){
+ .detail-sheet{margin:auto auto 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ .ui-compact.pinned{display:block;position:sticky;top:0;z-index:5;margin:0 -8px;padding:9px;background:var(--paper);border-bottom:1px solid var(--line);color:var(--ink);font-weight:700;font-size:14px}
+ [data-ui=home] .mast .ui-bar{flex-wrap:nowrap;gap:4px}
+ [data-ui=home] .mast .ui-bar select{width:82px}
+ [data-ui=reader] .ui-bar{gap:4px}
+ [data-ui=reader] .ui-bar select{max-width:96px}
+}
+@media print{.ui-compact,.detail-sheet,.ui-quick{display:none!important}html[data-ui] table{width:100%!important;min-width:0!important;table-layout:fixed}html[data-ui] :is(td,th){overflow-wrap:anywhere;white-space:normal!important}html[data-ui] :is(h2,h3,summary){break-after:avoid}}
+</style><script>(()=>{const surface="reader";const doc=document, html=doc.documentElement;
+html.dataset.ui=surface;
+const one=(s,r=doc)=>r.querySelector(s), all=(s,r=doc)=>Array.from(r.querySelectorAll(s));
+function el(tag,text,cls){
+  const n=doc.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  if(cls)n.className=cls;
+  return n;
+}
+function act(label,fn){
+  const b=el('button',label,'ui-act');b.type='button';b.onclick=fn;return b;
+}
+function choice(label,items){
+  const s=el('select');s.setAttribute('aria-label',label);
+  for(const [key,name] of items)s.add(new Option(name,key));
+  return s;
+}
+function read(key,fallback){try{return localStorage.getItem('ui7.'+key)||fallback;}catch{return fallback;}}
+function store(key,value){try{localStorage.setItem('ui7.'+key,value);}catch{}}
+const theme=choice('화면 테마',[['auto','기기 설정'],['light','밝게'],['dark','어둡게']]);
+theme.value=read('theme','auto');
+const system=matchMedia('(prefers-color-scheme:dark)');
+function applyTheme(){
+  html.toggleAttribute('data-night',theme.value==='dark'||theme.value==='auto'&&system.matches);
+}
+theme.onchange=()=>{store('theme',theme.value);applyTheme();};
+system.addEventListener('change',applyTheme);applyTheme();
+const bar=el('div',undefined,'ui-bar ui-tools');
+bar.append(el('span',({home:'시장과 보유 종목',board:'종목 비교',reader:'원문 읽기',node:'분석 작업실',watch:'회복 경로',candidate:'관찰 보고서'})[surface]),theme);
+doc.body.prepend(bar);
+const typeSize=choice('글자 크기',[['normal','기본 글자'],['large','큰 글자'],['larger','더 크게']]);
+typeSize.value=read('size','normal');
+typeSize.onchange=()=>{html.dataset.typeSize=typeSize.value;store('size',typeSize.value);};
+typeSize.onchange();bar.append(typeSize);
+function openSheet(title,content){
+  const opener=doc.activeElement;
+  const sheet=el('dialog',undefined,'detail-sheet');
+  sheet.setAttribute('aria-label',title);
+  const header=el('div',undefined,'ui-controls');
+  header.append(el('strong',title),act('닫기',()=>sheet.close()));
+  sheet.append(header,content);
+  sheet.onclose=()=>{sheet.remove();if(opener?.isConnected)opener.focus({preventScroll:true});};
+  sheet.onclick=e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)sheet.close();};
+  doc.body.append(sheet);sheet.showModal();
+}
+const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});
+const pct=n=>(n>0?'+':'')+n.toFixed(2)+'%';
+function lineChart(values,label,second=[]){
+  const ns='http://www.w3.org/2000/svg';
+  const node=tag=>doc.createElementNS(ns,tag);
+  const svg=node('svg');svg.setAttribute('viewBox','0 0 340 110');
+  svg.setAttribute('role','img');svg.setAttribute('aria-label',label);svg.style.width='100%';
+  const low=Math.min(...values,...second),high=Math.max(...values,...second);
+  for(const [i,row] of [values,second].entries()){
+    if(!row.length)continue;
+    const p=node('path');p.setAttribute('fill','none');p.setAttribute('stroke-width','2.5');
+    p.setAttribute('stroke',i?'var(--good)':'var(--accent)');
+    if(i)p.setAttribute('stroke-dasharray','5 4');
+    p.setAttribute('d',row.map((v,j)=>(j?'L':'M')+(6+j*328/Math.max(1,row.length-1))+','+(100-90*(v-low)/(high-low||1))).join(' '));
+    svg.append(p);
+  }
+  return svg;
+}
+
+const route=one('#review-route'),reader=one('#sa-reader');
+if(reader)reader.after(bar);
+one('span',bar).remove();
+const progress=el('progress',undefined,'ui-progress');progress.max=1;
+progress.setAttribute('aria-label','읽은 위치');bar.after(progress);
+function position(){progress.value=scrollY/Math.max(1,html.scrollHeight-innerHeight);}
+addEventListener('scroll',position,{passive:true});position();
+const note=el('small');note.setAttribute('role','status');
+const summaryText=()=>[doc.title,...all('#review-route button').map(b=>b.textContent.trim())].join('\n');
+bar.append(act('요약 복사',async()=>{
+  try{await navigator.clipboard.writeText(summaryText());note.textContent='복사 완료';}
+  catch{const t=el('textarea',summaryText());t.setAttribute('aria-label','복사할 요약');note.replaceChildren(t);t.select();}
+}),act('인쇄',()=>window.print()),note);
+if(navigator.share)bar.append(act('공유',async()=>{
+  try{await navigator.share({text:summaryText()});}catch(e){if(e.name!=='AbortError')note.textContent='공유 실패 · 요약 복사를 이용하세요.';}
+}));
+const links=all('a[href^="https://"]').filter(a=>a.textContent.trim()&&!a.closest('nav,#sa-reader'));
+if(links.length){
+  const sources=el('details',undefined,'ui-box'),list=el('div',undefined,'ui-controls');
+  const seen=new Set();
+  for(const link of links){
+    if(seen.has(link.href))continue;
+    seen.add(link.href);const a=el('a',link.textContent.trim()+' · '+link.hostname);
+    a.href=link.href;a.target='_blank';a.rel='noopener noreferrer';list.append(a);
+  }
+  sources.append(el('summary','원문 링크 '+seen.size+'개'),list);(route||bar).after(sources);
+  bar.append(act('출처',()=>openSheet('원문과 발행처',list.cloneNode(true))));
+}
+if(route){
+  const points=one('details',route);
+  if(points)bar.append(act('핵심 요약',()=>{
+    const text=el('div');
+    for(const item of all('button,[data-role]:not(button)',route)){
+      const block=el('p',item.textContent.trim());
+      block.dataset.role=item.dataset.role||'verdict';text.append(block);
+    }
+    openSheet('결론과 재확인 조건',text);
+  }));
+}
+for(const change of all('.round-change,.round-note,[data-round-change]'))change.classList.add('ui-delta');
+function drawFinancialRows(table,headers){
+  const metric=/^(매출액?|영업이익|당기순이익|순이익|영업현금흐름|잉여현금흐름|영업이익률|순이익률|ROE|EPS)(?:\((?:조원|억원|백만원|천원|원|%)\))?$/;
+  const period=value=>{
+    const m=value.match(/^(20\d\d)(?:년)?(?:(?:[./-](03|06|09|12))|(?:Q([1-4]))|(?:([1-4])분기))?(?:\(?(?:E|예상|추정|실적)\)?)?$/i);
+    if(!m)return null;
+    const quarter=m[2]?Number(m[2])/3:Number(m[3]||m[4]||0);
+    return {quarter,order:4*Number(m[1])+quarter};
+  };
+  let rows=Array.from(table.rows,r=>Array.from(r.cells,c=>c.textContent.replace(/\s+/g,'')));
+  if(rows.some(r=>!r.length))return;
+  if(rows.some(r=>r.length!==headers.length))return;
+  if(rows[0].slice(1).some(v=>metric.test(v))&&rows.slice(1).every(r=>period(r[0])))
+    rows=headers.map((_,i)=>rows.map(r=>r[i]));
+  const labels=rows[0].slice(1);
+  const periods=labels.map(period);
+  if(labels.length<2||periods.some(v=>!v))return;
+  const step=periods[1].order-periods[0].order;
+  if(![1,4].includes(Math.abs(step))||periods.some((v,i)=>!!v.quarter!==!!periods[0].quarter||
+      i&&v.order-periods[i-1].order!==step))return;
+  if(step<0)labels.reverse();
+  const chart=el('details',undefined,'ui-box');
+  chart.append(el('summary','재무 추이 · '+labels[0]+'~'+labels.at(-1)+' · 원표 단위'));
+  const plots=el('div',undefined,'ui-grid');
+  for(const [name,...raw] of rows.slice(1)){
+    if(!metric.test(name))continue;
+    if(step<0)raw.reverse();
+    const units=raw.map(v=>v.match(/(조원|억원|백만원|천원|원|%)$/)?.[1]||'');
+    if(new Set(units).size!==1)continue;
+    const nums=raw.map(v=>v.replace(/(조원|억원|백만원|천원|원|%)$/,'').replaceAll(',','').replace('−','-')
+      .replace(/^\(([\d.]+)\)$/,'-$1').replace(/^\+/,''));
+    if(!nums.every(v=>/^-?\d+(\.\d+)?$/.test(v)&&Number.isFinite(+v)))continue;
+    const block=el('div',name);
+    block.append(lineChart(nums.map(Number),name+' · '+labels.join(' ')));
+    labels.forEach((label,i)=>{
+      const row=el('p',label+' · '+raw[i]);
+      if(/E|예상|추정/i.test(label))row.className='ui-estimate';
+      block.append(row);
+    });
+    plots.append(block);
+  }
+  if(plots.childElementCount){chart.append(plots);table.parentElement.after(chart);}
+}
+for(const table of all('table')){
+  if(table.parentElement.closest('table,#sa-reader')||!table.rows.length)continue;
+  const headers=Array.from(table.rows[0].cells,c=>c.textContent.trim());
+  if(!headers.some(v=>/연도|구분|실적|20\d\d|매출|이익|점수|ROE|EPS|현금흐름/.test(v)))continue;
+  if(!['auto','scroll'].includes(getComputedStyle(table.parentElement).overflowX)){
+    const wrap=el('div',undefined,'ui-scroll');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','표 가로 이동');
+    table.before(wrap);wrap.append(table);
+  }
+  drawFinancialRows(table,headers);
+}
+for(const group of all('.lv .lvl')){
+  const container=group.parentElement.parentElement;
+  if(container.dataset.renderedLevels)continue;
+  const lines=all('.lv',container).map(box=>[one('.lvl',box)?.textContent,Number(one('.lvp',box)?.textContent.replaceAll(',','').trim())])
+    .filter(([name,n])=>name&&/지지|저항|현재|종가/.test(name)&&Number.isFinite(n)&&n>0);
+  if(lines.length<2)continue;
+  container.dataset.renderedLevels='1';
+  const legend=el('details',undefined,'ui-box');
+  legend.append(el('summary','가격선 비교 · 원문 기준'));
+  for(const [name,n] of lines.sort((a,b)=>b[1]-a[1])){
+    const row=el('div',name+' · '+fmt(n)+'원'),meter=el('meter');
+    meter.max=lines[0][1];meter.value=n;meter.setAttribute('aria-label',name);
+    row.append(meter);legend.append(row);
+  }
+  container.after(legend);
+}
+for(const cell of all('td,.score-item,.score-row')){
+  const text=cell.textContent.trim();
+  const part=text.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*점?$/);
+  const row=cell.closest('tr')||cell;
+  if(!part||+part[2]<=0||+part[1]>+part[2]||!(/배점|점수|득점/.test(row.closest('table')?.tHead?.textContent||row.textContent)))continue;
+  const meter=el('meter');meter.max=+part[2];meter.value=+part[1];
+  meter.setAttribute('aria-label','득점과 배점');cell.append(meter);
+}
+for(const item of all('#review-route button')){
+  const match=item.textContent.match(/(?:^|[^\d.,/+-])(\d{1,3}(?:\.\d+)?)\s*\/\s*100(?![\d.])/);
+  if(!match||+match[1]>100)continue;
+  const meter=el('meter');meter.max=100;meter.value=+match[1];meter.setAttribute('aria-label','점수');meter.style.cssText='display:block;width:100%;height:12px';item.append(meter);
+}
+
+// Recheck legacy inline colors only for visible text on solid backgrounds.
+function luminance(rgb){
+  const channels=rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  return channels[0]*.2126+channels[1]*.7152+channels[2]*.0722;
+}
+const legacyInk=new Map();
+function restoreInk(){
+  for(const [node,[color,priority]] of legacyInk)node.style.setProperty('color',color,priority);
+  legacyInk.clear();
+}
+function checkInk(){
+  if(!html.hasAttribute('data-night')){restoreInk();return;}
+  const updates=[];
+  const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT);
+  const seen=new Set();
+  for(let text=walker.nextNode();text;text=walker.nextNode()){
+    const target=text.parentElement;
+    if(!text.data.trim()||!target||seen.has(target)||target.closest('svg,script,style,template,select'))continue;
+    seen.add(target);
+    const rect=target.getBoundingClientRect();
+    if(!rect.width||!rect.height||rect.bottom<0||rect.top>innerHeight)continue;
+    const fg=getComputedStyle(target).color.match(/[\d.]+/g)?.map(Number);
+    if(!fg||fg.length!==3)continue;
+    let bg=null;
+    for(let node=target;node;node=node.parentElement){
+      const css=getComputedStyle(node);
+      if(css.backgroundImage!=='none')break;
+      const rgb=css.backgroundColor.match(/[\d.]+/g)?.map(Number);
+      if(rgb?.length===3){bg=rgb;break;}
+      if(rgb?.[3]>0)break;
+    }
+    if(!bg)continue;
+    const a=luminance(fg),b=luminance(bg);
+    if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<4.5)updates.push([target,b>.179?'#000':'#fff']);
+  }
+  for(const [target,value] of updates){
+    if(!legacyInk.has(target))legacyInk.set(target,[target.style.color,target.style.getPropertyPriority('color')]);
+    target.style.setProperty('color',value,'important');
+  }
+}
+let scheduled;
+function queueInk(){
+  clearTimeout(scheduled);
+  if(!html.hasAttribute('data-night'))restoreInk();
+  else scheduled=setTimeout(checkInk,160);
+}
+new MutationObserver(queueInk).observe(html,{attributes:true,attributeFilter:['data-night']});
+doc.addEventListener('toggle',queueInk,true);
+addEventListener('scroll',queueInk,{passive:true});
+addEventListener('resize',queueInk);
+addEventListener('beforeprint',restoreInk);
+addEventListener('afterprint',queueInk);
+queueInk();
+
+})();</script></body></html>
